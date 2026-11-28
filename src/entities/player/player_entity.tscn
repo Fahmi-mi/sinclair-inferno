@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b5o1mtya3un5h"]
+
+[ext_resource type="Script" uid="uid://d1o0l3htw16hl" path="res://src/entities/player/player_entity.gd" id="1_ucpjk"]
+[ext_resource type="Resource" path="res://src/resources/sinclair_stats.tres" id="2_3jgaa"]
+[ext_resource type="Script" uid="uid://b76umkisn64fi" path="res://src/core/entity/stats_component.gd" id="3_67g3w"]
+[ext_resource type="Script" uid="uid://uakmhb8oy703" path="res://src/core/entity/entity_state_machine.gd" id="4_y3i3l"]
+
+[node name="PlayerEntity" type="Node2D" unique_id=847542508]
+script = ExtResource("1_ucpjk")
+default_stats = ExtResource("2_3jgaa")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1991965268]
+script = ExtResource("3_67g3w")
+
+[node name="EntityStateMachine" type="Node" parent="." unique_id=520528438]
+script = ExtResource("4_y3i3l")
+
+[node name="PlaceholderVisual" type="ColorRect" parent="."]
+offset_left = -24.0
+offset_top = -40.0
+offset_right = 24.0
+offset_bottom = 40.0
+color = Color(0.28, 0.6, 1, 1)
+
+[node name="NameLabel" type="Label" parent="PlaceholderVisual"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Sinclair"
+horizontal_alignment = 1

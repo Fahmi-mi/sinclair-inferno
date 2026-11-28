@@ -1,0 +1,35 @@
+extends TurnState
+
+func enter() -> void:
+	var action := turn_manager.pending_action
+	turn_manager.pending_action = {}
+	
+	var actor: BaseEntity = action.get("actor")
+	var action_type: String = action.get("type", "")
+	var target: BaseEntity = action.get("target")
+	
+	if actor != null and actor.is_alive():
+		await _execute_action(actor, action_type, target)
+		
+	if not turn_manager.player.is_alive() or turn_manager.get_alive_enemies().is_empty():
+		transitioned.emit("battle_end")
+		return
+		
+	if turn_manager.current_owner == TurnManager.TurnOwner.PLAYER:
+		transitioned.emit("player_turn")
+	else:
+		turn_manager.active_enemy_index += 1
+		transitioned.emit("enemy_turn")
+		
+func _execute_action(actor: BaseEntity, action_type: String, target: BaseEntity) -> void:
+	match action_type:
+		"attack":
+			if target == null or not target.is_alive():
+				return
+			actor.play_action_state(EntityStateMachine.State.ATTACK)
+			await actor.action_animation_finished
+			target.take_damage(actor.get_attack_power())
+			await target.action_animation_finished
+		"defend":
+			actor.defend()
+			await actor.action_animation_finished

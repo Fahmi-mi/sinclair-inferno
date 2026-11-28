@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bxofyrqeux76a"]
+
+[ext_resource type="Script" uid="uid://cqx3mxaclb8ac" path="res://src/world/battle_test.gd" id="1_battle_test"]
+[ext_resource type="Script" uid="uid://rq4rajd4l4aa" path="res://src/core/turn/turn_manager.gd" id="2_turn_manager"]
+[ext_resource type="Script" uid="uid://oh35d3xmj771" path="res://src/core/turn/turn_state_machine.gd" id="3_turn_sm"]
+[ext_resource type="Script" uid="uid://chamoyiiqdu48" path="res://src/core/turn/states/battle_start_state.gd" id="4_battle_start"]
+[ext_resource type="Script" uid="uid://1b6blfw78grv" path="res://src/core/turn/states/player_turn_state.gd" id="5_player_turn"]
+[ext_resource type="Script" uid="uid://c5jbckf4ah3c0" path="res://src/core/turn/states/resolving_state.gd" id="6_resolving"]
+[ext_resource type="Script" uid="uid://cyp0c02gb8a81" path="res://src/core/turn/states/enemy_turn_state.gd" id="7_enemy_turn"]
+[ext_resource type="Script" uid="uid://bdvpffjadsoda" path="res://src/core/turn/states/battle_end_state.gd" id="8_battle_end"]
+[ext_resource type="PackedScene" uid="uid://b5o1mtya3un5h" path="res://src/entities/player/player_entity.tscn" id="9_player"]
+[ext_resource type="PackedScene" uid="uid://b1sy17ulsi73o" path="res://src/entities/enemy/enemy_entity.tscn" id="10_enemy"]
+[ext_resource type="PackedScene" uid="uid://qifjljbtagpv" path="res://src/ui/battle_hud.tscn" id="11_hud"]
+
+[node name="BattleTest" type="Node2D" unique_id=445052981]
+script = ExtResource("1_battle_test")
+
+[node name="GroundLine" type="ColorRect" parent="." unique_id=1242984736]
+offset_top = 380.0
+offset_right = 1152.0
+offset_bottom = 384.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="TurnManager" type="Node" parent="." unique_id=280783248]
+script = ExtResource("2_turn_manager")
+
+[node name="TurnStateMachine" type="Node" parent="TurnManager" unique_id=738015555 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_turn_sm")
+initial_state = NodePath("battle_start")
+
+[node name="battle_start" type="Node" parent="TurnManager/TurnStateMachine" unique_id=1358999516]
+script = ExtResource("4_battle_start")
+
+[node name="player_turn" type="Node" parent="TurnManager/TurnStateMachine" unique_id=1308552542]
+script = ExtResource("5_player_turn")
+
+[node name="resolving" type="Node" parent="TurnManager/TurnStateMachine" unique_id=848052825]
+script = ExtResource("6_resolving")
+
+[node name="enemy_turn" type="Node" parent="TurnManager/TurnStateMachine" unique_id=1315466537]
+script = ExtResource("7_enemy_turn")
+
+[node name="battle_end" type="Node" parent="TurnManager/TurnStateMachine" unique_id=938062285]
+script = ExtResource("8_battle_end")
+
+[node name="PlayerEntity" parent="." unique_id=829193235 instance=ExtResource("9_player")]
+position = Vector2(230, 340)
+
+[node name="EnemyEntity" parent="." unique_id=456265547 instance=ExtResource("10_enemy")]
+position = Vector2(840, 280)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=486318476]
+
+[node name="BattleHUD" parent="CanvasLayer" unique_id=672576242 instance=ExtResource("11_hud")]

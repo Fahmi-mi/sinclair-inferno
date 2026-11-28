@@ -1,0 +1,66 @@
+class_name TurnManager
+extends Node
+
+enum TurnOwner {
+	PLAYER,
+	ENEMY
+}
+
+@onready var state_machine: TurnStateMachine = $TurnStateMachine
+
+var player: PlayerEntity
+var enemies: Array[EnemyEntity] = []
+var current_owner: TurnOwner = TurnOwner.PLAYER
+var pending_action: Dictionary = {}
+var active_enemy_index: int = 0
+
+func start_battle(battle_player: PlayerEntity, battle_enemies: Array[EnemyEntity]) -> void:
+	player = battle_player
+	enemies = battle_enemies
+	pending_action.clear()
+	active_enemy_index = 0
+	state_machine.init(self)
+	
+func request_player_action(action_type: String, target: BaseEntity = null) -> void:
+	if state_machine.current_state == null:
+		return
+		
+	var resolved_target := target
+	if action_type == "attack" and resolved_target == null:
+		resolved_target = get_first_alive_enemy()
+		
+	state_machine.current_state.handle_player_action(action_type, resolved_target)
+	
+func request_end_turn() -> void:
+	if state_machine.current_state != null:
+		state_machine.current_state.handle_end_turn()
+		
+func begin_player_phase() -> void:
+	current_owner = TurnOwner.PLAYER
+	if player != null and player.is_alive():
+		player.reset_turn_modifiers()
+		
+	EventBus.on_turn_started.emit(true)
+	
+func begin_enemy_phase() -> void:
+	current_owner = TurnOwner.ENEMY
+	active_enemy_index = 0
+	for enemy in get_alive_enemies():
+		enemy.reset_turn_modifiers()
+		
+	EventBus.on_turn_started.emit(false)
+	
+func get_alive_enemies() -> Array[EnemyEntity]:
+	var alive: Array[EnemyEntity] = []
+	for enemy in enemies:
+		if enemy != null and enemy.is_alive():
+			alive.append(enemy)
+			
+	return alive
+	
+func get_first_alive_enemy() -> EnemyEntity:
+	for enemy in enemies:
+		if enemy != null and enemy.is_alive():
+			return enemy
+			
+	return null
