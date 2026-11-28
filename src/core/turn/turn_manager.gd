@@ -14,6 +14,13 @@ var current_owner: TurnOwner = TurnOwner.PLAYER
 var pending_action: Dictionary = {}
 var active_enemy_index: int = 0
 
+func _ready() -> void:
+	if not EventBus.on_action_requested.is_connected(_on_action_requested):
+		EventBus.on_action_requested.connect(_on_action_requested)
+
+func _on_action_requested(action_id: String) -> void:
+	request_player_action(action_id)
+
 func start_battle(battle_player: PlayerEntity, battle_enemies: Array[EnemyEntity]) -> void:
 	player = battle_player
 	enemies = battle_enemies

@@ -1,7 +1,5 @@
 extends Control
 
-signal attack_pressed
-signal defend_pressed
 signal end_turn_pressed
 signal continue_pressed
 
@@ -10,8 +8,7 @@ signal continue_pressed
 @onready var player_hp_bar: ProgressBar = $PlayerHpContainer/PlayerHpBar
 @onready var state_debug_label: Label = $PlayerHpContainer/StateDebugLabel
 @onready var turn_label: Label = $TurnLabel
-@onready var attack_button: Button = $ActionBar/AttackButton
-@onready var defend_button: Button = $ActionBar/DefendButton
+@onready var card_manager: CardManager = $ActionBar
 @onready var end_turn_button: Button = $EndTurnButton
 @onready var result_panel: PanelContainer = $ResultPanel
 @onready var result_label: Label = $ResultPanel/VBoxContainer/ResultLabel
@@ -25,8 +22,6 @@ var _enemy_hp_text: String = "0/0"
 func _ready() -> void:
 	result_panel.visible = false
 	
-	attack_button.pressed.connect(func() -> void: attack_pressed.emit())
-	defend_button.pressed.connect(func() -> void: defend_pressed.emit())
 	end_turn_button.pressed.connect(func() -> void: end_turn_pressed.emit())
 	continue_button.pressed.connect(func() -> void: continue_pressed.emit())
 	
@@ -72,6 +67,5 @@ func _on_battle_ended(player_won: bool) -> void:
 	continue_button.text = "Next Stage" if player_won else "Retry"
 	
 func _set_actions_enabled(enabled: bool) -> void:
-	attack_button.disabled = not enabled
-	defend_button.disabled = not enabled
+	card_manager.set_cards_enabled(enabled)
 	end_turn_button.disabled = not enabled
