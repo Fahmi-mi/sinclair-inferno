@@ -12,8 +12,6 @@ func _ready() -> void:
 	if enemy_entity.default_stats != null:
 		battle_hud.set_enemy_name(enemy_entity.default_stats.entity_name)
 		
-	battle_hud.attack_pressed.connect(func() -> void: turn_manager.request_player_action("attack"))
-	battle_hud.defend_pressed.connect(func() -> void: turn_manager.request_player_action("defend"))
 	battle_hud.end_turn_pressed.connect(func() -> void: turn_manager.request_end_turn())
 	battle_hud.continue_pressed.connect(_on_continue_pressed)
 	

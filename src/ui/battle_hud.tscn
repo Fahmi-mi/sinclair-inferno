@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://qifjljbtagpv"]
 
 [ext_resource type="Script" uid="uid://dwwmybqsoqfvj" path="res://src/ui/battle_hud.gd" id="1_1el5f"]
+[ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="2_card_data"]
+[ext_resource type="Script" uid="uid://ckpfyrpphjvdb" path="res://src/cards/card_manager.gd" id="3_card_manager"]
+[ext_resource type="PackedScene" uid="uid://b3iqmq6l3h7x5" path="res://src/cards/card_ui.tscn" id="4_card_ui"]
+[ext_resource type="Resource" path="res://src/resources/cards/card_basic_attack.tres" id="5_card_attack"]
+[ext_resource type="Resource" path="res://src/resources/cards/card_basic_defense.tres" id="6_card_defense"]
+[ext_resource type="Resource" path="res://src/resources/cards/card_skills_rage.tres" id="7_card_rage"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8cqn"]
 bg_color = Color(0.8784314, 0, 0, 1)
@@ -89,22 +95,15 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -104.0
-offset_bottom = -24.0
+offset_top = -192.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 20
+theme_override_constants/separation = 24
 alignment = 1
-
-[node name="AttackButton" type="Button" parent="ActionBar" unique_id=2135526834]
-custom_minimum_size = Vector2(160, 64)
-layout_mode = 2
-text = "Attack"
-
-[node name="DefendButton" type="Button" parent="ActionBar" unique_id=80714384]
-custom_minimum_size = Vector2(160, 64)
-layout_mode = 2
-text = "Defend"
+script = ExtResource("3_card_manager")
+card_ui_scene = ExtResource("4_card_ui")
+cards = Array[ExtResource("2_card_data")]([ExtResource("5_card_attack"), ExtResource("6_card_defense"), ExtResource("7_card_rage")])
 
 [node name="ResultPanel" type="PanelContainer" parent="." unique_id=33018469]
 visible = false

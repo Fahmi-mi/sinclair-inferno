@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bp271epl8frvk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_rage"]
+bg_color = Color(0.56, 0.1, 0.14, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.62, 0.18, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.95, 0.28, 0.1, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[node name="CardSkillsRage" type="PanelContainer" unique_id=481755991]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_rage")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=274124381]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=936963557]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TypeLabel" type="Label" parent="VBoxContainer" unique_id=922582163]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.85, 0.85)
+theme_override_font_sizes/font_size = 11
+text = "SKILL"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=287696521]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "RAGE"
+horizontal_alignment = 1

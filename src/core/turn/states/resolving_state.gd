@@ -33,3 +33,5 @@ func _execute_action(actor: BaseEntity, action_type: String, target: BaseEntity)
 		"defend":
 			actor.defend()
 			await actor.action_animation_finished
+		"rage":
+			print("rage")
