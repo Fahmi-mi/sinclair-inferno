@@ -14,8 +14,14 @@ config/name="sinclair-inferno"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EventBus="*uid://cen2pw5lbnamg"
+GameManagement="*uid://cpyen20o7xcc"
+
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
 
 [rendering]

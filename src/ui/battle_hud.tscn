@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://qifjljbtagpv"]
+
+[ext_resource type="Script" uid="uid://dwwmybqsoqfvj" path="res://src/ui/battle_hud.gd" id="1_1el5f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8cqn"]
+bg_color = Color(0.8784314, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk5x8"]
+bg_color = Color(0.28310657, 0.60247254, 1, 1)
+
+[node name="BattleHUD" type="Control" unique_id=1378478561]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1el5f")
+
+[node name="EnemyBarContainer" type="VBoxContainer" parent="." unique_id=1128542622]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 100.0
+offset_top = 24.0
+offset_right = -100.0
+offset_bottom = 80.0
+grow_horizontal = 2
+
+[node name="EnemyNameLabel" type="Label" parent="EnemyBarContainer" unique_id=966725966]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0, 0, 1)
+text = "CARNAL WRATH"
+
+[node name="EnemyHpBar" type="ProgressBar" parent="EnemyBarContainer" unique_id=1811647296]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_w8cqn")
+show_percentage = false
+
+[node name="PlayerHpContainer" type="VBoxContainer" parent="." unique_id=516923698]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 250.0
+offset_right = 340.0
+offset_bottom = 300.0
+
+[node name="PlayerHpBar" type="ProgressBar" parent="PlayerHpContainer" unique_id=1202287658]
+custom_minimum_size = Vector2(140, 18)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_kk5x8")
+show_percentage = false
+
+[node name="StateDebugLabel" type="Label" parent="PlayerHpContainer" unique_id=2098274902]
+layout_mode = 2
+text = "Sinclair: idle | Enemy: idle"
+
+[node name="TurnLabel" type="Label" parent="." unique_id=378799168]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 47.0
+grow_horizontal = 0
+text = "Player Turn"
+horizontal_alignment = 2
+
+[node name="EndTurnButton" type="Button" parent="." unique_id=1293686568]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -24.0
+offset_right = -28.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "End Turn"
+
+[node name="ActionBar" type="HBoxContainer" parent="." unique_id=432308496]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -104.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="AttackButton" type="Button" parent="ActionBar" unique_id=2135526834]
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+text = "Attack"
+
+[node name="DefendButton" type="Button" parent="ActionBar" unique_id=80714384]
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+text = "Defend"
+
+[node name="ResultPanel" type="PanelContainer" parent="." unique_id=33018469]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -60.0
+offset_right = 140.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ResultPanel" unique_id=256750707]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ResultLabel" type="Label" parent="ResultPanel/VBoxContainer" unique_id=503383538]
+layout_mode = 2
+text = "Stage Clear!"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="ResultPanel/VBoxContainer" unique_id=1817909900]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+text = "Next Stage"
