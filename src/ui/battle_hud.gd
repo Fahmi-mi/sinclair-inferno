@@ -3,7 +3,7 @@ extends Control
 signal end_turn_pressed
 signal continue_pressed
 
-@onready var enemy_name_label: Label = $EnemyBarContainer/EnemyNameLabel
+@onready var enemy_name_label: Label = %EnemyNameLabel
 @onready var enemy_hp_bar: ProgressBar = $EnemyBarContainer/EnemyHpBar
 @onready var player_hp_bar: ProgressBar = $PlayerHpContainer/PlayerHpBar
 @onready var state_debug_label: Label = $PlayerHpContainer/StateDebugLabel

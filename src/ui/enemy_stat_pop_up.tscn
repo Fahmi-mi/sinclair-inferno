@@ -35,22 +35,21 @@ mouse_filter = 0
 [node name="CounterCard" type="TextureRect" parent="HBoxContainer/CounterCardVbox" unique_id=607316547]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 mouse_filter = 0
 texture = ExtResource("1_4xv74")
-expand_mode = 1
+expand_mode = 4
 stretch_mode = 4
 
 [node name="CounterPanel" type="PanelContainer" parent="HBoxContainer/CounterCardVbox/CounterCard" unique_id=1247728677]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.094000004
-anchor_bottom = 0.094000004
+anchor_top = 0.5
+anchor_bottom = 0.5
 offset_left = -155.0
-offset_top = -26.132002
+offset_top = -18.560001
 offset_right = -5.0
-offset_bottom = 10.867998
-grow_horizontal = 2
+offset_bottom = 19.439999
+grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_73nuj")
 
