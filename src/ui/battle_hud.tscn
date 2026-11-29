@@ -65,17 +65,18 @@ offset_right = -100.0
 offset_bottom = 80.0
 grow_horizontal = 2
 
-[node name="EnemyNameLabel" type="Label" parent="EnemyBarContainer" unique_id=966725966]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8784314, 0, 0, 1)
-text = "CARNAL WRATH"
-
 [node name="EnemyHpBar" type="ProgressBar" parent="EnemyBarContainer" unique_id=1811647296]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 theme = ExtResource("2_11l1c")
 step = 1.0
 show_percentage = false
+
+[node name="EnemyNameLabel" type="Label" parent="EnemyBarContainer" unique_id=966725966]
+layout_mode = 2
+theme = ExtResource("2_11l1c")
+theme_override_font_sizes/font_size = 19
+text = "CARNAL WRATH"
 
 [node name="PlayerHpContainer" type="VBoxContainer" parent="." unique_id=516923698]
 layout_mode = 0
@@ -93,10 +94,12 @@ step = 1.0
 show_percentage = false
 
 [node name="StateDebugLabel" type="Label" parent="PlayerHpContainer" unique_id=2098274902]
+visible = false
 layout_mode = 2
 text = "Sinclair: idle | Enemy: idle"
 
 [node name="TurnLabel" type="Label" parent="." unique_id=378799168]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
