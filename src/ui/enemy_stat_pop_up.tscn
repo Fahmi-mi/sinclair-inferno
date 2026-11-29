@@ -169,6 +169,7 @@ size_flags_horizontal = 3
 
 [node name="EnemyStatusEffect" parent="HBoxContainer/StatusEffectContainer" unique_id=1892593989 instance=ExtResource("4_nm8u8")]
 layout_mode = 2
+stack_count = 200
 
 [node name="EnemyStatusEffect2" parent="HBoxContainer/StatusEffectContainer" unique_id=1979852977 instance=ExtResource("4_nm8u8")]
 layout_mode = 2
