@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://b5srpgjkdvjjc"]
+
+[ext_resource type="StyleBox" uid="uid://ch1p3crsoafb1" path="res://assets/styles/style_health_bar_background.tres" id="1_16bk6"]
+[ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="1_xql5y"]
+[ext_resource type="StyleBox" uid="uid://jrjp1rsploq2" path="res://assets/styles/style_health_bar_fill.tres" id="2_xql5y"]
+
+[resource]
+Label/colors/font_color = Color(0.8903335, 0.8925441, 0.8486029, 1)
+Label/fonts/font = ExtResource("1_xql5y")
+ProgressBar/styles/background = ExtResource("1_16bk6")
+ProgressBar/styles/fill = ExtResource("2_xql5y")
