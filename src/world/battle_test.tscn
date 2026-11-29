@@ -17,6 +17,7 @@
 script = ExtResource("1_battle_test")
 
 [node name="Background" type="TextureRect" parent="." unique_id=284278764]
+modulate = Color(0.44136548, 0.4413655, 0.4413655, 1)
 offset_left = -137.0
 offset_top = -22.0
 offset_right = 1250.0
