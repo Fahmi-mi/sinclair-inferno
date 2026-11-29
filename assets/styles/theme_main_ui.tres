@@ -2,10 +2,21 @@
 
 [ext_resource type="StyleBox" uid="uid://ch1p3crsoafb1" path="res://assets/styles/style_health_bar_background.tres" id="1_16bk6"]
 [ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="1_xql5y"]
+[ext_resource type="Texture2D" uid="uid://3cksnhu26puv" path="res://assets/styles/gradient2d_panel.tres" id="2_f2yug"]
 [ext_resource type="StyleBox" uid="uid://jrjp1rsploq2" path="res://assets/styles/style_health_bar_fill.tres" id="2_xql5y"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f2yug"]
+texture = ExtResource("2_f2yug")
+modulate_color = Color(1, 1, 1, 0.6745098)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7qpei"]
 
 [resource]
 Label/colors/font_color = Color(0.8903335, 0.8925441, 0.8486029, 1)
 Label/fonts/font = ExtResource("1_xql5y")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_f2yug")
 ProgressBar/styles/background = ExtResource("1_16bk6")
 ProgressBar/styles/fill = ExtResource("2_xql5y")
+RichTextLabel/colors/default_color = Color(0.8901961, 0.89411765, 0.84705883, 1)
+RichTextLabel/fonts/normal_font = ExtResource("1_xql5y")
+RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_7qpei")

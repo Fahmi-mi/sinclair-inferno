@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxofyrqeux76a"]
 
 [ext_resource type="Script" uid="uid://cqx3mxaclb8ac" path="res://src/world/battle_test.gd" id="1_battle_test"]
-[ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/2ozwjmoow19a1.jpg" id="2_jimmv"]
+[ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/placeholders/2ozwjmoow19a1.jpg" id="2_jimmv"]
 [ext_resource type="Script" uid="uid://rq4rajd4l4aa" path="res://src/core/turn/turn_manager.gd" id="2_turn_manager"]
 [ext_resource type="Script" uid="uid://oh35d3xmj771" path="res://src/core/turn/turn_state_machine.gd" id="3_turn_sm"]
 [ext_resource type="Script" uid="uid://chamoyiiqdu48" path="res://src/core/turn/states/battle_start_state.gd" id="4_battle_start"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b5o1mtya3un5h" path="res://src/entities/player/player_entity.tscn" id="9_player"]
 [ext_resource type="PackedScene" uid="uid://b1sy17ulsi73o" path="res://src/entities/enemy/enemy_entity.tscn" id="10_enemy"]
 [ext_resource type="PackedScene" uid="uid://qifjljbtagpv" path="res://src/ui/battle_hud.tscn" id="11_hud"]
+[ext_resource type="PackedScene" uid="uid://bjexm70e30j2i" path="res://src/ui/enemy_stat_pop_up.tscn" id="13_ugd1u"]
 
 [node name="BattleTest" type="Node2D" unique_id=445052981]
 script = ExtResource("1_battle_test")
@@ -63,3 +64,9 @@ position = Vector2(840, 280)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=486318476]
 
 [node name="BattleHUD" parent="CanvasLayer" unique_id=672576242 instance=ExtResource("11_hud")]
+
+[node name="EnemyStatPopUp" parent="CanvasLayer" unique_id=1833955305 instance=ExtResource("13_ugd1u")]
+offset_left = 621.0
+offset_top = 140.0
+offset_right = 621.0
+offset_bottom = 140.0
