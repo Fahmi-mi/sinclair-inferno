@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="2_card_data"]
 [ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="3_b2lud"]
 [ext_resource type="Script" uid="uid://ckpfyrpphjvdb" path="res://src/cards/card_manager.gd" id="3_card_manager"]
+[ext_resource type="PackedScene" uid="uid://cw3pt677a2ms3" path="res://src/ui/effect_status_icon_small.tscn" id="3_i2fsl"]
 [ext_resource type="StyleBox" uid="uid://dddh7a5tugjij" path="res://assets/styles/style_button_main_ui.tres" id="4_xp5yr"]
 [ext_resource type="Resource" path="res://src/resources/cards/card_basic_attack.tres" id="5_card_attack"]
 [ext_resource type="StyleBox" uid="uid://cfcpkvjv2xsil" path="res://assets/styles/style_button_hovered_main_ui.tres" id="5_i2fsl"]
@@ -64,6 +65,7 @@ offset_top = 24.0
 offset_right = -100.0
 offset_bottom = 80.0
 grow_horizontal = 2
+theme_override_constants/separation = 10
 
 [node name="EnemyHpBar" type="ProgressBar" parent="EnemyBarContainer" unique_id=1811647296]
 custom_minimum_size = Vector2(0, 28)
@@ -72,11 +74,30 @@ theme = ExtResource("2_11l1c")
 step = 1.0
 show_percentage = false
 
-[node name="EnemyNameLabel" type="Label" parent="EnemyBarContainer" unique_id=966725966]
+[node name="HBoxContainer" type="HBoxContainer" parent="EnemyBarContainer" unique_id=251546405]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EnemyNameLabel" type="Label" parent="EnemyBarContainer/HBoxContainer" unique_id=966725966]
+layout_mode = 2
+size_flags_horizontal = 3
 theme = ExtResource("2_11l1c")
 theme_override_font_sizes/font_size = 19
 text = "CARNAL WRATH"
+
+[node name="MarginContainer" type="MarginContainer" parent="EnemyBarContainer/HBoxContainer" unique_id=1227746298]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 17
+
+[node name="EnemyEffectIconContainer" type="HBoxContainer" parent="EnemyBarContainer/HBoxContainer/MarginContainer" unique_id=276726233]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+alignment = 2
+
+[node name="EffectStatusIcon" parent="EnemyBarContainer/HBoxContainer/MarginContainer/EnemyEffectIconContainer" unique_id=1174704434 instance=ExtResource("3_i2fsl")]
+layout_mode = 2
 
 [node name="PlayerHpContainer" type="VBoxContainer" parent="." unique_id=516923698]
 layout_mode = 0
@@ -88,10 +109,19 @@ offset_bottom = 300.0
 [node name="PlayerHpBar" type="ProgressBar" parent="PlayerHpContainer" unique_id=1202287658]
 custom_minimum_size = Vector2(140, 18)
 layout_mode = 2
+size_flags_vertical = 2
 theme = ExtResource("2_11l1c")
 theme_override_styles/fill = SubResource("StyleBoxFlat_11l1c")
 step = 1.0
 show_percentage = false
+
+[node name="PlayerStatusEffectContainer" type="HBoxContainer" parent="PlayerHpContainer" unique_id=1250625838]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 2
+
+[node name="EffectStatusIcon" parent="PlayerHpContainer/PlayerStatusEffectContainer" unique_id=115698679 instance=ExtResource("3_i2fsl")]
+layout_mode = 2
 
 [node name="StateDebugLabel" type="Label" parent="PlayerHpContainer" unique_id=2098274902]
 visible = false
