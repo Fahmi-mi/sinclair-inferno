@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://nqqpbyvgt2s6" path="res://assets/textures/placeholders/ace.png" id="1_4xv74"]
 [ext_resource type="Script" uid="uid://covc6efnamkaj" path="res://src/ui/enemy_stat_pop_up.gd" id="1_73nuj"]
 [ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="2_7qpei"]
+[ext_resource type="PackedScene" uid="uid://cvx7otslssdvl" path="res://src/ui/enemy_status_effect.tscn" id="4_nm8u8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_73nuj"]
 bg_color = Color(0.57, 0.51813, 0.3477, 0.627451)
@@ -166,21 +167,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_7qpei")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="StatusEffectExample" type="TextureRect" parent="HBoxContainer/StatusEffectContainer" unique_id=319468282]
+[node name="EnemyStatusEffect" parent="HBoxContainer/StatusEffectContainer" unique_id=1892593989 instance=ExtResource("4_nm8u8")]
 layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 0
-texture = ExtResource("1_4xv74")
-expand_mode = 4
-stretch_mode = 4
 
-[node name="StatusEffectExample2" type="TextureRect" parent="HBoxContainer/StatusEffectContainer" unique_id=1252422728]
+[node name="EnemyStatusEffect2" parent="HBoxContainer/StatusEffectContainer" unique_id=1979852977 instance=ExtResource("4_nm8u8")]
 layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 0
-texture = ExtResource("1_4xv74")
-expand_mode = 4
-stretch_mode = 4
 
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="HBoxContainer/CounterCardVbox/CounterCard" to="." method="_on_counter_card_mouse_entered"]

@@ -66,7 +66,7 @@ position = Vector2(840, 280)
 [node name="BattleHUD" parent="CanvasLayer" unique_id=672576242 instance=ExtResource("11_hud")]
 
 [node name="EnemyStatPopUp" parent="CanvasLayer" unique_id=1833955305 instance=ExtResource("13_ugd1u")]
-offset_left = 621.0
-offset_top = 140.0
-offset_right = 621.0
-offset_bottom = 140.0
+offset_left = 500.0
+offset_top = 120.0
+offset_right = 500.0
+offset_bottom = 120.0
