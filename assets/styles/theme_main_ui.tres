@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://b5srpgjkdvjjc"]
+
+[ext_resource type="StyleBox" uid="uid://ch1p3crsoafb1" path="res://assets/styles/style_health_bar_background.tres" id="1_16bk6"]
+[ext_resource type="StyleBox" uid="uid://jrjp1rsploq2" path="res://assets/styles/style_health_bar_fill.tres" id="2_xql5y"]
+
+[resource]
+ProgressBar/styles/background = ExtResource("1_16bk6")
+ProgressBar/styles/fill = ExtResource("2_xql5y")

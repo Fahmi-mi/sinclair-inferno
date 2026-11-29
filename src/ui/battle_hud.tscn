@@ -1,18 +1,21 @@
 [gd_scene format=3 uid="uid://qifjljbtagpv"]
 
 [ext_resource type="Script" uid="uid://dwwmybqsoqfvj" path="res://src/ui/battle_hud.gd" id="1_1el5f"]
+[ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="2_11l1c"]
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="2_card_data"]
 [ext_resource type="Script" uid="uid://ckpfyrpphjvdb" path="res://src/cards/card_manager.gd" id="3_card_manager"]
-[ext_resource type="PackedScene" uid="uid://b3iqmq6l3h7x5" path="res://src/cards/card_ui.tscn" id="4_card_ui"]
 [ext_resource type="Resource" path="res://src/resources/cards/card_basic_attack.tres" id="5_card_attack"]
 [ext_resource type="Resource" path="res://src/resources/cards/card_basic_defense.tres" id="6_card_defense"]
 [ext_resource type="Resource" path="res://src/resources/cards/card_skills_rage.tres" id="7_card_rage"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8cqn"]
-bg_color = Color(0.8784314, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk5x8"]
-bg_color = Color(0.28310657, 0.60247254, 1, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11l1c"]
+bg_color = Color(0.24044764, 0.58338743, 1, 0.5254902)
+border_width_right = 6
+border_color = Color(0.8762788, 0.843401, 0.74136156, 1)
+corner_radius_top_left = 30
+corner_radius_bottom_right = 30
+corner_detail = 1
+anti_aliasing = false
 
 [node name="BattleHUD" type="Control" unique_id=1378478561]
 layout_mode = 3
@@ -41,7 +44,8 @@ text = "CARNAL WRATH"
 [node name="EnemyHpBar" type="ProgressBar" parent="EnemyBarContainer" unique_id=1811647296]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
-theme_override_styles/fill = SubResource("StyleBoxFlat_w8cqn")
+theme = ExtResource("2_11l1c")
+step = 1.0
 show_percentage = false
 
 [node name="PlayerHpContainer" type="VBoxContainer" parent="." unique_id=516923698]
@@ -54,7 +58,9 @@ offset_bottom = 300.0
 [node name="PlayerHpBar" type="ProgressBar" parent="PlayerHpContainer" unique_id=1202287658]
 custom_minimum_size = Vector2(140, 18)
 layout_mode = 2
-theme_override_styles/fill = SubResource("StyleBoxFlat_kk5x8")
+theme = ExtResource("2_11l1c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_11l1c")
+step = 1.0
 show_percentage = false
 
 [node name="StateDebugLabel" type="Label" parent="PlayerHpContainer" unique_id=2098274902]
@@ -102,7 +108,6 @@ grow_vertical = 0
 theme_override_constants/separation = 24
 alignment = 1
 script = ExtResource("3_card_manager")
-card_ui_scene = ExtResource("4_card_ui")
 cards = Array[ExtResource("2_card_data")]([ExtResource("5_card_attack"), ExtResource("6_card_defense"), ExtResource("7_card_rage")])
 
 [node name="ResultPanel" type="PanelContainer" parent="." unique_id=33018469]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxofyrqeux76a"]
 
 [ext_resource type="Script" uid="uid://cqx3mxaclb8ac" path="res://src/world/battle_test.gd" id="1_battle_test"]
+[ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/2ozwjmoow19a1.jpg" id="2_jimmv"]
 [ext_resource type="Script" uid="uid://rq4rajd4l4aa" path="res://src/core/turn/turn_manager.gd" id="2_turn_manager"]
 [ext_resource type="Script" uid="uid://oh35d3xmj771" path="res://src/core/turn/turn_state_machine.gd" id="3_turn_sm"]
 [ext_resource type="Script" uid="uid://chamoyiiqdu48" path="res://src/core/turn/states/battle_start_state.gd" id="4_battle_start"]
@@ -15,11 +16,20 @@
 [node name="BattleTest" type="Node2D" unique_id=445052981]
 script = ExtResource("1_battle_test")
 
+[node name="Background" type="TextureRect" parent="." unique_id=284278764]
+offset_left = -137.0
+offset_top = -22.0
+offset_right = 1250.0
+offset_bottom = 733.0
+texture = ExtResource("2_jimmv")
+expand_mode = 1
+stretch_mode = 4
+
 [node name="GroundLine" type="ColorRect" parent="." unique_id=1242984736]
 offset_top = 380.0
 offset_right = 1152.0
-offset_bottom = 384.0
-color = Color(0.2, 0.2, 0.2, 1)
+offset_bottom = 646.0
+color = Color(0, 0, 0, 1)
 
 [node name="TurnManager" type="Node" parent="." unique_id=280783248]
 script = ExtResource("2_turn_manager")
