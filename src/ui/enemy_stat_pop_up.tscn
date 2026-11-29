@@ -63,6 +63,7 @@ theme_override_constants/margin_bottom = 2
 [node name="CounterDescription" type="RichTextLabel" parent="HBoxContainer/CounterCardVbox/CounterCard/CounterPanel/MarginContainer" unique_id=210793734]
 layout_mode = 2
 theme = ExtResource("2_7qpei")
+theme_override_font_sizes/normal_font_size = 12
 text = "If you use card [card Name] dfdfdfdsff afdfafffaf"
 fit_content = true
 scroll_active = false
@@ -80,55 +81,80 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="SkillAndStatsVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer" unique_id=2063989701]
+[node name="SkillsAndStatVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer" unique_id=244078883]
 layout_mode = 2
+theme_override_constants/separation = 17
 
-[node name="PassiveComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox" unique_id=311710131]
+[node name="StatsVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=335980558]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox/PassiveComponent" unique_id=1635416861]
+[node name="Label" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=236667169]
 layout_mode = 2
 theme = ExtResource("2_7qpei")
 theme_override_font_sizes/font_size = 20
+text = "Enemy Name"
+
+[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=147858797]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox/StatContainer" unique_id=1607618543]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Max Hp: 100"
+
+[node name="SkillsVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=2063989701]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.75
+
+[node name="PassiveComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=311710131]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/PassiveComponent" unique_id=1635416861]
+layout_mode = 2
+theme = ExtResource("2_7qpei")
 text = "Passive Name"
 
-[node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox/PassiveComponent" unique_id=115740508]
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/PassiveComponent" unique_id=115740508]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_7qpei")
+theme_override_font_sizes/normal_font_size = 10
 text = "Passive Description"
 
-[node name="AttackComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox" unique_id=294599518]
+[node name="AttackComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=294599518]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox/AttackComponent" unique_id=2116920432]
+[node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/AttackComponent" unique_id=2116920432]
 layout_mode = 2
 theme = ExtResource("2_7qpei")
-theme_override_font_sizes/font_size = 20
 text = "Attack Name"
 
-[node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox/AttackComponent" unique_id=142991631]
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/AttackComponent" unique_id=142991631]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_7qpei")
+theme_override_font_sizes/normal_font_size = 10
 text = "Attack Description"
 
-[node name="SkillComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox" unique_id=55466499]
+[node name="SkillComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=55466499]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox/SkillComponent" unique_id=1490267666]
+[node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/SkillComponent" unique_id=1490267666]
 layout_mode = 2
 theme = ExtResource("2_7qpei")
-theme_override_font_sizes/font_size = 20
 text = "Skill Name"
 
-[node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillAndStatsVbox/SkillComponent" unique_id=162698349]
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/SkillComponent" unique_id=162698349]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_7qpei")
+theme_override_font_sizes/normal_font_size = 10
 text = "Passive Description"
 
 [node name="BorderPanelOverlay" type="Panel" parent="HBoxContainer/SkillAndStatPanel" unique_id=2071303154]
