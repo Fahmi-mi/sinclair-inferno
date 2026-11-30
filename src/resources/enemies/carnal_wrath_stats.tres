@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://dswhrqnuenq4f"]
+
+[ext_resource type="PackedScene" uid="uid://b1sy17ulsi73o" path="res://src/entities/enemy/wrath/wrath.tscn" id="1_plcqg"]
+[ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="2_7uyay"]
+
+[resource]
+script = ExtResource("2_7uyay")
+entity_name = "CARNAL WRATH"
+entity_id = "wrath"
+max_hp = 40
+packed_scene = ExtResource("1_plcqg")
+metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

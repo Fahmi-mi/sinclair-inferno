@@ -10,9 +10,11 @@
 [ext_resource type="Script" uid="uid://cyp0c02gb8a81" path="res://src/core/turn/states/enemy_turn_state.gd" id="7_enemy_turn"]
 [ext_resource type="Script" uid="uid://bdvpffjadsoda" path="res://src/core/turn/states/battle_end_state.gd" id="8_battle_end"]
 [ext_resource type="PackedScene" uid="uid://b5o1mtya3un5h" path="res://src/entities/player/player_entity.tscn" id="9_player"]
-[ext_resource type="PackedScene" uid="uid://b1sy17ulsi73o" path="res://src/entities/enemy/enemy_entity.tscn" id="10_enemy"]
 [ext_resource type="PackedScene" uid="uid://qifjljbtagpv" path="res://src/ui/battle_hud.tscn" id="11_hud"]
+[ext_resource type="Script" uid="uid://dsyvf2absrddq" path="res://src/core/entity/enemy_manager.gd" id="11_kogbu"]
+[ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="12_entity_data"]
 [ext_resource type="PackedScene" uid="uid://bjexm70e30j2i" path="res://src/ui/enemy_stat_pop_up.tscn" id="13_ugd1u"]
+[ext_resource type="Resource" uid="uid://dswhrqnuenq4f" path="res://src/resources/enemies/carnal_wrath_stats.tres" id="14_carnal_wrath"]
 
 [node name="BattleTest" type="Node2D" unique_id=445052981]
 script = ExtResource("1_battle_test")
@@ -57,9 +59,12 @@ script = ExtResource("8_battle_end")
 
 [node name="PlayerEntity" parent="." unique_id=829193235 instance=ExtResource("9_player")]
 position = Vector2(230, 340)
+max_hp = 100
 
-[node name="EnemyEntity" parent="." unique_id=456265547 instance=ExtResource("10_enemy")]
+[node name="EnemyManager" type="Node2D" parent="." unique_id=761547973]
 position = Vector2(840, 280)
+script = ExtResource("11_kogbu")
+enemies = Array[ExtResource("12_entity_data")]([ExtResource("14_carnal_wrath")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=486318476]
 

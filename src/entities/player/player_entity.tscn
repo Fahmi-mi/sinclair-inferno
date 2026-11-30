@@ -1,28 +1,23 @@
 [gd_scene format=3 uid="uid://b5o1mtya3un5h"]
 
+[ext_resource type="PackedScene" uid="uid://bc1ro2dv4wjjh" path="res://src/entities/base_entity.tscn" id="1_3jgaa"]
 [ext_resource type="Script" uid="uid://d1o0l3htw16hl" path="res://src/entities/player/player_entity.gd" id="1_ucpjk"]
-[ext_resource type="Resource" path="res://src/resources/sinclair_stats.tres" id="2_3jgaa"]
-[ext_resource type="Script" uid="uid://b76umkisn64fi" path="res://src/core/entity/stats_component.gd" id="3_67g3w"]
-[ext_resource type="Script" uid="uid://uakmhb8oy703" path="res://src/core/entity/entity_state_machine.gd" id="4_y3i3l"]
 
-[node name="PlayerEntity" type="Node2D" unique_id=847542508]
+[node name="PlayerEntity" unique_id=1142622282 instance=ExtResource("1_3jgaa")]
 script = ExtResource("1_ucpjk")
-default_stats = ExtResource("2_3jgaa")
+attack = 5
+defense = 5
+heal = 5
+max_hp = 100
 
-[node name="StatsComponent" type="Node" parent="." unique_id=1991965268]
-script = ExtResource("3_67g3w")
-
-[node name="EntityStateMachine" type="Node" parent="." unique_id=520528438]
-script = ExtResource("4_y3i3l")
-
-[node name="PlaceholderVisual" type="ColorRect" parent="."]
+[node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=732966878]
 offset_left = -24.0
 offset_top = -40.0
 offset_right = 24.0
 offset_bottom = 40.0
 color = Color(0.28, 0.6, 1, 1)
 
-[node name="NameLabel" type="Label" parent="PlaceholderVisual"]
+[node name="NameLabel" type="Label" parent="PlaceholderVisual" index="0" unique_id=1540585675]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

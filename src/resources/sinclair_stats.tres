@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EntityStats" format=3]
 
-[ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_stats.gd" id="1_entity_stats"]
+[ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="1_entity_stats"]
 
 [resource]
 script = ExtResource("1_entity_stats")
