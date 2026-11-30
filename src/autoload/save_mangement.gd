@@ -12,6 +12,8 @@ func _ready() -> void:
 
 func _save():
 	var file = FileAccess.open_encrypted_with_pass(path_to_save, FileAccess.WRITE, 'TURNBASE#1')
+	if file == null:
+		return
 	file.store_var(content_to_save.duplicate())
 	file.close()
 	

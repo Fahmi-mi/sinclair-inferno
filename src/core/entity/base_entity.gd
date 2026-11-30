@@ -33,6 +33,7 @@ func modify_health(amount: int) -> void:
 			#play_action_state(EntityStateMachine.State.DEFEND)
 			return
 		amount = -remaining_damage
+
 	current_hp = clampi(current_hp + amount, 0, max_hp)
 	EventBus.on_entity_hp_changed.emit(self, current_hp, max_hp)
 

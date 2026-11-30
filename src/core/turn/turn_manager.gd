@@ -17,6 +17,8 @@ var active_enemy_index: int = 0
 func _ready() -> void:
 	if not EventBus.on_action_requested.is_connected(_on_action_requested):
 		EventBus.on_action_requested.connect(_on_action_requested)
+	if not EventBus.on_end_turn_requested.is_connected(request_end_turn):
+		EventBus.on_end_turn_requested.connect(request_end_turn)
 
 func _on_action_requested(action_id: String) -> void:
 	request_player_action(action_id)

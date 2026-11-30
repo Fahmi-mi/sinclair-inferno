@@ -1,31 +1,34 @@
 extends TurnState
 
+
 func enter() -> void:
 	var action := turn_manager.pending_action
 	turn_manager.pending_action = {}
-	
+
 	var actor: BaseEntity = action.get("actor")
 	var action_type: String = action.get("type", "")
 	var target: BaseEntity = action.get("target")
-	
+
 	if actor != null and actor.is_alive():
-		_execute_action(actor, action_type, target)
-		
+		await _execute_action(actor, action_type, target)
+
 	if not turn_manager.player.is_alive() or turn_manager.get_alive_enemies().is_empty():
 		transitioned.emit("battle_end")
 		return
-		
+
 	if turn_manager.current_owner == TurnManager.TurnOwner.PLAYER:
 		transitioned.emit("player_turn")
 	else:
 		turn_manager.active_enemy_index += 1
 		transitioned.emit("enemy_turn")
-		
+
+
 func _execute_action(actor: BaseEntity, action_type: String, target: BaseEntity) -> void:
 	if actor is PlayerEntity:
-		_execute_player_action(actor, action_type, target)
+		await _execute_player_action(actor, action_type, target)
 	elif actor is EnemyEntity:
-		_execute_enemy_action(actor, action_type, target)
+		await _execute_enemy_action(actor, action_type, target)
+
 
 func _execute_player_action(player: PlayerEntity, action_type: String, target: BaseEntity) -> void:
 	match action_type:
@@ -42,11 +45,12 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 		"rage":
 			print("rage")
 
+
 func _execute_enemy_action(enemy: EnemyEntity, action_type: String, target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
 	match action_type:
 		"basic":
-			enemy.basic_action(target)
+			await enemy.basic_action(target)
 		"skills":
-			enemy.skills_action(target)
+			await enemy.skills_action(target)

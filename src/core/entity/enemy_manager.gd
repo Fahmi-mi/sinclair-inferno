@@ -58,8 +58,10 @@ func spawn_enemy(data: EntityData) -> EnemyEntity:
 		push_warning("EnemyManager: packed_scene root harus extends EnemyEntity.")
 		instance.queue_free()
 		return null
-
+		
 	current_enemy = instance as EnemyEntity
+	current_enemy.entity_data = data
+	current_enemy.enemy_name = data.entity_name
 	add_child(current_enemy)
 	return current_enemy
 
