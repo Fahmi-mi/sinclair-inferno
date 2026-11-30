@@ -89,18 +89,36 @@ size_flags_vertical = 3
 
 [node name="EnemyName" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=236667169]
 layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("2_7qpei")
 theme_override_font_sizes/font_size = 20
 text = "Enemy Name"
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=1790069521]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_7qpei")
+theme_override_font_sizes/normal_font_size = 10
+text = "Enemy description"
+scroll_active = false
 
 [node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=147858797]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Label" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox/StatContainer" unique_id=1607618543]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Max Hp: 100"
+
+[node name="Border" type="ColorRect" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=551447620]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.02
+color = Color(0.8980392, 0.8666667, 0.7490196, 1)
 
 [node name="SkillsVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=2063989701]
 layout_mode = 2
