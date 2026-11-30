@@ -1,19 +1,27 @@
 class_name EnemyEntity
 extends BaseEntity
 
+var enemy_name: String = "Enemy"
 var _turn_counter: int = 0
 
 func _ready() -> void:
 	if not is_in_group("enemy"):
 		add_to_group("enemy")
-		
-func setup(stats_data: EntityStats = null, starting_hp: int = -1) -> void:
-	_turn_counter = 0
-	super.setup(stats_data, starting_hp)
+	super._ready()
+
+func basic_action(_target: BaseEntity) -> void:
+	pass
 	
+func skills_action(_target: BaseEntity) -> void:
+	pass
+
+func apply_passive() -> void:
+	pass
+
+func card_trigger(_card_id: String, _target: BaseEntity) -> void:
+	pass
+
 func decide_action() -> String:
 	_turn_counter += 1
-	if _turn_counter % 3 == 0:
-		return "defend"
-		
-	return "attack"
+	var actions = ["basic", "skills"]
+	return actions.pick_random()

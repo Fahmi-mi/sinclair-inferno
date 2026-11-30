@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="2_11l1c"]
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="2_card_data"]
 [ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="3_b2lud"]
-[ext_resource type="Script" uid="uid://ckpfyrpphjvdb" path="res://src/cards/card_manager.gd" id="3_card_manager"]
+[ext_resource type="Script" uid="uid://ckpfyrpphjvdb" path="res://src/core/card/card_manager.gd" id="3_card_manager"]
 [ext_resource type="StyleBox" uid="uid://dddh7a5tugjij" path="res://assets/styles/style_button_main_ui.tres" id="4_xp5yr"]
 [ext_resource type="Resource" path="res://src/resources/cards/card_basic_attack.tres" id="5_card_attack"]
 [ext_resource type="StyleBox" uid="uid://cfcpkvjv2xsil" path="res://assets/styles/style_button_hovered_main_ui.tres" id="5_i2fsl"]

@@ -38,6 +38,7 @@ func _on_turn_started(is_player_turn: bool) -> void:
 	_set_actions_enabled(is_player_turn)
 	
 func _on_entity_hp_changed(entity: Node, current_hp: int, max_hp: int) -> void:
+	print("Ganti Darah")
 	if entity.is_in_group("player"):
 		player_hp_bar.max_value = max_hp
 		player_hp_bar.value = current_hp

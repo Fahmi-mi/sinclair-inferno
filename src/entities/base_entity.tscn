@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bc1ro2dv4wjjh"]
+
+[ext_resource type="Script" uid="uid://bovg04bwow3bp" path="res://src/core/entity/base_entity.gd" id="1_y4301"]
+[ext_resource type="Script" uid="uid://uakmhb8oy703" path="res://src/core/entity/entity_state_machine.gd" id="2_c3gtr"]
+
+[node name="BaseEntity" type="Node2D" unique_id=1142622282]
+script = ExtResource("1_y4301")
+
+[node name="EntityStateMachine" type="Node" parent="." unique_id=88069985]
+script = ExtResource("2_c3gtr")

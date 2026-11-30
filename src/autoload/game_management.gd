@@ -26,7 +26,8 @@ func get_player_starting_hp(default_max_hp: int) -> int:
 		return default_max_hp
 		
 	return mini(player_current_hp, default_max_hp)
-	
+
+
 func _on_entity_hp_changed(entity: Node, current_hp: int, _max_hp: int) -> void:
 	if entity != null and entity.is_in_group("player"):
 		player_current_hp = current_hp
