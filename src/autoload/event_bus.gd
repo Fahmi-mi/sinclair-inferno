@@ -4,6 +4,7 @@ extends Node
 signal on_battle_started
 signal on_turn_started(is_player_turn: bool)
 signal on_action_requested(action_id: String)
+signal on_end_turn_requested
 signal on_entity_hp_changed(entity: Node, current_hp: int, max_hp: int)
 signal on_entity_state_changed(entity: Node, state_name: String)
 signal on_entity_died(entity: Node)

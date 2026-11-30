@@ -12,7 +12,6 @@ func _ready() -> void:
 	if enemy_manager.current_enemy_data != null:
 		battle_hud.set_enemy_name(enemy_manager.current_enemy_data.entity_name)
 		
-	battle_hud.end_turn_pressed.connect(func() -> void: turn_manager.request_end_turn())
 	battle_hud.continue_pressed.connect(_on_continue_pressed)
 	
 	var enemies: Array[EnemyEntity] = []
