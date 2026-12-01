@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bc1ro2dv4wjjh" path="res://src/entities/base_entity.tscn" id="1_base"]
+[ext_resource type="Script" path="res://src/entities/enemy/pride/pride.gd" id="2_pride"]
+
+[node name="Pride" instance=ExtResource("1_base")]
+script = ExtResource("2_pride")
+
+[node name="PlaceholderVisual" type="ColorRect" parent="." index="1"]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 100.0
+color = Color(0.65, 0.25, 0.75, 1)
+
+[node name="NameLabel" type="Label" parent="PlaceholderVisual" index="0"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -12.0
+offset_right = 56.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pride"
+horizontal_alignment = 1
