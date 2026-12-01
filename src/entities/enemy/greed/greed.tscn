@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://f20fohlim8cy"]
+
+[ext_resource type="PackedScene" uid="uid://bc1ro2dv4wjjh" path="res://src/entities/base_entity.tscn" id="1_30jwh"]
+[ext_resource type="Script" uid="uid://85ojm0lb05al" path="res://src/entities/enemy/greed/greed.gd" id="2_01nu7"]
+
+[node name="Greed" unique_id=1142622282 instance=ExtResource("1_30jwh")]
+script = ExtResource("2_01nu7")
+
+[node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=1897385375]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 100.0
+color = Color(1.92523e-07, 0.58530754, 0.21136212, 1)
+
+[node name="NameLabel" type="Label" parent="PlaceholderVisual" index="0" unique_id=195753595]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -12.0
+offset_right = 56.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Greed"
+horizontal_alignment = 1

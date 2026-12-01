@@ -5,6 +5,10 @@
 
 [node name="Wrath" unique_id=1142622282 instance=ExtResource("1_0hggn")]
 script = ExtResource("1_w8bov")
+percentage_hp = 0.9
+max_damage = 35
+base_dmg = 5
+max_hp = 180
 
 [node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=1116161740]
 offset_left = -60.0
@@ -26,5 +30,5 @@ offset_right = 56.0
 offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Enemy"
+text = "Wrath"
 horizontal_alignment = 1
