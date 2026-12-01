@@ -1,13 +1,14 @@
 class_name BaseEntity
 extends Node2D
 
-#signal action_animation_finished
+signal action_animation_finished
 
 var entity_data: EntityData
 @export var max_hp: int = 20
-#@onready var state_machine: EntityStateMachine = get_node_or_null("EntityStateMachine")
+@onready var state_machine: EntityStateMachine = get_node_or_null("EntityStateMachine")
+@onready var animated_sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
-#var _signals_bound: bool = false
+var _signals_bound: bool = false
 var current_hp: int
 var shield: int = 0
 var shield_duration: int = 0
@@ -17,12 +18,13 @@ func _ready() -> void:
 	if entity_data != null:
 		max_hp = entity_data.max_hp
 	current_hp = max_hp
-	#_bind_internal_signals()
+	_bind_internal_signals()
 	
 func setup() -> void:
-	#_bind_internal_signals()
-	#if state_machine != null:
-		#state_machine.reset_to_idle()
+	_bind_internal_signals()
+	if state_machine != null:
+		state_machine.bind_sprite(animated_sprite)
+		state_machine.reset_to_idle()
 	EventBus.on_entity_hp_changed.emit(self, current_hp, max_hp)
 	EventBus.on_entity_shield_changed.emit(self, shield)
 	EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
@@ -46,6 +48,7 @@ func clear_shield() -> void:
 	
 func modify_health(amount: int) -> int:
 	if not is_alive() and amount < 0:
+		action_animation_finished.emit.call_deferred()
 		return 0
 		
 	if amount < 0 and shield > 0:
@@ -55,7 +58,7 @@ func modify_health(amount: int) -> int:
 		EventBus.on_entity_shield_changed.emit(self, shield)
 		var remaining_damage := incoming_damage - absorbed
 		if remaining_damage == 0:
-			#play_action_state(EntityStateMachine.State.DEFEND)
+			play_action_state(EntityStateMachine.State.DEFEND)
 			return 0
 		amount = -remaining_damage
 		
@@ -64,21 +67,21 @@ func modify_health(amount: int) -> int:
 	EventBus.on_entity_hp_changed.emit(self, current_hp, max_hp)
 	
 	if amount < 0 and not is_alive():
-		#play_action_state(EntityStateMachine.State.DEAD)
+		play_action_state(EntityStateMachine.State.DEAD)
 		on_death()
-	#elif amount < 0:
-		#play_action_state(EntityStateMachine.State.HIT)
+	elif amount < 0:
+		play_action_state(EntityStateMachine.State.HIT)
 		
 	return maxi(0, prev_hp - current_hp)
 	
 func on_death() -> void:
 	EventBus.on_entity_died.emit(self)
 	
-#func play_action_state(state: EntityStateMachine.State) -> void:
-	#if state_machine != null:
-		#state_machine.play_state(state)
-	#else:
-		#action_animation_finished.emit.call_deferred()
+func play_action_state(state: EntityStateMachine.State) -> void:
+	if state_machine != null:
+		state_machine.play_state(state)
+	else:
+		action_animation_finished.emit.call_deferred()
 		
 func reset_turn_modifiers() -> void:
 	if shield > 0 and shield_duration > 0:
@@ -152,7 +155,7 @@ func process_turn_statuses() -> void:
 			else:
 				entry["duration"] = duration
 			changed = true
-
+			
 	if changed:
 		EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
 		
@@ -161,3 +164,18 @@ func on_hit_received(_attacker: BaseEntity, _raw_damage: int) -> void:
 	
 func is_alive() -> bool:
 	return current_hp > 0
+	
+func _bind_internal_signals() -> void:
+	if _signals_bound or state_machine == null:
+		return
+		
+	_signals_bound = true
+	
+	state_machine.state_changed.connect(
+		func(state_name: String) -> void:
+			EventBus.on_entity_state_changed.emit(self, state_name)
+	)
+	state_machine.action_animation_finished.connect(
+		func() -> void:
+			action_animation_finished.emit()
+	)

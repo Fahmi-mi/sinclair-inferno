@@ -32,14 +32,14 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 		"attack":
 			if target == null or not target.is_alive():
 				return
-			#player.play_action_state(EntityStateMachine.State.ATTACK)
-			#await player.action_animation_finished
+			player.play_action_state(EntityStateMachine.State.ATTACK)
+			await player.action_animation_finished
 			var dealt := target.modify_health(-player.attack)
+			await target.action_animation_finished
 			await target.on_hit_received(player, dealt)
-			#await target.action_animation_finished
 		"defend":
 			player.defend()
-			#await player.action_animation_finished
+			await player.action_animation_finished
 		"rage":
 			print("rage")
 		_:
@@ -47,7 +47,7 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 			if enemy_target == null:
 				enemy_target = turn_manager.get_first_alive_enemy()
 			if enemy_target != null and enemy_target.is_alive():
-				enemy_target.card_trigger(action_type, player)
+				await enemy_target.card_trigger(action_type, player)
 				
 func _execute_enemy_action(enemy: EnemyEntity, action_type: String, target: BaseEntity) -> void:
 	if target == null or not target.is_alive():

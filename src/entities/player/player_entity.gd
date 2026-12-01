@@ -18,11 +18,11 @@ func setup() -> void:
 	
 func defend() -> void:
 	if not is_alive():
-		#action_animation_finished.emit.call_deferred()
+		action_animation_finished.emit.call_deferred()
 		return
 	add_shield(defense, 1)
 	print("Shield nambah ", defense)
-	#play_action_state(EntityStateMachine.State.DEFEND)
+	play_action_state(EntityStateMachine.State.DEFEND)
 	
 func reset_turn_modifiers() -> void:
 	super.reset_turn_modifiers()

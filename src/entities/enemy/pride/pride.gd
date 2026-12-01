@@ -19,7 +19,10 @@ func basic_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
 		
+	play_action_state(EntityStateMachine.State.ATTACK)
+	await action_animation_finished
 	target.modify_health(-basic_damage)
+	await target.action_animation_finished
 	_apply_random_passive(target)
 	EventBus.on_enemy_skill_used.emit(self, "basic")
 	
@@ -27,11 +30,16 @@ func skills_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
 		
+	play_action_state(EntityStateMachine.State.ATTACK)
+	await action_animation_finished
 	target.modify_health(-skill_damage)
+	await target.action_animation_finished
 	var passive_result := _apply_random_passive(target)
 	match passive_result:
 		"dot":
-			target.trigger_status("dot")
+			if target.has_status("dot") and dot_damage_per_stack > 0:
+				target.trigger_status("dot")
+				await target.action_animation_finished
 		"regen":
 			trigger_status("regen")
 	set_cooldown("skills", skill_cooldown_turns)

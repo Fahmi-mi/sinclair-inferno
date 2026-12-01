@@ -18,28 +18,37 @@ extends EnemyEntity
 func basic_action(_target: BaseEntity) -> void:
 	add_shield(basic_shield_amount, basic_shield_duration)
 	EventBus.on_enemy_skill_used.emit(self, "basic")
+	play_action_state(EntityStateMachine.State.DEFEND)
+	await action_animation_finished
 	
 func skills_action(_target: BaseEntity) -> void:
 	var percent_value := int(round(thorn_enhance_percent * 100.0))
 	apply_status("thorn_enhance", "buff", 1, percent_value, thorn_enhance_duration)
 	set_cooldown("skills", skill_cooldown_turns)
 	EventBus.on_enemy_skill_used.emit(self, "skills")
+	play_action_state(EntityStateMachine.State.DEFEND)
+	await action_animation_finished
 	
 func on_hit_received(attacker: BaseEntity, _raw_damage: int) -> void:
 	if not is_alive() or attacker == null or not attacker.is_alive():
 		return
 		
 	var dmg := calculate_thorn_damage()
+	if dmg <= 0:
+		return
 	attacker.modify_health(-dmg)
 	EventBus.on_enemy_passive_triggered.emit(self, "thorn")
+	await attacker.action_animation_finished
 	
 func card_trigger(card_id: String, target: BaseEntity) -> bool:
 	if card_id != "sloth" or target == null or not target.is_alive():
 		return false
 		
 	var dmg := calculate_thorn_damage(true)
-	target.modify_health(-dmg)
 	EventBus.on_enemy_card_triggered.emit(self, card_id)
+	if dmg > 0:
+		target.modify_health(-dmg)
+		await target.action_animation_finished
 	return true
 	
 func decide_action(_player: PlayerEntity = null) -> String:
