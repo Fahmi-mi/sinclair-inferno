@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cw3pt677a2ms3"]
+
+[ext_resource type="Texture2D" uid="uid://cf40s34cibur7" path="res://assets/textures/placeholders/flamer.png" id="1_v1d8s"]
+
+[node name="EffectStatusIcon" type="TextureRect" unique_id=1174704434]
+texture = ExtResource("1_v1d8s")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="." unique_id=2029232044]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "2"
+vertical_alignment = 1

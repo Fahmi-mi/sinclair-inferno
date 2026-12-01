@@ -12,11 +12,13 @@ modulate_color = Color(1, 1, 1, 0.6745098)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7qpei"]
 
 [resource]
-Label/colors/font_color = Color(0.8903335, 0.8925441, 0.8486029, 1)
+Label/colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.6039216)
+Label/constants/shadow_offset_y = 2
 Label/fonts/font = ExtResource("1_xql5y")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_f2yug")
 ProgressBar/styles/background = ExtResource("1_16bk6")
 ProgressBar/styles/fill = ExtResource("2_xql5y")
-RichTextLabel/colors/default_color = Color(0.8901961, 0.89411765, 0.84705883, 1)
+RichTextLabel/colors/default_color = Color(0.65882355, 0.6313726, 0.5764706, 1)
 RichTextLabel/fonts/normal_font = ExtResource("1_xql5y")
 RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_7qpei")
