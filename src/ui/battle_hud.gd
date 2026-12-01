@@ -1,6 +1,5 @@
 extends Control
 
-signal end_turn_pressed
 signal continue_pressed
 
 @onready var enemy_name_label: Label = $EnemyBarContainer/EnemyNameLabel
@@ -22,7 +21,7 @@ var _enemy_hp_text: String = "0/0"
 func _ready() -> void:
 	result_panel.visible = false
 	
-	end_turn_button.pressed.connect(func() -> void: end_turn_pressed.emit())
+	end_turn_button.pressed.connect(func() -> void: EventBus.on_end_turn_requested.emit())
 	continue_button.pressed.connect(func() -> void: continue_pressed.emit())
 	
 	EventBus.on_turn_started.connect(_on_turn_started)

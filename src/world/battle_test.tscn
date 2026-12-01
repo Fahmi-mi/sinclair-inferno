@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="12_entity_data"]
 [ext_resource type="PackedScene" uid="uid://bjexm70e30j2i" path="res://src/ui/enemy_stat_pop_up.tscn" id="13_ugd1u"]
 [ext_resource type="Resource" uid="uid://dswhrqnuenq4f" path="res://src/resources/enemies/carnal_wrath_stats.tres" id="14_carnal_wrath"]
+[ext_resource type="Resource" path="res://src/resources/enemies/sloth_stats.tres" id="15_sloth"]
+[ext_resource type="Resource" path="res://src/resources/enemies/pride_stats.tres" id="16_pride"]
 
 [node name="BattleTest" type="Node2D" unique_id=445052981]
 script = ExtResource("1_battle_test")
@@ -59,12 +61,11 @@ script = ExtResource("8_battle_end")
 
 [node name="PlayerEntity" parent="." unique_id=829193235 instance=ExtResource("9_player")]
 position = Vector2(230, 340)
-max_hp = 100
 
 [node name="EnemyManager" type="Node2D" parent="." unique_id=761547973]
 position = Vector2(840, 280)
 script = ExtResource("11_kogbu")
-enemies = Array[ExtResource("12_entity_data")]([ExtResource("14_carnal_wrath")])
+enemies = Array[ExtResource("12_entity_data")]([ExtResource("14_carnal_wrath"), ExtResource("15_sloth"), ExtResource("16_pride")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=486318476]
 
