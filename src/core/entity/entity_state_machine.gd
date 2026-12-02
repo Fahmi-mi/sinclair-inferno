@@ -36,8 +36,7 @@ var _target_node: Node2D
 var _rest_position: Vector2 = Vector2.ZERO
 var _active_tween: Tween
 
-var phase: int = SaveMangement.get_defeated_enemies().size()
-#var phase: int = 4
+var phase: int = SaveMangement.get_current_phase()
 
 func set_phase(new_phase: int) -> void:
 	if new_phase == phase:

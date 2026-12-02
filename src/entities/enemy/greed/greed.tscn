@@ -257,4 +257,4 @@ horizontal_alignment = 1
 scale = Vector2(0.49253738, 0.4925373)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
-frame_progress = 0.09445976
+frame_progress = 0.96627903
