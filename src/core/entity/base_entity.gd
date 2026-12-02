@@ -160,7 +160,7 @@ func process_turn_statuses() -> void:
 		EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
 		
 func on_hit_received(_attacker: BaseEntity, _raw_damage: int) -> void:
-	pass
+	SoundManager.player_take_damage()
 	
 func is_alive() -> bool:
 	return current_hp > 0

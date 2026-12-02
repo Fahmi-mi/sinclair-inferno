@@ -29,7 +29,7 @@ func load_or_spawn_enemy() -> EnemyEntity:
 	return spawn_enemy(current_enemy_data)
 	
 func choose_enemy() -> EntityData:
-	var defeated := SaveMangement.get_defeated_enemies()
+	var defeated : Array[String] = SaveMangement.get_defeated_enemies()
 	var valid_enemies: Array[EntityData] = []
 	for data in enemies:
 		if data != null and data.packed_scene != null and not defeated.has(data.entity_id):
