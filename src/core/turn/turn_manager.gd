@@ -50,7 +50,7 @@ func begin_player_phase() -> void:
 	if player != null and player.is_alive():
 		player.reset_turn_modifiers()
 		player.process_turn_statuses()
-		
+		player.tick_cooldowns()
 	EventBus.on_turn_started.emit(true)
 	
 func begin_enemy_phase() -> void:

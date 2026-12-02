@@ -13,6 +13,7 @@ var current_hp: int
 var shield: int = 0
 var shield_duration: int = 0
 var active_statuses: Dictionary = {}
+var cooldowns: Dictionary = {}
 
 func _ready() -> void:
 	if entity_data != null:
@@ -21,6 +22,7 @@ func _ready() -> void:
 	_bind_internal_signals()
 	
 func setup() -> void:
+	cooldowns.clear()
 	_bind_internal_signals()
 	if state_machine != null:
 		state_machine.bind_sprite(animated_sprite)
@@ -163,7 +165,26 @@ func on_hit_received(_attacker: BaseEntity, _raw_damage: int) -> void:
 	#SoundManager.player_take_damage()
 	pass
 
-	
+func set_cooldown(cooldown_id: String, turns: int) -> void:
+	if turns > 0:
+		cooldowns[cooldown_id] = turns
+	else:
+		cooldowns.erase(cooldown_id)
+
+func get_cooldown(cooldown_id: String) -> int:
+	return int(cooldowns.get(cooldown_id, 0))
+
+func is_on_cooldown(cooldown_id: String) -> bool:
+	return get_cooldown(cooldown_id) > 0
+
+func tick_cooldowns() -> void:
+	for cooldown_id in cooldowns.keys():
+		var remaining := int(cooldowns[cooldown_id]) - 1
+		if remaining <= 0:
+			cooldowns.erase(cooldown_id)
+		else:
+			cooldowns[cooldown_id] = remaining
+
 func is_alive() -> bool:
 	return current_hp > 0
 	
