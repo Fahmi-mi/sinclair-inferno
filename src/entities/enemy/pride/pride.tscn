@@ -236,6 +236,7 @@ regen_heal_per_stack = 4
 regen_duration = 2
 
 [node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=504400121]
+visible = false
 offset_left = -60.0
 offset_top = -60.0
 offset_right = 60.0

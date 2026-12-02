@@ -340,6 +340,7 @@ heal = 5
 max_hp = 100
 
 [node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=732966878]
+visible = false
 offset_left = -24.0
 offset_top = -40.0
 offset_right = 24.0
@@ -364,7 +365,6 @@ text = "Sinclair"
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=1163135033]
-position = Vector2(0, 0.03)
 scale = Vector2(0.25472823, 0.2547282)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 animation = &"p1-idle"

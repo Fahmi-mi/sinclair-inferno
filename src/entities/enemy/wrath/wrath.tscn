@@ -227,9 +227,11 @@ script = ExtResource("1_w8bov")
 percentage_hp = 0.9
 max_damage = 35
 base_dmg = 5
+skill_cooldown_turns = 2
 max_hp = 180
 
 [node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=1116161740]
+visible = false
 offset_left = -60.0
 offset_top = -60.0
 offset_right = 60.0
