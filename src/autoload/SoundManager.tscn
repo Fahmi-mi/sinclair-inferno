@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bso63pmnbdvvr"]
+
+[ext_resource type="AudioStream" uid="uid://k6jknn35fpv4" path="res://assets/audio/turn-changes.wav" id="1_msqg6"]
+[ext_resource type="Script" uid="uid://cfc7mxm70soo1" path="res://src/autoload/sound_manager.gd" id="1_vlm70"]
+[ext_resource type="AudioStream" uid="uid://ccnkua0s0ciuj" path="res://assets/audio/inclair/tdamage-p2-1.wav" id="3_bgbss"]
+
+[node name="SoundManager" type="Control" unique_id=1840837843]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vlm70")
+
+[node name="TurnChanges" type="AudioStreamPlayer" parent="." unique_id=756345066]
+stream = ExtResource("1_msqg6")
+volume_db = -10.0
+
+[node name="TakeDamage" type="AudioStreamPlayer" parent="." unique_id=1100220784]
+stream = ExtResource("3_bgbss")

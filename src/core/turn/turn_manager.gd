@@ -43,6 +43,7 @@ func request_player_action(action_type: String, target: BaseEntity = null) -> vo
 func request_end_turn() -> void:
 	if state_machine.current_state != null:
 		state_machine.current_state.handle_end_turn()
+		SoundManager.play_turn_changes()
 		
 func begin_player_phase() -> void:
 	current_owner = TurnOwner.PLAYER

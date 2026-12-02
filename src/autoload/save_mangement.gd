@@ -96,3 +96,12 @@ func reset_run_data() -> void:
 	content_to_save["defeated_enemies"] = []
 	content_to_save["last_hp"] = null
 	_save()
+
+func get_current_phase() -> int:
+	var x: int = get_defeated_enemies().size()
+	if x >= 2:
+		return 3
+	if x >= 1:
+		return 2
+	return 1
+	

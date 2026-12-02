@@ -36,6 +36,20 @@ var _target_node: Node2D
 var _rest_position: Vector2 = Vector2.ZERO
 var _active_tween: Tween
 
+var phase: int = SaveMangement.get_current_phase()
+
+func set_phase(new_phase: int) -> void:
+	if new_phase == phase:
+		return
+	phase = new_phase
+	# Swap the idle loop right away; other states pick up the new phase next time they play
+	if _sprite and current_state == State.IDLE:
+		var anim := _get_anim_name()
+		if _sprite.sprite_frames and _sprite.sprite_frames.has_animation(anim):
+			_sprite.play(anim)
+func _get_anim_name() -> String:
+	return "p%d-%s" % [phase, get_state_name()]
+
 func _ready() -> void:
 	_target_node = get_parent() as Node2D
 	if _target_node != null:
@@ -67,7 +81,8 @@ func get_state_name() -> String:
 	return STATE_NAMES.get(current_state, "idle")
 	
 func _apply_current_state(emit_action_done: bool) -> void:
-	var anim_name := get_state_name()
+	#var anim_name := get_state_name()
+	var anim_name := _get_anim_name()
 	state_changed.emit(anim_name)
 	
 	if _sprite == null or _sprite.sprite_frames == null or not _sprite.sprite_frames.has_animation(anim_name):
