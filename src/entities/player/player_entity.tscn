@@ -334,9 +334,6 @@ animations = [{
 
 [node name="PlayerEntity" unique_id=1142622282 instance=ExtResource("1_3jgaa")]
 script = ExtResource("1_ucpjk")
-attack = 5
-defense = 5
-heal = 5
 max_hp = 100
 
 [node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=732966878]

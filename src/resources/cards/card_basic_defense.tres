@@ -13,4 +13,5 @@ desc_evo_sloth = "Kamu def slot"
 desc_evo_greed = "kamu greed def"
 desc_evo_wrath = "kamu wrath evo"
 desc_evo_pride = "kamu pride evo"
+shield = 5
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

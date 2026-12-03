@@ -26,6 +26,7 @@ func enter() -> void:
 			return
 		turn_manager.active_enemy_index += 1
 		
+	turn_manager.end_enemy_phase()
 	turn_manager.begin_player_phase()
 	if not turn_manager.player.is_alive():
 		transitioned.emit("battle_end")

@@ -11,7 +11,7 @@ func enter() -> void:
 func exit() -> void:
 	pass
 	
-func handle_player_action(_action_type: String, _target: BaseEntity) -> void:
+func handle_player_action(_action_type: String, _target: BaseEntity, _card_data: CardData = null) -> void:
 	pass
 	
 func handle_end_turn() -> void:

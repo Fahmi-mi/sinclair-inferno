@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
+[ext_resource type="Script" path="res://src/cards/card_status_entry.gd" id="2_status_entry"]
+[ext_resource type="PackedScene" uid="uid://bp271epl8frvk" path="res://src/ui/cards/card_skills_rage.tscn" id="3_visual"]
+
+[sub_resource type="Resource" id="Status_buff_damage"]
+script = ExtResource("2_status_entry")
+status_id = "buff_damage"
+stacks = 1
+
+[resource]
+script = ExtResource("1_card_data")
+id = "wrath"
+display_name = "Wrath"
+visual_scene = ExtResource("3_visual")
+cooldown_turns = 2
+self_statuses = Array[ExtResource("2_status_entry")]([SubResource("Status_buff_damage")])
+metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

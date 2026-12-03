@@ -24,13 +24,13 @@ func basic_action(target: BaseEntity) -> void:
 	play_action_state(EntityStateMachine.State.ATTACK)
 	print("Greed basic", damage)
 	await action_animation_finished
-	target.modify_health(-damage)
-	await target.action_animation_finished
+	await perform_attack_hit(target, damage)
+	if not is_alive():
+		return
 	self.modify_health(0.8 * damage)
 	apply_passive()
 	EventBus.on_enemy_skill_used.emit(self, "basic")
-	
-	
+
 func skills_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
@@ -56,7 +56,6 @@ func apply_passive() -> void:
 		self.basic_action(active_target)
 		chance_chain -= decrease_chance
 		is_chain_attack = true
-	
 
 func card_trigger(_card_id: String, _target: BaseEntity) -> bool:
 	if _card_id != "greed":

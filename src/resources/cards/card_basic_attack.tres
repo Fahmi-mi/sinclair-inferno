@@ -13,4 +13,5 @@ desc_evo_sloth = "Kamu jadi slot"
 desc_evo_greed = "Kamu jadi greed"
 desc_evo_wrath = "kamu jadi wrath"
 desc_evo_pride = "kamu jadi pride"
+damage = 10
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

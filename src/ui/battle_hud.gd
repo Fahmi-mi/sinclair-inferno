@@ -2,9 +2,13 @@ extends Control
 
 signal continue_pressed
 
+@export var status_effect_scene: PackedScene = preload("res://src/ui/enemy_status_effect.tscn")
+
 @onready var enemy_name_label: Label = %EnemyNameLabel
 @onready var enemy_hp_bar: ProgressBar = $EnemyBarContainer/EnemyHpBar
+@onready var enemy_status_container: HBoxContainer = $EnemyBarContainer/HBoxContainer/MarginContainer/EnemyEffectIconContainer
 @onready var player_hp_bar: ProgressBar = $PlayerHpContainer/PlayerHpBar
+@onready var player_status_container: HBoxContainer = $PlayerHpContainer/PlayerStatusEffectContainer
 @onready var state_debug_label: Label = $PlayerHpContainer/StateDebugLabel
 @onready var turn_label: Label = $TurnLabel
 @onready var card_manager: CardManager = $ActionBar
@@ -20,6 +24,8 @@ var _enemy_hp_text: String = "0/0"
 
 func _ready() -> void:
 	result_panel.visible = false
+	_clear_container(enemy_status_container)
+	_clear_container(player_status_container)
 	
 	end_turn_button.pressed.connect(func() -> void: EventBus.on_end_turn_requested.emit())
 	continue_button.pressed.connect(func() -> void: continue_pressed.emit())
@@ -27,6 +33,7 @@ func _ready() -> void:
 	EventBus.on_turn_started.connect(_on_turn_started)
 	EventBus.on_entity_hp_changed.connect(_on_entity_hp_changed)
 	EventBus.on_entity_state_changed.connect(_on_entity_state_changed)
+	EventBus.on_entity_statuses_changed.connect(_on_entity_statuses_changed)
 	EventBus.on_battle_ended.connect(_on_battle_ended)
 	
 func set_enemy_name(enemy_name: String) -> void:
@@ -54,7 +61,35 @@ func _on_entity_state_changed(entity: Node, state_name: String) -> void:
 	elif entity.is_in_group("enemy"):
 		_enemy_state = state_name
 	_refresh_debug_label()
-	
+
+func _on_entity_statuses_changed(entity: Node, statuses: Dictionary) -> void:
+	var target_container: HBoxContainer = null
+	if entity.is_in_group("player"):
+		target_container = player_status_container
+	elif entity.is_in_group("enemy"):
+		target_container = enemy_status_container
+	if target_container == null:
+		return
+		
+	_clear_container(target_container)
+	if status_effect_scene == null:
+		return
+		
+	for status_id in statuses.keys():
+		var icon := status_effect_scene.instantiate()
+		if icon is Control:
+			icon.custom_minimum_size = Vector2(22, 22)
+			icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		target_container.add_child(icon)
+		if icon.has_method("setup"):
+			icon.setup(str(status_id), statuses[status_id])
+
+func _clear_container(container: Node) -> void:
+	if container == null:
+		return
+	for child in container.get_children():
+		child.queue_free()
+
 func _refresh_debug_label() -> void:
 	state_debug_label.text = "Sinclair: %s [%s] | Enemy: %s [%s]" % [
 		_player_hp_text, _player_state, _enemy_hp_text, _enemy_state

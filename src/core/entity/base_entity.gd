@@ -15,6 +15,7 @@ var current_hp: int
 var shield: int = 0
 var shield_duration: int = 0
 var active_statuses: Dictionary = {}
+var cooldowns: Dictionary = {}
 var is_active_popup: bool = false
 
 func _ready() -> void:
@@ -41,9 +42,9 @@ func _update_collision_size() -> void:
 	var rect := collision_shape.shape as RectangleShape2D
 	rect.size = tex.get_size() * animated_sprite.scale.abs()
 	collision_shape.position = animated_sprite.position
-	
-	
+
 func setup() -> void:
+	cooldowns.clear()
 	_bind_internal_signals()
 	if state_machine != null:
 		state_machine.bind_sprite(animated_sprite)
@@ -51,8 +52,14 @@ func setup() -> void:
 	EventBus.on_entity_hp_changed.emit(self, current_hp, max_hp)
 	EventBus.on_entity_shield_changed.emit(self, shield)
 	EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
+	EventBus.on_entity_cooldowns_changed.emit(self, cooldowns.duplicate(true))
 	
 func add_shield(amount: int, duration: int = 1) -> void:
+	if amount <= 0:
+		return
+	if has_status(StatusDB.ID_FEAR):
+		var fear_percent := clampi(get_status_value(StatusDB.ID_FEAR), 0, 100)
+		amount = int(round(float(amount) * (1.0 - float(fear_percent) / 100.0)))
 	if amount <= 0:
 		return
 	shield += amount
@@ -61,20 +68,29 @@ func add_shield(amount: int, duration: int = 1) -> void:
 	else:
 		shield_duration = maxi(shield_duration, duration)
 	EventBus.on_entity_shield_changed.emit(self, shield)
-	
+
 func clear_shield() -> void:
 	if shield == 0 and shield_duration == 0:
 		return
 	shield = 0
 	shield_duration = 0
 	EventBus.on_entity_shield_changed.emit(self, shield)
-	
-func modify_health(amount: int) -> int:
+
+func modify_health(amount: int, ignore_shield: bool = false, apply_reduction: bool = true) -> int:
 	if not is_alive() and amount < 0:
 		action_animation_finished.emit.call_deferred()
 		return 0
 		
-	if amount < 0 and shield > 0:
+	var is_damage := amount < 0
+	if amount > 0 and has_status(StatusDB.ID_FEAR):
+		var fear_percent := clampi(get_status_value(StatusDB.ID_FEAR), 0, 100)
+		amount = int(round(float(amount) * (1.0 - float(fear_percent) / 100.0)))
+	elif is_damage and apply_reduction and has_status(StatusDB.ID_DAMAGE_REDUCTION):
+		var reduction_percent := clampi(get_status_value(StatusDB.ID_DAMAGE_REDUCTION), 0, 100)
+		var reduced := int(round(float(-amount) * (1.0 - float(reduction_percent) / 100.0)))
+		amount = -maxi(0, reduced)
+		
+	if amount < 0 and shield > 0 and not ignore_shield:
 		var incoming_damage := -amount
 		var absorbed := mini(shield, incoming_damage)
 		shield -= absorbed
@@ -84,6 +100,10 @@ func modify_health(amount: int) -> int:
 			play_action_state(EntityStateMachine.State.DEFEND)
 			return 0
 		amount = -remaining_damage
+		
+	if is_damage and amount == 0:
+		play_action_state(EntityStateMachine.State.DEFEND)
+		return 0
 		
 	var prev_hp := current_hp
 	current_hp = clampi(current_hp + amount, 0, max_hp)
@@ -112,21 +132,41 @@ func reset_turn_modifiers() -> void:
 		if shield_duration <= 0:
 			clear_shield()
 			
-func apply_status(status_id: String, status_type: String, stacks: int, value_per_stack: int, duration: int) -> void:
+func apply_status(
+	status_id: String,
+	status_type: String = "",
+	stacks: int = 1,
+	value_per_stack: int = -1,
+	duration: int = -2
+) -> void:
 	if not is_alive() or stacks <= 0:
 		return
 		
+	var resolved_type := status_type if not status_type.is_empty() else StatusDB.get_default_type(status_id)
+	var resolved_value := value_per_stack if value_per_stack >= 0 else StatusDB.get_default_value(status_id)
+	var resolved_duration := duration if duration != -2 else StatusDB.get_default_duration(status_id)
+	var is_stackable := StatusDB.is_stackable(status_id)
+	
 	if active_statuses.has(status_id):
 		var entry: Dictionary = active_statuses[status_id]
-		entry["stacks"] = int(entry["stacks"]) + stacks
-		entry["value_per_stack"] = value_per_stack
-		entry["duration"] = duration
+		if is_stackable:
+			entry["stacks"] = int(entry["stacks"]) + stacks
+			entry["value_per_stack"] = maxi(int(entry.get("value_per_stack", 0)), resolved_value)
+		else:
+			entry["stacks"] = 1
+			entry["value_per_stack"] = resolved_value
+			
+		var existing_duration := int(entry.get("duration", -1))
+		if existing_duration < 0 or resolved_duration < 0:
+			entry["duration"] = -1
+		else:
+			entry["duration"] = maxi(existing_duration, resolved_duration)
 	else:
 		active_statuses[status_id] = {
-			"type": status_type,
-			"stacks": stacks,
-			"value_per_stack": value_per_stack,
-			"duration": duration
+			"type": resolved_type,
+			"stacks": stacks if is_stackable else 1,
+			"value_per_stack": resolved_value,
+			"duration": resolved_duration
 		}
 		
 	EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
@@ -145,30 +185,57 @@ func get_status_stacks(status_id: String) -> int:
 		return 0
 	return int(active_statuses[status_id].get("stacks", 0))
 	
+func get_status_value(status_id: String) -> int:
+	if not active_statuses.has(status_id):
+		return 0
+	return int(active_statuses[status_id].get("value_per_stack", 0))
+	
+func get_status_total_value(status_id: String) -> int:
+	return get_status_stacks(status_id) * get_status_value(status_id)
+	
+func _consume_status_stack(status_id: String, amount: int = 1) -> void:
+	if not active_statuses.has(status_id) or amount <= 0:
+		return
+	var entry: Dictionary = active_statuses[status_id]
+	var remaining := int(entry.get("stacks", 0)) - amount
+	if remaining <= 0:
+		active_statuses.erase(status_id)
+	else:
+		entry["stacks"] = remaining
+	EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
+	
 func trigger_status(status_id: String) -> void:
 	if not is_alive() or not active_statuses.has(status_id):
 		return
 		
-	var entry: Dictionary = active_statuses[status_id]
-	var total_value := int(entry["stacks"]) * int(entry["value_per_stack"])
+	var total_value := get_status_total_value(status_id)
 	match status_id:
-		"dot":
-			modify_health(-total_value)
-		"regen":
+		StatusDB.ID_POISON:
+			modify_health(-total_value, false, false)
+		StatusDB.ID_REGEN:
 			modify_health(total_value)
 			
 func trigger_all_periodic_statuses() -> void:
-	for status_id in ["dot", "regen"]:
-		if active_statuses.has(status_id) and is_alive():
+	for status_id in active_statuses.keys():
+		if StatusDB.is_periodic(status_id) and is_alive():
 			trigger_status(status_id)
 			
 func process_turn_statuses() -> void:
 	trigger_all_periodic_statuses()
 	if not is_alive():
 		return
-		
+	_tick_status_durations("start")
+	
+func process_end_turn_statuses() -> void:
+	if not is_alive():
+		return
+	_tick_status_durations("end")
+	
+func _tick_status_durations(target_phase: String) -> void:
 	var changed := false
 	for status_id in active_statuses.keys():
+		if StatusDB.get_tick_phase(status_id) != target_phase:
+			continue
 		var entry: Dictionary = active_statuses[status_id]
 		var duration := int(entry.get("duration", -1))
 		if duration > 0:
@@ -182,11 +249,78 @@ func process_turn_statuses() -> void:
 	if changed:
 		EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
 		
-func on_hit_received(_attacker: BaseEntity, _raw_damage: int) -> void:
-	#SoundManager.player_take_damage()
-	pass
-
+func calculate_outgoing_damage(base_damage: int) -> int:
+	if base_damage <= 0:
+		return 0
+	var multiplier := 1.0
+	if has_status(StatusDB.ID_BUFF_DAMAGE):
+		multiplier += float(maxi(0, get_status_value(StatusDB.ID_BUFF_DAMAGE))) / 100.0
+	return int(round(float(base_damage) * multiplier))
 	
+func has_pierce_damage() -> bool:
+	return has_status(StatusDB.ID_PIERCE_DAMAGE)
+	
+func perform_attack_hit(target: BaseEntity, base_damage: int) -> int:
+	if target == null or not target.is_alive():
+		return 0
+	var outgoing := calculate_outgoing_damage(base_damage)
+	var dealt := target.modify_health(-outgoing, has_pierce_damage())
+	await target.action_animation_finished
+	on_attack_hit(target, dealt)
+	await target.on_hit_received(self, dealt)
+	return dealt
+	
+func on_attack_hit(target: BaseEntity, dealt: int) -> void:
+	if not is_alive():
+		return
+	if has_status(StatusDB.ID_PRIDEFULL) and target != null and target.is_alive():
+		var poison_stacks := maxi(1, get_status_value(StatusDB.ID_PRIDEFULL))
+		target.apply_status(StatusDB.ID_POISON, "", poison_stacks)
+	if has_status(StatusDB.ID_ABSORBED_SHIELD) and dealt > 0:
+		var absorb_percent := maxi(0, get_status_value(StatusDB.ID_ABSORBED_SHIELD))
+		var shield_gain := int(round(float(dealt) * float(absorb_percent) / 100.0))
+		if shield_gain > 0:
+			add_shield(shield_gain, 1)
+			
+func on_hit_received(attacker: BaseEntity, _raw_damage: int) -> void:
+	if not is_alive() or attacker == null or not attacker.is_alive():
+		return
+	if has_status(StatusDB.ID_DEFLECT):
+		var deflect_dmg := get_status_total_value(StatusDB.ID_DEFLECT)
+		_consume_status_stack(StatusDB.ID_DEFLECT, 1)
+		if deflect_dmg > 0:
+			attacker.modify_health(-deflect_dmg)
+			if has_status(StatusDB.ID_SUCKLING_DEFLECT):
+				var lifesteal_percent := mini(100, maxi(0, get_status_total_value(StatusDB.ID_SUCKLING_DEFLECT)))
+				var heal_amount := int(round(float(deflect_dmg) * float(lifesteal_percent) / 100.0))
+				if heal_amount > 0:
+					modify_health(heal_amount)
+			await attacker.action_animation_finished
+			
+func set_cooldown(cooldown_id: String, turns: int) -> void:
+	if turns > 0:
+		cooldowns[cooldown_id] = turns
+	else:
+		cooldowns.erase(cooldown_id)
+	EventBus.on_entity_cooldowns_changed.emit(self, cooldowns.duplicate(true))
+
+func get_cooldown(cooldown_id: String) -> int:
+	return int(cooldowns.get(cooldown_id, 0))
+
+func is_on_cooldown(cooldown_id: String) -> bool:
+	return get_cooldown(cooldown_id) > 0
+
+func tick_cooldowns() -> void:
+	if cooldowns.is_empty():
+		return
+	for cooldown_id in cooldowns.keys():
+		var remaining := int(cooldowns[cooldown_id]) - 1
+		if remaining <= 0:
+			cooldowns.erase(cooldown_id)
+		else:
+			cooldowns[cooldown_id] = remaining
+	EventBus.on_entity_cooldowns_changed.emit(self, cooldowns.duplicate(true))
+			
 func is_alive() -> bool:
 	return current_hp > 0
 	
@@ -205,11 +339,9 @@ func _bind_internal_signals() -> void:
 			action_animation_finished.emit()
 	)
 
-
 func _on_mouse_entered() -> void:
 	if state_machine.current_state == state_machine.State.IDLE and not is_active_popup and self.is_in_group("enemy"):
 		enemy_stat_pop_up.activate_panel(true)
-
 
 func popup_setup() -> void:
 	enemy_stat_pop_up.enemy_name.text = entity_data.entity_name

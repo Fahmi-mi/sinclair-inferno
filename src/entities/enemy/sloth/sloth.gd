@@ -23,13 +23,14 @@ func basic_action(_target: BaseEntity) -> void:
 	
 func skills_action(_target: BaseEntity) -> void:
 	var percent_value := int(round(thorn_enhance_percent * 100.0))
-	apply_status("thorn_enhance", "buff", 1, percent_value, thorn_enhance_duration)
+	apply_status(StatusDB.ID_THORN_ENHANCE, "buff", 1, percent_value, thorn_enhance_duration)
 	set_cooldown("skills", skill_cooldown_turns)
 	EventBus.on_enemy_skill_used.emit(self, "skills")
 	play_action_state(EntityStateMachine.State.DEFEND)
 	await action_animation_finished
-	
-func on_hit_received(attacker: BaseEntity, _raw_damage: int) -> void:
+
+func on_hit_received(attacker: BaseEntity, raw_damage: int) -> void:
+	await super.on_hit_received(attacker, raw_damage)
 	if not is_alive() or attacker == null or not attacker.is_alive():
 		return
 		
@@ -39,7 +40,7 @@ func on_hit_received(attacker: BaseEntity, _raw_damage: int) -> void:
 	attacker.modify_health(-dmg)
 	EventBus.on_enemy_passive_triggered.emit(self, "thorn")
 	await attacker.action_animation_finished
-	
+
 func card_trigger(card_id: String, target: BaseEntity) -> bool:
 	if card_id != "sloth" or target == null or not target.is_alive():
 		return false
@@ -50,20 +51,20 @@ func card_trigger(card_id: String, target: BaseEntity) -> bool:
 		target.modify_health(-dmg)
 		await target.action_animation_finished
 	return true
-	
+
 func decide_action(_player: PlayerEntity = null) -> String:
 	_turn_counter += 1
 	if shield <= 0:
 		return "basic"
 		
-	if not is_on_cooldown("skills") and not has_status("thorn_enhance"):
+	if not is_on_cooldown("skills") and not has_status(StatusDB.ID_THORN_ENHANCE):
 		return "skills"
 		
 	return "basic"
-	
+
 func calculate_thorn_damage(force_enhance: bool = false) -> int:
 	var raw := float(thorn_base_damage) + float(shield) * thorn_shield_scale
-	if force_enhance or has_status("thorn_enhance"):
+	if force_enhance or has_status(StatusDB.ID_THORN_ENHANCE):
 		raw *= (1.0 + thorn_enhance_percent)
 		
 	return mini(int(round(raw)), thorn_max_cap)
