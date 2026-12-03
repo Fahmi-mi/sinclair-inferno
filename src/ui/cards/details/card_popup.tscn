@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cccdxo2dre5wx"]
+
+[ext_resource type="Script" uid="uid://dh5e8irjamput" path="res://src/core/card/card_popup.gd" id="1_xy11q"]
+[ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="2_va3lb"]
+[ext_resource type="StyleBox" uid="uid://iwdy88a5o71l" path="res://assets/styles/style_panel_border.tres" id="3_tnosn"]
+
+[node name="CardPopup" type="Control" unique_id=170786986]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xy11q")
+
+[node name="SkillAndStatPanel" type="PanelContainer" parent="." unique_id=696950186]
+layout_mode = 0
+offset_right = 362.0
+offset_bottom = 354.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.5
+theme = ExtResource("2_va3lb")
+
+[node name="MarginContainer" type="MarginContainer" parent="SkillAndStatPanel" unique_id=344107968]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="SkillsAndStatVbox" type="VBoxContainer" parent="SkillAndStatPanel/MarginContainer" unique_id=14241535]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="StatsVbox" type="VBoxContainer" parent="SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=976733884]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CardName" type="Label" parent="SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=1255472318]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("2_va3lb")
+theme_override_font_sizes/font_size = 20
+text = "Card Name"
+
+[node name="CardDescription" type="RichTextLabel" parent="SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=312968427]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_va3lb")
+theme_override_font_sizes/normal_font_size = 10
+text = "Enemy description"
+scroll_active = false
+
+[node name="BorderPanelOverlay" type="Panel" parent="SkillAndStatPanel" unique_id=133164529]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("3_tnosn")

@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://b3iqmq6l3h7x5"]
 
 [ext_resource type="Script" uid="uid://bdfhnyjn2ey71" path="res://src/cards/battle_card.gd" id="1_battle_card"]
+[ext_resource type="PackedScene" uid="uid://cccdxo2dre5wx" path="res://src/ui/cards/details/card_popup.tscn" id="2_jnoiq"]
+[ext_resource type="PackedScene" uid="uid://b708fb5j6j5ds" path="res://src/ui/cards/details/card_effect_wrath.tscn" id="2_xopeu"]
+[ext_resource type="PackedScene" uid="uid://bvwnrmqs1wvdn" path="res://src/ui/cards/details/card_effect_sloth.tscn" id="3_qgde6"]
+[ext_resource type="PackedScene" uid="uid://bhovmsbxhe3wx" path="res://src/ui/cards/details/card_effect_pride.tscn" id="4_klvpp"]
+[ext_resource type="PackedScene" uid="uid://dt75m3577c0na" path="res://src/ui/cards/details/card_effect_greed.tscn" id="5_ur8r5"]
 
 [node name="CardUi" type="Control" unique_id=1263845816]
 custom_minimum_size = Vector2(124, 172)
@@ -9,8 +14,12 @@ anchors_preset = 0
 offset_right = 124.0
 offset_bottom = 172.0
 script = ExtResource("1_battle_card")
+wrath_effect = ExtResource("2_xopeu")
+sloth_effect = ExtResource("3_qgde6")
+pride_effect = ExtResource("4_klvpp")
+greed_effect = ExtResource("5_ur8r5")
 
-[node name="VisualSlot" type="Control" parent="."]
+[node name="VisualSlot" type="Control" parent="." unique_id=1567297993]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,3 +27,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="CardPopup" parent="." unique_id=170786986 instance=ExtResource("2_jnoiq")]
+layout_mode = 0
+offset_left = -131.0
+offset_top = -295.0
+offset_right = -131.0
+offset_bottom = -295.0

@@ -6,7 +6,13 @@ signal clicked(card_id: String)
 @export var hover_offset_y: float = -24.0
 @export var hover_duration: float = 0.14
 
+@export var wrath_effect: PackedScene
+@export var sloth_effect: PackedScene
+@export var pride_effect: PackedScene
+@export var greed_effect: PackedScene
+
 @onready var visual_slot: Control = $VisualSlot
+@onready var card_popup: CardPopup = $CardPopup
 
 var card_data: CardData
 
@@ -22,35 +28,83 @@ var disabled: bool = false:
 
 var _hover_tween: Tween
 var _is_pointer_inside: bool = false
+var _visual_instance: Node
+var _effect_instance: Node
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = CURSOR_ARROW if disabled else CURSOR_POINTING_HAND
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
+	EventBus.on_card_enhance.connect(_update_card)
 	if card_data != null:
 		_apply_visual()
 
 func setup(data: CardData) -> void:
 	card_data = data
+	card_popup.setup(card_data.display_name, card_data.desc_card)
 	if is_node_ready():
 		_apply_visual()
+	# For testing
+	_update_card()
 
 func _apply_visual() -> void:
 	if visual_slot == null:
 		return
 
-	for child in visual_slot.get_children():
-		child.queue_free()
+	if _visual_instance != null and is_instance_valid(_visual_instance):
+		_visual_instance.queue_free()
+		_visual_instance = null
 
 	if card_data == null or card_data.visual_scene == null:
 		return
 
-	var visual_instance := card_data.visual_scene.instantiate()
-	if visual_instance is Control:
-		visual_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		visual_instance.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	visual_slot.add_child(visual_instance)
+	_visual_instance = card_data.visual_scene.instantiate()
+	if _visual_instance is Control:
+		_visual_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_visual_instance.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	visual_slot.add_child(_visual_instance)
+	if _effect_instance != null and is_instance_valid(_effect_instance):
+		visual_slot.move_child(_effect_instance, 0)
+
+func _apply_effect(effect_scene: PackedScene) -> void:
+	if visual_slot == null:
+		return
+
+	if _effect_instance != null and is_instance_valid(_effect_instance):
+		_effect_instance.queue_free()
+		_effect_instance = null
+
+	if effect_scene == null:
+		return
+
+	_effect_instance = effect_scene.instantiate()
+	if _effect_instance is Control:
+		_effect_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_effect_instance.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	visual_slot.add_child(_effect_instance)
+	visual_slot.move_child(_effect_instance, 0)
+
+func _update_card() -> void:
+	if card_data == null:
+		return
+
+	match GameManagement.state_card:
+		GameManagement.StateCard.NORMAL:
+			_apply_effect(null)
+			card_popup.set_description(card_data.desc_card)
+		GameManagement.StateCard.WRATH:
+			_apply_effect(wrath_effect)
+			card_popup.set_description(card_data.desc_evo_wrath)
+		GameManagement.StateCard.SLOTH:
+			_apply_effect(sloth_effect)
+			card_popup.set_description(card_data.desc_evo_sloth)
+		GameManagement.StateCard.PRIDE:
+			_apply_effect(pride_effect)
+			card_popup.set_description(card_data.desc_evo_pride)
+		GameManagement.StateCard.GREED:
+			_apply_effect(greed_effect)
+			card_popup.set_description(card_data.desc_evo_greed)
 
 func _gui_input(event: InputEvent) -> void:
 	if disabled:
@@ -58,6 +112,7 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_on_clicked()
 		accept_event()
+	
 
 func _on_clicked() -> void:
 	if card_data == null or card_data.id.is_empty():
@@ -69,10 +124,12 @@ func _on_mouse_entered() -> void:
 	_is_pointer_inside = true
 	if disabled:
 		return
+	card_popup.visible = true
 	_animate_hover(true)
 
 func _on_mouse_exited() -> void:
 	_is_pointer_inside = false
+	card_popup.visible = false
 	_animate_hover(false)
 
 func _animate_hover(hovered: bool) -> void:

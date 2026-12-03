@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardData" format=3]
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dd24rqnen7muk"]
 
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
 [ext_resource type="PackedScene" path="res://src/ui/cards/card_basic_attack.tscn" id="2_visual"]
@@ -8,4 +8,9 @@ script = ExtResource("1_card_data")
 id = "attack"
 display_name = "Attack"
 visual_scene = ExtResource("2_visual")
+desc_card = "Kamu biasa"
+desc_evo_sloth = "Kamu jadi slot"
+desc_evo_greed = "Kamu jadi greed"
+desc_evo_wrath = "kamu jadi wrath"
+desc_evo_pride = "kamu jadi pride"
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"
