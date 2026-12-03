@@ -30,6 +30,7 @@ func setup() -> void:
 	EventBus.on_entity_hp_changed.emit(self, current_hp, max_hp)
 	EventBus.on_entity_shield_changed.emit(self, shield)
 	EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
+	EventBus.on_entity_cooldowns_changed.emit(self, cooldowns.duplicate(true))
 	
 func add_shield(amount: int, duration: int = 1) -> void:
 	if amount <= 0:
@@ -279,20 +280,24 @@ func set_cooldown(cooldown_id: String, turns: int) -> void:
 		cooldowns[cooldown_id] = turns
 	else:
 		cooldowns.erase(cooldown_id)
-		
+	EventBus.on_entity_cooldowns_changed.emit(self, cooldowns.duplicate(true))
+
 func get_cooldown(cooldown_id: String) -> int:
 	return int(cooldowns.get(cooldown_id, 0))
-	
+
 func is_on_cooldown(cooldown_id: String) -> bool:
 	return get_cooldown(cooldown_id) > 0
-	
+
 func tick_cooldowns() -> void:
+	if cooldowns.is_empty():
+		return
 	for cooldown_id in cooldowns.keys():
 		var remaining := int(cooldowns[cooldown_id]) - 1
 		if remaining <= 0:
 			cooldowns.erase(cooldown_id)
 		else:
 			cooldowns[cooldown_id] = remaining
+	EventBus.on_entity_cooldowns_changed.emit(self, cooldowns.duplicate(true))
 			
 func is_alive() -> bool:
 	return current_hp > 0

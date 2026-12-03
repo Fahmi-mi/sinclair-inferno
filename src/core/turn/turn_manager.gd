@@ -17,28 +17,35 @@ var active_enemy_index: int = 0
 func _ready() -> void:
 	if not EventBus.on_action_requested.is_connected(_on_action_requested):
 		EventBus.on_action_requested.connect(_on_action_requested)
+	if not EventBus.on_card_requested.is_connected(_on_card_requested):
+		EventBus.on_card_requested.connect(_on_card_requested)
 	if not EventBus.on_end_turn_requested.is_connected(request_end_turn):
 		EventBus.on_end_turn_requested.connect(request_end_turn)
-		
+
 func _on_action_requested(action_id: String) -> void:
 	request_player_action(action_id)
-	
+
+func _on_card_requested(card_data: CardData) -> void:
+	if card_data == null or card_data.id.is_empty():
+		return
+	request_player_action(card_data.id, null, card_data)
+
 func start_battle(battle_player: PlayerEntity, battle_enemies: Array[EnemyEntity]) -> void:
 	player = battle_player
 	enemies = battle_enemies
 	pending_action.clear()
 	active_enemy_index = 0
 	state_machine.init(self)
-	
-func request_player_action(action_type: String, target: BaseEntity = null) -> void:
+
+func request_player_action(action_type: String, target: BaseEntity = null, card_data: CardData = null) -> void:
 	if state_machine.current_state == null:
 		return
 		
 	var resolved_target := target
-	if action_type == "attack" and resolved_target == null:
+	if resolved_target == null:
 		resolved_target = get_first_alive_enemy()
 		
-	state_machine.current_state.handle_player_action(action_type, resolved_target)
+	state_machine.current_state.handle_player_action(action_type, resolved_target, card_data)
 	
 func request_end_turn() -> void:
 	if state_machine.current_state != null:

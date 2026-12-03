@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="CardData" format=3]
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dytprn0mxc0od"]
 
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="1_hsfu7"]
 [ext_resource type="PackedScene" path="res://src/ui/cards/card_basic_defense.tscn" id="2_visual"]
 
 [resource]
@@ -8,4 +9,5 @@ script = ExtResource("1_card_data")
 id = "defend"
 display_name = "Defense"
 visual_scene = ExtResource("2_visual")
+shield = 5
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

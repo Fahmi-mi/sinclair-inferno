@@ -6,8 +6,11 @@ extends HBoxContainer
 
 var _spawned_cards: Array[BattleCard] = []
 var _cards_enabled: bool = true
+var _player_cooldowns: Dictionary = {}
 
 func _ready() -> void:
+	if not EventBus.on_entity_cooldowns_changed.is_connected(_on_entity_cooldowns_changed):
+		EventBus.on_entity_cooldowns_changed.connect(_on_entity_cooldowns_changed)
 	populate_cards(cards)
 
 func populate_cards(card_list: Array[CardData]) -> void:
@@ -27,7 +30,7 @@ func add_card(data: CardData) -> BattleCard:
 
 	add_child(card_instance)
 	card_instance.setup(data)
-	card_instance.disabled = not _cards_enabled
+	card_instance.disabled = _is_card_disabled(data)
 	_spawned_cards.append(card_instance)
 	return card_instance
 
@@ -39,6 +42,22 @@ func clear_cards() -> void:
 
 func set_cards_enabled(enabled: bool) -> void:
 	_cards_enabled = enabled
+	_refresh_cards_state()
+
+func _on_entity_cooldowns_changed(entity: Node, cooldowns: Dictionary) -> void:
+	if entity == null or not entity.is_in_group("player"):
+		return
+	_player_cooldowns = cooldowns.duplicate(true)
+	_refresh_cards_state()
+
+func _refresh_cards_state() -> void:
 	for card in _spawned_cards:
 		if is_instance_valid(card):
-			card.disabled = not enabled
+			card.disabled = _is_card_disabled(card.card_data)
+
+func _is_card_disabled(data: CardData) -> bool:
+	if not _cards_enabled:
+		return true
+	if data == null or data.id.is_empty():
+		return false
+	return int(_player_cooldowns.get(data.id, 0)) > 0

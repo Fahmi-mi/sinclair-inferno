@@ -63,7 +63,7 @@ func _on_clicked() -> void:
 	if card_data == null or card_data.id.is_empty():
 		return
 	clicked.emit(card_data.id)
-	EventBus.on_action_requested.emit(card_data.id)
+	EventBus.on_card_requested.emit(card_data)
 
 func _on_mouse_entered() -> void:
 	_is_pointer_inside = true
