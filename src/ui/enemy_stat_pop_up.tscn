@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="2_7qpei"]
 [ext_resource type="StyleBox" uid="uid://iwdy88a5o71l" path="res://assets/styles/style_panel_border.tres" id="4_ll234"]
 [ext_resource type="PackedScene" uid="uid://cvx7otslssdvl" path="res://src/ui/enemy_status_effect.tscn" id="4_nm8u8"]
+[ext_resource type="Script" uid="uid://dojiwovns8sou" path="res://src/ui/active_state_manager.gd" id="6_if745"]
 
 [node name="EnemyStatPopUp" type="Control" unique_id=1833955305]
 layout_mode = 3
@@ -88,6 +89,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="EnemyName" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=236667169]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 6
 theme = ExtResource("2_7qpei")
@@ -95,7 +97,8 @@ theme_override_font_sizes/font_size = 20
 text = "Enemy Name"
 vertical_alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=1790069521]
+[node name="EnemyDescription" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=1790069521]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_7qpei")
@@ -126,6 +129,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 3.75
 
 [node name="PassiveComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=311710131]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -142,6 +146,7 @@ theme_override_font_sizes/normal_font_size = 10
 text = "Passive Description"
 
 [node name="AttackComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=294599518]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -158,6 +163,7 @@ theme_override_font_sizes/normal_font_size = 10
 text = "Attack Description"
 
 [node name="SkillComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=55466499]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -191,6 +197,11 @@ stack_count = 200
 [node name="EnemyStatusEffect2" parent="HBoxContainer/StatusEffectContainer" unique_id=1979852977 instance=ExtResource("4_nm8u8")]
 layout_mode = 2
 
+[node name="ActiveStateManager" type="Node" parent="HBoxContainer/StatusEffectContainer" unique_id=1798861264]
+script = ExtResource("6_if745")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_exited" from="HBoxContainer" to="." method="_on_h_box_container_mouse_exited"]
 [connection signal="mouse_entered" from="HBoxContainer/CounterCardVbox/CounterCard" to="." method="_on_counter_card_mouse_entered"]
 [connection signal="mouse_exited" from="HBoxContainer/CounterCardVbox/CounterCard" to="." method="_on_counter_card_mouse_exited"]

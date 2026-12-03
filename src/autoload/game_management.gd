@@ -8,6 +8,15 @@ enum GameState {
 	GAME_OVER
 }
 
+enum StateCard {
+	NORMAL,
+	WRATH,
+	SLOTH,
+	PRIDE,
+	GREED
+}
+
+var state_card: StateCard = StateCard.NORMAL
 var current_state: GameState = GameState.MENU
 var current_stage: int = 1
 var player_current_hp: int = -1
