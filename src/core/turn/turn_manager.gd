@@ -52,7 +52,11 @@ func begin_player_phase() -> void:
 		player.process_turn_statuses()
 		player.tick_cooldowns()
 	EventBus.on_turn_started.emit(true)
-	
+
+func end_player_phase() -> void:
+	if player != null and player.is_alive():
+		player.process_end_turn_statuses()
+
 func begin_enemy_phase() -> void:
 	current_owner = TurnOwner.ENEMY
 	active_enemy_index = 0
@@ -64,6 +68,10 @@ func begin_enemy_phase() -> void:
 			enemy.on_turn_start(player)
 		
 	EventBus.on_turn_started.emit(false)
+
+func end_enemy_phase() -> void:
+	for enemy in get_alive_enemies():
+		enemy.process_end_turn_statuses()
 	
 func get_alive_enemies() -> Array[EnemyEntity]:
 	var alive: Array[EnemyEntity] = []

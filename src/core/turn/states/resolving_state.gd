@@ -34,9 +34,7 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 				return
 			player.play_action_state(EntityStateMachine.State.ATTACK)
 			await player.action_animation_finished
-			var dealt := target.modify_health(-player.attack)
-			await target.action_animation_finished
-			await target.on_hit_received(player, dealt)
+			await player.perform_attack_hit(target, player.attack)
 		"defend":
 			player.defend()
 			await player.action_animation_finished

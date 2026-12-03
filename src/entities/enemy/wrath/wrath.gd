@@ -20,10 +20,9 @@ func basic_action(target: BaseEntity) -> void:
 	play_action_state(EntityStateMachine.State.ATTACK)
 	print("Wrath basic", dmg)
 	await action_animation_finished
-	target.modify_health(-dmg)
-	await target.action_animation_finished
+	await perform_attack_hit(target, dmg)
 	EventBus.on_enemy_skill_used.emit(self, "basic")
-	
+
 func skills_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
@@ -33,8 +32,7 @@ func skills_action(target: BaseEntity) -> void:
 	print("Wrath Skills ", dmg)
 	play_action_state(EntityStateMachine.State.ATTACK)
 	await action_animation_finished
-	target.modify_health(-dmg)
-	await target.action_animation_finished
+	await perform_attack_hit(target, dmg)
 	set_cooldown("skills", skill_cooldown_turns)
 	EventBus.on_enemy_skill_used.emit(self, "skills")
 

@@ -12,5 +12,6 @@ func handle_player_action(action_type: String, target: BaseEntity) -> void:
 	transitioned.emit("resolving")
 	
 func handle_end_turn() -> void:
+	turn_manager.end_player_phase()
 	turn_manager.begin_enemy_phase()
 	transitioned.emit("enemy_turn")
