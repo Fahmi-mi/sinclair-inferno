@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://br02purq6nneg"]
 
-[ext_resource type="PackedScene" path="res://src/entities/enemy/sloth/sloth.tscn" id="1_scene"]
+[ext_resource type="PackedScene" uid="uid://xvg6fxryupou" path="res://src/entities/enemy/sloth/sloth.tscn" id="1_scene"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="2_data"]
 
 [resource]
@@ -9,4 +9,11 @@ entity_name = "Sloth"
 entity_id = "sloth"
 max_hp = 85
 packed_scene = ExtResource("1_scene")
+description = "Sloth adalah kumbang"
+attack_name = "SRANGAN Naga"
+attack_description = "Eaaaaa"
+skill_name = "SRANGAN Naga Kumbang"
+skill_description = "Ea."
+passive_name = "Aku Bisa"
+passive_description = "Tapi boong"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://qifjljbtagpv" path="res://src/ui/battle_hud.tscn" id="11_hud"]
 [ext_resource type="Script" uid="uid://dsyvf2absrddq" path="res://src/core/entity/enemy_manager.gd" id="11_kogbu"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="12_entity_data"]
-[ext_resource type="PackedScene" uid="uid://bjexm70e30j2i" path="res://src/ui/enemy_stat_pop_up.tscn" id="13_ugd1u"]
 [ext_resource type="Resource" uid="uid://dswhrqnuenq4f" path="res://src/resources/enemies/carnal_wrath_stats.tres" id="14_carnal_wrath"]
 [ext_resource type="Resource" path="res://src/resources/enemies/sloth_stats.tres" id="15_sloth"]
 [ext_resource type="Resource" uid="uid://cbx3h11j35h1c" path="res://src/resources/enemies/greed_stats.tres" id="16_iq20c"]
@@ -28,6 +27,7 @@ offset_left = -137.0
 offset_top = -22.0
 offset_right = 1250.0
 offset_bottom = 733.0
+mouse_filter = 2
 texture = ExtResource("2_jimmv")
 expand_mode = 1
 stretch_mode = 4
@@ -36,6 +36,7 @@ stretch_mode = 4
 offset_top = 380.0
 offset_right = 1152.0
 offset_bottom = 646.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="TurnManager" type="Node" parent="." unique_id=280783248]
@@ -71,9 +72,4 @@ enemies = Array[ExtResource("12_entity_data")]([ExtResource("14_carnal_wrath"), 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=486318476]
 
 [node name="BattleHUD" parent="CanvasLayer" unique_id=672576242 instance=ExtResource("11_hud")]
-
-[node name="EnemyStatPopUp" parent="CanvasLayer" unique_id=1833955305 instance=ExtResource("13_ugd1u")]
-offset_left = 500.0
-offset_top = 120.0
-offset_right = 500.0
-offset_bottom = 120.0
+mouse_filter = 2

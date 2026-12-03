@@ -1,5 +1,5 @@
 class_name BaseEntity
-extends Node2D
+extends Area2D
 
 signal action_animation_finished
 
@@ -7,6 +7,8 @@ var entity_data: EntityData
 @export var max_hp: int = 20
 @onready var state_machine: EntityStateMachine = get_node_or_null("EntityStateMachine")
 @onready var animated_sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var enemy_stat_pop_up: EnemyStatsPopup = $EnemyStatPopUp
 
 var _signals_bound: bool = false
 var current_hp: int
@@ -14,13 +16,33 @@ var shield: int = 0
 var shield_duration: int = 0
 var active_statuses: Dictionary = {}
 var cooldowns: Dictionary = {}
+var is_active_popup: bool = false
 
 func _ready() -> void:
 	if entity_data != null:
 		max_hp = entity_data.max_hp
+		popup_setup()
 	current_hp = max_hp
+	EventBus.on_cursor_quit_popup.connect(_on_mouse_exited)
 	_bind_internal_signals()
+	_update_collision_size()
+
+func _update_collision_size() -> void:
+	if animated_sprite.sprite_frames == null:
+		return
 	
+	var anim := animated_sprite.animation
+	if not animated_sprite.sprite_frames.has_animation(anim):
+		return
+	
+	var tex := animated_sprite.sprite_frames.get_frame_texture(anim, animated_sprite.frame)
+	if tex == null:
+		return
+	
+	var rect := collision_shape.shape as RectangleShape2D
+	rect.size = tex.get_size() * animated_sprite.scale.abs()
+	collision_shape.position = animated_sprite.position
+
 func setup() -> void:
 	cooldowns.clear()
 	_bind_internal_signals()
@@ -316,3 +338,21 @@ func _bind_internal_signals() -> void:
 		func() -> void:
 			action_animation_finished.emit()
 	)
+
+func _on_mouse_entered() -> void:
+	if state_machine.current_state == state_machine.State.IDLE and not is_active_popup and self.is_in_group("enemy"):
+		enemy_stat_pop_up.activate_panel(true)
+
+func popup_setup() -> void:
+	enemy_stat_pop_up.enemy_name.text = entity_data.entity_name
+	enemy_stat_pop_up.enemy_description.text = entity_data.description
+	enemy_stat_pop_up.attack_name.text = entity_data.attack_name
+	enemy_stat_pop_up.attack_description.text = entity_data.attack_description
+	enemy_stat_pop_up.skill_name.text = entity_data.skill_name
+	enemy_stat_pop_up.skill_description.text = entity_data.skill_description
+	enemy_stat_pop_up.passive_name.text = entity_data.passive_name
+	enemy_stat_pop_up.passive_description.text = entity_data.passive_description
+
+func _on_mouse_exited() -> void:
+	if not enemy_stat_pop_up.is_on_panel:
+		enemy_stat_pop_up.activate_panel(false)

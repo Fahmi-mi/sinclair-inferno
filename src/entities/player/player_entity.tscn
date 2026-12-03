@@ -367,3 +367,6 @@ sprite_frames = SubResource("SpriteFrames_j47dn")
 animation = &"p1-idle"
 autoplay = "p1-idle"
 frame_progress = 0.76449776
+
+[node name="EnemyStatPopUp" parent="." index="4" unique_id=1833955305]
+visible = false
