@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://iqt0wpeixbud"]
+
+[ext_resource type="Texture2D" uid="uid://dh3lr06gnwx7m" path="res://assets/textures/backgrounds/Dark bg.png" id="1_7lrnf"]
+[ext_resource type="Script" uid="uid://c1gfw2wn60q3m" path="res://src/ui/menus/main_menu.gd" id="1_ltlti"]
+[ext_resource type="Texture2D" uid="uid://c8dpxc84e4tq1" path="res://assets/textures/artworks/Artwork-sinclair.png" id="3_ltlti"]
+[ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/placeholders/2ozwjmoow19a1.jpg" id="3_vs67m"]
+[ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="5_l3u6v"]
+[ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="5_ltlti"]
+
+[sub_resource type="Animation" id="Animation_ltlti"]
+resource_name = "A_Breathing"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureImage:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.6333334, 4.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-15, 11), Vector2(-15, 0.105), Vector2(-15, 11)]
+}
+
+[sub_resource type="Animation" id="Animation_l3u6v"]
+resource_name = "RESET"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureImage:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-15, 11)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hcfgv"]
+_data = {
+&"A_Breathing": SubResource("Animation_ltlti"),
+&"RESET": SubResource("Animation_l3u6v")
+}
+
+[node name="MainMenu" type="Control" unique_id=1319673350]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ltlti")
+
+[node name="Background" type="TextureRect" parent="." unique_id=735745954]
+modulate = Color(0.413683, 0.4136831, 0.41368288, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7lrnf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FigureImage" type="TextureRect" parent="." unique_id=956056556]
+modulate = Color(0.71462905, 0.71462905, 0.71462893, 1)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1167.0
+offset_top = 11.0
+offset_right = 1048.1111
+offset_bottom = 609.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_ltlti")
+
+[node name="UIContainer" type="VBoxContainer" parent="." unique_id=1045232701]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 401.0
+grow_vertical = 2
+
+[node name="GameLogo" type="TextureRect" parent="UIContainer" unique_id=1626362039]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_vs67m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonContainerMargin" type="MarginContainer" parent="UIContainer" unique_id=102471694]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="ButtonContainer" type="VBoxContainer" parent="UIContainer/ButtonContainerMargin" unique_id=709827550]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 3
+
+[node name="StartButton" type="Button" parent="UIContainer/ButtonContainerMargin/ButtonContainer" unique_id=1185466521]
+layout_mode = 2
+theme = ExtResource("5_l3u6v")
+theme_type_variation = &"MainMenuButton"
+theme_override_colors/font_color = Color(0.8893675, 0.8872829, 0.85126203, 1)
+theme_override_fonts/font = ExtResource("5_ltlti")
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="ExitButton" type="Button" parent="UIContainer/ButtonContainerMargin/ButtonContainer" unique_id=162092554]
+layout_mode = 2
+theme = ExtResource("5_l3u6v")
+theme_type_variation = &"MainMenuButton"
+theme_override_colors/font_color = Color(0.8893675, 0.8872829, 0.85126203, 1)
+theme_override_fonts/font = ExtResource("5_ltlti")
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1164109742]
+libraries/ = SubResource("AnimationLibrary_hcfgv")
+autoplay = &"A_Breathing"
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2016665985]
+
+[connection signal="pressed" from="UIContainer/ButtonContainerMargin/ButtonContainer/StartButton" to="." method="_on_start_button_pressed"]

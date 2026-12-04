@@ -5,6 +5,24 @@
 [ext_resource type="Texture2D" uid="uid://3cksnhu26puv" path="res://assets/styles/gradient2d_panel.tres" id="2_f2yug"]
 [ext_resource type="StyleBox" uid="uid://jrjp1rsploq2" path="res://assets/styles/style_health_bar_fill.tres" id="2_xql5y"]
 
+[sub_resource type="Gradient" id="Gradient_vmnwu"]
+offsets = PackedFloat32Array(0, 0.51932365, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.66, 0.5874, 0.36960003, 0.23529412, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_88foa"]
+gradient = SubResource("Gradient_vmnwu")
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sg3n3"]
+texture = SubResource("GradientTexture2D_88foa")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0txsh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7t1ef"]
+modulate_color = Color(1, 1, 1, 0.39607844)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f2yug"]
 texture = ExtResource("2_f2yug")
 modulate_color = Color(1, 1, 1, 0.6745098)
@@ -16,6 +34,11 @@ Label/colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0.6039216)
 Label/constants/shadow_offset_y = 2
 Label/fonts/font = ExtResource("1_xql5y")
+MainMenuButton/base_type = &"Button"
+MainMenuButton/styles/focus = SubResource("StyleBoxTexture_sg3n3")
+MainMenuButton/styles/hover = SubResource("StyleBoxTexture_sg3n3")
+MainMenuButton/styles/normal = SubResource("StyleBoxEmpty_0txsh")
+MainMenuButton/styles/pressed = SubResource("StyleBoxTexture_7t1ef")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_f2yug")
 ProgressBar/styles/background = ExtResource("1_16bk6")
 ProgressBar/styles/fill = ExtResource("2_xql5y")

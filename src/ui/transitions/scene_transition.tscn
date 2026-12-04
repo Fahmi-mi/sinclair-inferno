@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b5olvcdfnsjgw"]
+
+[ext_resource type="Script" uid="uid://de607rcw53ru" path="res://src/ui/transitions/scene_transition.gd" id="1_llxtt"]
+
+[sub_resource type="Animation" id="Animation_llxtt"]
+resource_name = "A_FadeIn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ResolveRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vwn6s"]
+resource_name = "RESET"
+length = 0.009999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ResolveRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_llxtt"]
+_data = {
+&"A_FadeIn": SubResource("Animation_llxtt"),
+&"RESET": SubResource("Animation_vwn6s")
+}
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=115913701]
+layer = 3
+script = ExtResource("1_llxtt")
+
+[node name="ResolveRect" type="ColorRect" parent="." unique_id=154339387]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1190233948]
+libraries/ = SubResource("AnimationLibrary_llxtt")
