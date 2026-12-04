@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://dp35bgxhkjhux"]
+
+[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_wrath.tscn" id="2_2kkia"]
+
+[resource]
+script = ExtResource("1_skill_card_data")
+enhance_state = 1
+desc_unpurified = "Enhance kartu berikutnya dengan aura Wrath."
+id = "wrath"
+display_name = "Wrath"
+visual_scene = ExtResource("2_2kkia")
+cooldown_turns = 2
+trigger_enemy_card = true
+desc_card = "Wrath purified"
+desc_evo_sloth = "Wrath evo sloth"
+desc_evo_greed = "Wrath evo greed"
+desc_evo_wrath = "Wrath evo wrath"
+desc_evo_pride = "Wrath evo pride"

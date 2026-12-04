@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://tx5yisyxv0pp"]
+
+[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_pride.tscn" id="2_gduvw"]
+
+[resource]
+script = ExtResource("1_skill_card_data")
+enhance_state = 3
+desc_unpurified = "Enhance kartu berikutnya dengan aura Pride."
+id = "pride"
+display_name = "Pride"
+visual_scene = ExtResource("2_gduvw")
+cooldown_turns = 2
+trigger_enemy_card = true
+desc_card = "Pride purified"
+desc_evo_sloth = "Pride evo sloth"
+desc_evo_greed = "Pride evo greed"
+desc_evo_wrath = "Pride evo wrath"
+desc_evo_pride = "Pride evo pride"

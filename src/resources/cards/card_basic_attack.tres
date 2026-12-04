@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
 [ext_resource type="PackedScene" path="res://src/ui/cards/card_basic_attack.tscn" id="2_visual"]
+[ext_resource type="Script" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+
+[sub_resource type="Resource" id="Effect_attack_normal"]
+script = ExtResource("3_effect_data")
+damage = 10
 
 [resource]
 script = ExtResource("1_card_data")
@@ -13,5 +18,5 @@ desc_evo_sloth = "Kamu jadi slot"
 desc_evo_greed = "Kamu jadi greed"
 desc_evo_wrath = "kamu jadi wrath"
 desc_evo_pride = "kamu jadi pride"
-damage = 10
+normal_action = SubResource("Effect_attack_normal")
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

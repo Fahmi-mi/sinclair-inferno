@@ -1,6 +1,9 @@
 extends TurnState
 
 func enter() -> void:
+	GameManagement.state_card = GameManagement.StateCard.NORMAL
+	EventBus.on_card_enhance.emit()
+
 	turn_manager.player.setup()
 	for enemy in turn_manager.enemies:
 		if enemy != null:
