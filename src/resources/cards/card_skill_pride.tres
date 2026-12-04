@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://tx5yisyxv0pp"]
 
 [ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
-[ext_resource type="PackedScene" uid="uid://bp271epl8frvk" path="res://src/ui/cards/card_skills_rage.tscn" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://c4s1gew0faghf" path="res://src/ui/cards/sin/card_sin_pride.tscn" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://dwoo5yfbtxwq" path="res://src/ui/cards/basic/card_basic_blood_steal.tscn" id="5_purified_visual"]
 [ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
 [ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
 
@@ -36,7 +37,7 @@ heal = 20
 [resource]
 script = ExtResource("1_skill_card_data")
 enhance_state = 3
-purrified_scene = ExtResource("2_visual")
+purrified_scene = ExtResource("5_purified_visual")
 desc_unpurified = "Enhance kartu berikutnya dengan aura Pride dan aktifkan efek musuh."
 id = "pride"
 display_name = "Pride"
