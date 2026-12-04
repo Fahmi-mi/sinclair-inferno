@@ -21,6 +21,7 @@ EventBus="*uid://cen2pw5lbnamg"
 GameManagement="*uid://cpyen20o7xcc"
 SaveMangement="*uid://1dw2ssgkpx16"
 SoundManager="*uid://bso63pmnbdvvr"
+SceneTransition="*uid://b5olvcdfnsjgw"
 
 [display]
 
