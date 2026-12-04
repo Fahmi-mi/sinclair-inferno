@@ -1,13 +1,14 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dd24rqnen7muk"]
 
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="1_2f3ac"]
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/card_basic_attack.tscn" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://i3es0su2q4q7" path="res://src/ui/cards/basic/card_basic_attack.tscn" id="3_2f3ac"]
 
 [resource]
 script = ExtResource("1_card_data")
 id = "attack"
 display_name = "Attack"
-visual_scene = ExtResource("2_visual")
+visual_scene = ExtResource("3_2f3ac")
 desc_card = "Kamu biasa"
 desc_evo_sloth = "Kamu jadi slot"
 desc_evo_greed = "Kamu jadi greed"

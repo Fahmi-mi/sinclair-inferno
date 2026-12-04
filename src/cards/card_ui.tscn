@@ -8,11 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://dt75m3577c0na" path="res://src/ui/cards/details/card_effect_greed.tscn" id="5_ur8r5"]
 
 [node name="CardUi" type="Control" unique_id=1263845816]
-custom_minimum_size = Vector2(124, 172)
+custom_minimum_size = Vector2(124, 124)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 124.0
-offset_bottom = 172.0
+offset_bottom = 124.0
 script = ExtResource("1_battle_card")
 wrath_effect = ExtResource("2_xopeu")
 sloth_effect = ExtResource("3_qgde6")
@@ -30,7 +30,9 @@ mouse_filter = 2
 
 [node name="CardPopup" parent="." unique_id=170786986 instance=ExtResource("2_jnoiq")]
 layout_mode = 0
-offset_left = -131.0
-offset_top = -295.0
-offset_right = -131.0
-offset_bottom = -295.0
+anchors_preset = 0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_top = -38.51
+offset_bottom = -38.51
+grow_vertical = 1
