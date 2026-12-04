@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://c1gfw2wn60q3m" path="res://src/ui/menus/main_menu.gd" id="1_ltlti"]
 [ext_resource type="Texture2D" uid="uid://fhxmktbvlak8" path="res://assets/textures/placeholders/GreedPLaceholder.png" id="2_wuc7m"]
 [ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/placeholders/2ozwjmoow19a1.jpg" id="3_vs67m"]
-[ext_resource type="FontFile" uid="uid://23i1isa5hg3v" path="res://assets/fonts/Cinzel-VariableFont_wght.ttf" id="4_csvuu"]
 [ext_resource type="StyleBox" uid="uid://dddh7a5tugjij" path="res://assets/styles/style_button_main_ui.tres" id="4_y3puo"]
 [ext_resource type="StyleBox" uid="uid://dd2fjwwqnnt8c" path="res://assets/styles/style_button_main_ui_pressed.tres" id="5_csvuu"]
+[ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="5_ltlti"]
 [ext_resource type="StyleBox" uid="uid://cfcpkvjv2xsil" path="res://assets/styles/style_button_hovered_main_ui.tres" id="6_ltlti"]
 
 [node name="MainMenu" type="Control" unique_id=1319673350]
@@ -68,24 +68,23 @@ theme_override_constants/separation = 21
 [node name="StartButton" type="Button" parent="UIContainer/ButtonContainerMargin/ButtonContainer" unique_id=1185466521]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8893675, 0.8872829, 0.85126203, 1)
-theme_override_fonts/font = ExtResource("4_csvuu")
+theme_override_fonts/font = ExtResource("5_ltlti")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("4_y3puo")
 theme_override_styles/pressed = ExtResource("5_csvuu")
 theme_override_styles/hover = ExtResource("6_ltlti")
 theme_override_styles/focus = ExtResource("6_ltlti")
-text = "Start Game"
+text = "Start Repentance"
 
 [node name="ExitButton" type="Button" parent="UIContainer/ButtonContainerMargin/ButtonContainer" unique_id=162092554]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8893675, 0.8872829, 0.85126203, 1)
-theme_override_fonts/font = ExtResource("4_csvuu")
+theme_override_fonts/font = ExtResource("5_ltlti")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("4_y3puo")
 theme_override_styles/pressed = ExtResource("5_csvuu")
 theme_override_styles/hover = ExtResource("6_ltlti")
 theme_override_styles/focus = ExtResource("6_ltlti")
-text = "Exit
-"
+text = "Quit"
 
 [connection signal="pressed" from="UIContainer/ButtonContainerMargin/ButtonContainer/StartButton" to="." method="_on_start_button_pressed"]

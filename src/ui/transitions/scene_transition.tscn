@@ -41,6 +41,7 @@ _data = {
 }
 
 [node name="SceneTransition" type="CanvasLayer" unique_id=115913701]
+layer = 3
 script = ExtResource("1_llxtt")
 
 [node name="ResolveRect" type="ColorRect" parent="." unique_id=154339387]
