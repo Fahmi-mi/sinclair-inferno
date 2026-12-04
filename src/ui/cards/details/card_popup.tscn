@@ -6,13 +6,20 @@
 
 [node name="CardPopup" type="Control" unique_id=170786986]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
 script = ExtResource("1_xy11q")
 
 [node name="SkillAndStatPanel" type="PanelContainer" parent="." unique_id=696950186]
-layout_mode = 0
-offset_right = 362.0
-offset_bottom = 354.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -124.0
+offset_right = 124.0
+grow_vertical = 0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 4.5
 theme = ExtResource("2_va3lb")
@@ -37,6 +44,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 2
+size_flags_stretch_ratio = 0.3
 theme = ExtResource("2_va3lb")
 theme_override_font_sizes/font_size = 20
 text = "Card Name"
@@ -46,8 +54,10 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_va3lb")
-theme_override_font_sizes/normal_font_size = 10
-text = "Enemy description"
+theme_override_colors/default_color = Color(0.96188456, 0.9574085, 0.9484418, 1)
+theme_override_font_sizes/normal_font_size = 13
+text = "Enemy Description"
+fit_content = true
 scroll_active = false
 
 [node name="BorderPanelOverlay" type="Panel" parent="SkillAndStatPanel" unique_id=133164529]

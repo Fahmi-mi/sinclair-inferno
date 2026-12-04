@@ -6,7 +6,8 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	self.visible = false
+	#self.visible = false
+	self.modulate.a = 0
 
 
 func setup(name: String, description: String) -> void:

@@ -134,12 +134,12 @@ func _on_mouse_entered() -> void:
 	_is_pointer_inside = true
 	if disabled:
 		return
-	card_popup.visible = true
+	#card_popup.visible = true
 	_animate_hover(true)
 
 func _on_mouse_exited() -> void:
 	_is_pointer_inside = false
-	card_popup.visible = false
+	#card_popup.visible = false
 	_animate_hover(false)
 
 func _animate_hover(hovered: bool) -> void:
@@ -153,3 +153,7 @@ func _animate_hover(hovered: bool) -> void:
 	_hover_tween = create_tween()
 	_hover_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_hover_tween.tween_property(visual_slot, "position:y", target_y, hover_duration)
+	if hovered:
+		_hover_tween.tween_property(card_popup, "modulate:a", 1.0, 0.2).from(0.0)
+	else:
+		_hover_tween.tween_property(card_popup, "modulate:a", 0.0, 0.2).from(1.0)
