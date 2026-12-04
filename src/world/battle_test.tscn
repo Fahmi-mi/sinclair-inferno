@@ -13,8 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://qifjljbtagpv" path="res://src/ui/battle_hud.tscn" id="11_hud"]
 [ext_resource type="Script" uid="uid://dsyvf2absrddq" path="res://src/core/entity/enemy_manager.gd" id="11_kogbu"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="12_entity_data"]
-[ext_resource type="Resource" uid="uid://dswhrqnuenq4f" path="res://src/resources/enemies/carnal_wrath_stats.tres" id="14_carnal_wrath"]
-[ext_resource type="Resource" path="res://src/resources/enemies/sloth_stats.tres" id="15_sloth"]
+[ext_resource type="Resource" uid="uid://dswhrqnuenq4f" path="res://src/resources/enemies/wrath_stats.tres" id="14_carnal_wrath"]
+[ext_resource type="Resource" uid="uid://br02purq6nneg" path="res://src/resources/enemies/sloth_stats.tres" id="15_sloth"]
 [ext_resource type="Resource" uid="uid://cbx3h11j35h1c" path="res://src/resources/enemies/greed_stats.tres" id="16_iq20c"]
 [ext_resource type="Resource" path="res://src/resources/enemies/pride_stats.tres" id="16_pride"]
 

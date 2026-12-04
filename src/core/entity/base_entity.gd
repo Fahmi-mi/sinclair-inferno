@@ -16,6 +16,7 @@ var shield: int = 0
 var shield_duration: int = 0
 var active_statuses: Dictionary = {}
 var cooldowns: Dictionary = {}
+var next_attack_bonus_damage: int = 0
 var is_active_popup: bool = false
 
 func _ready() -> void:
@@ -45,6 +46,7 @@ func _update_collision_size() -> void:
 
 func setup() -> void:
 	cooldowns.clear()
+	next_attack_bonus_damage = 0
 	_bind_internal_signals()
 	if state_machine != null:
 		state_machine.bind_sprite(animated_sprite)
@@ -176,6 +178,12 @@ func clear_statuses() -> void:
 		return
 	active_statuses.clear()
 	EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
+
+func remove_status(status_id: String) -> void:
+	if not active_statuses.has(status_id):
+		return
+	active_statuses.erase(status_id)
+	EventBus.on_entity_statuses_changed.emit(self, active_statuses.duplicate(true))
 	
 func has_status(status_id: String) -> bool:
 	return active_statuses.has(status_id) and int(active_statuses[status_id].get("stacks", 0)) > 0
@@ -255,15 +263,16 @@ func calculate_outgoing_damage(base_damage: int) -> int:
 	var multiplier := 1.0
 	if has_status(StatusDB.ID_BUFF_DAMAGE):
 		multiplier += float(maxi(0, get_status_value(StatusDB.ID_BUFF_DAMAGE))) / 100.0
-	return int(round(float(base_damage) * multiplier))
-	
+	return int(round(float(base_damage) * multiplier)) + next_attack_bonus_damage
+
 func has_pierce_damage() -> bool:
 	return has_status(StatusDB.ID_PIERCE_DAMAGE)
-	
+
 func perform_attack_hit(target: BaseEntity, base_damage: int) -> int:
 	if target == null or not target.is_alive():
 		return 0
 	var outgoing := calculate_outgoing_damage(base_damage)
+	next_attack_bonus_damage = 0
 	var dealt := target.modify_health(-outgoing, has_pierce_damage())
 	await target.action_animation_finished
 	on_attack_hit(target, dealt)

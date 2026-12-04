@@ -1,19 +1,59 @@
 [gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://cleqkjpmxl7sq"]
 
-[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_greed.tscn" id="2_k1mii"]
+[ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" uid="uid://bp271epl8frvk" path="res://src/ui/cards/card_skills_rage.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+
+[sub_resource type="Resource" id="Status_buff_damage"]
+script = ExtResource("4_status_entry")
+status_id = "buff_damage"
+
+[sub_resource type="Resource" id="Effect_greed_normal"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_buff_damage")])
+
+[sub_resource type="Resource" id="Status_poison"]
+script = ExtResource("4_status_entry")
+
+[sub_resource type="Resource" id="Effect_greed_pride"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_buff_damage")])
+enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
+
+[sub_resource type="Resource" id="Status_damage_reduction"]
+script = ExtResource("4_status_entry")
+status_id = "damage_reduction"
+
+[sub_resource type="Resource" id="Effect_greed_sloth"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_buff_damage"), SubResource("Status_damage_reduction")])
+
+[sub_resource type="Resource" id="Status_pierce_damage"]
+script = ExtResource("4_status_entry")
+status_id = "pierce_damage"
+
+[sub_resource type="Resource" id="Effect_greed_wrath"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_buff_damage"), SubResource("Status_pierce_damage")])
 
 [resource]
 script = ExtResource("1_skill_card_data")
 enhance_state = 4
-desc_unpurified = "Enhance kartu berikutnya dengan aura Greed."
+purrified_scene = ExtResource("2_visual")
+desc_unpurified = "Enhance kartu berikutnya dengan aura Greed dan aktifkan efek musuh."
 id = "greed"
 display_name = "Greed"
-visual_scene = ExtResource("2_k1mii")
+visual_scene = ExtResource("2_visual")
 cooldown_turns = 2
 trigger_enemy_card = true
-desc_card = "Greed purified"
-desc_evo_sloth = "Greed evo sloth"
-desc_evo_greed = "Greed evo greed"
-desc_evo_wrath = "Greed evo wrath"
-desc_evo_pride = "Greed evo pride"
+desc_card = "Dapatkan Buff Damage +100% selama 2 turn."
+desc_evo_sloth = "Dapatkan Buff Damage +100% dan Damage Reduction 50% (2 turn)."
+desc_evo_greed = "Dapatkan Buff Damage +100% selama 2 turn."
+desc_evo_wrath = "Dapatkan Buff Damage +100% dan Pierce Damage (2 turn)."
+desc_evo_pride = "Dapatkan Buff Damage +100% (2 turn) dan berikan 1 stack Poison ke musuh."
+normal_action = SubResource("Effect_greed_normal")
+sloth_enhance = SubResource("Effect_greed_sloth")
+wrath_enhance = SubResource("Effect_greed_wrath")
+pride_enhance = SubResource("Effect_greed_pride")
+metadata/_custom_type_script = "uid://rd8qj6sdfvk1"

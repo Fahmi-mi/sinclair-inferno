@@ -1,19 +1,66 @@
 [gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://dp35bgxhkjhux"]
 
-[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_wrath.tscn" id="2_2kkia"]
+[ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" uid="uid://bp271epl8frvk" path="res://src/ui/cards/card_skills_rage.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+
+[sub_resource type="Resource" id="Status_deflect_2t"]
+script = ExtResource("4_status_entry")
+status_id = "deflect"
+stacks = 1
+duration_override = 2
+
+[sub_resource type="Resource" id="Status_deflect"]
+script = ExtResource("4_status_entry")
+status_id = "deflect"
+stacks = 1
+
+[sub_resource type="Resource" id="Status_poison"]
+script = ExtResource("4_status_entry")
+status_id = "poison"
+stacks = 1
+
+[sub_resource type="Resource" id="Status_absorbed_shield"]
+script = ExtResource("4_status_entry")
+status_id = "absorbed_shield"
+stacks = 1
+
+[sub_resource type="Resource" id="Effect_wrath_normal"]
+script = ExtResource("3_effect_data")
+shield = 5
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_deflect_2t")])
+
+[sub_resource type="Resource" id="Effect_wrath_pride"]
+script = ExtResource("3_effect_data")
+shield = 15
+enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
+
+[sub_resource type="Resource" id="Effect_wrath_greed"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_absorbed_shield")])
+
+[sub_resource type="Resource" id="Effect_wrath_sloth"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_deflect")])
 
 [resource]
 script = ExtResource("1_skill_card_data")
 enhance_state = 1
-desc_unpurified = "Enhance kartu berikutnya dengan aura Wrath."
+purrified_scene = ExtResource("2_visual")
+desc_unpurified = "Enhance kartu berikutnya dengan aura Wrath dan aktifkan efek musuh."
 id = "wrath"
 display_name = "Wrath"
-visual_scene = ExtResource("2_2kkia")
+visual_scene = ExtResource("2_visual")
 cooldown_turns = 2
 trigger_enemy_card = true
-desc_card = "Wrath purified"
-desc_evo_sloth = "Wrath evo sloth"
-desc_evo_greed = "Wrath evo greed"
-desc_evo_wrath = "Wrath evo wrath"
-desc_evo_pride = "Wrath evo pride"
+desc_card = "Tambahkan 5 Shield dan aktifkan 1 stack Deflect (2 turn)."
+desc_evo_sloth = "Gandakan Shield aktif (tahan 3 turn) dan dapatkan 1 stack Deflect."
+desc_evo_greed = "Aktifkan Absorbed Shield (80% damage serangan menjadi Shield selama 2 turn)."
+desc_evo_wrath = "Tambahkan 5 Shield dan aktifkan 1 stack Deflect (2 turn)."
+desc_evo_pride = "Tambahkan 15 Shield dan berikan 1 stack Poison ke musuh."
+normal_action = SubResource("Effect_wrath_normal")
+sloth_enhance = SubResource("Effect_wrath_sloth")
+pride_enhance = SubResource("Effect_wrath_pride")
+greed_enhance = SubResource("Effect_wrath_greed")
+metadata/_custom_type_script = "uid://rd8qj6sdfvk1"

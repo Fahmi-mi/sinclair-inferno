@@ -10,8 +10,8 @@
 [ext_resource type="Resource" uid="uid://dd24rqnen7muk" path="res://src/resources/cards/card_basic_attack.tres" id="5_card_attack"]
 [ext_resource type="StyleBox" uid="uid://cfcpkvjv2xsil" path="res://assets/styles/style_button_hovered_main_ui.tres" id="5_i2fsl"]
 [ext_resource type="StyleBox" uid="uid://dd2fjwwqnnt8c" path="res://assets/styles/style_button_main_ui_pressed.tres" id="6_8m70n"]
-[ext_resource type="Resource" uid="uid://clt1hubfmu6ml" path="res://src/resources/cards/card_basic_defense.tres" id="6_card_defense"]
-[ext_resource type="Resource" uid="uid://c0eaq3w32jo0d" path="res://src/resources/cards/card_skills_rage.tres" id="7_card_rage"]
+[ext_resource type="Resource" uid="uid://bkuqa4v7t8dqj" path="res://src/resources/cards/card_basic_shield.tres" id="6_card_shield"]
+[ext_resource type="Resource" uid="uid://cah2bf3qa61dx" path="res://src/resources/cards/card_basic_empower.tres" id="7_card_empower"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11l1c"]
 bg_color = Color(0.24044764, 0.58338743, 1, 0.5254902)
@@ -167,7 +167,7 @@ grow_vertical = 0
 theme_override_constants/separation = 24
 alignment = 1
 script = ExtResource("3_card_manager")
-cards = Array[ExtResource("2_card_data")]([ExtResource("5_card_attack"), ExtResource("6_card_defense"), ExtResource("7_card_rage")])
+cards = Array[ExtResource("2_card_data")]([ExtResource("5_card_attack"), ExtResource("6_card_shield"), ExtResource("7_card_empower")])
 
 [node name="ResultPanel" type="PanelContainer" parent="." unique_id=33018469]
 visible = false
