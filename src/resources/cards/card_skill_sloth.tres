@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://dgoc13tqmwva7"]
+
+[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_sloth.tscn" id="2_86kh8"]
+
+[resource]
+script = ExtResource("1_skill_card_data")
+enhance_state = 2
+desc_unpurified = "Enhance kartu berikutnya dengan aura Sloth."
+id = "sloth"
+display_name = "Sloth"
+visual_scene = ExtResource("2_86kh8")
+cooldown_turns = 2
+trigger_enemy_card = true
+desc_card = "Sloth purified"
+desc_evo_sloth = "Sloth evo sloth"
+desc_evo_greed = "Sloth evo greed"
+desc_evo_wrath = "Sloth evo wrath"
+desc_evo_pride = "Sloth evo pride"

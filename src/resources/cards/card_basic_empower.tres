@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cah2bf3qa61dx"]
+
+[ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
+[ext_resource type="PackedScene" path="res://src/ui/cards/basic/card_basic_empower.tscn" id="2_484h6"]
+
+[resource]
+script = ExtResource("1_card_data")
+id = "empower"
+display_name = "Empower"
+visual_scene = ExtResource("2_484h6")
+desc_card = "Empower normal"
+desc_evo_sloth = "Empower sloth"
+desc_evo_greed = "Empower greed"
+desc_evo_wrath = "Empower wrath"
+desc_evo_pride = "Empower pride"
+metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

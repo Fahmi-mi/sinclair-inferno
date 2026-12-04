@@ -11,6 +11,8 @@ var _player_cooldowns: Dictionary = {}
 func _ready() -> void:
 	if not EventBus.on_entity_cooldowns_changed.is_connected(_on_entity_cooldowns_changed):
 		EventBus.on_entity_cooldowns_changed.connect(_on_entity_cooldowns_changed)
+	if not EventBus.on_card_enhance.is_connected(_refresh_cards_state):
+		EventBus.on_card_enhance.connect(_refresh_cards_state)
 	populate_cards(cards)
 
 func populate_cards(card_list: Array[CardData]) -> void:
@@ -60,4 +62,6 @@ func _is_card_disabled(data: CardData) -> bool:
 		return true
 	if data == null or data.id.is_empty():
 		return false
+	if data.is_in_enhance_mode() and GameManagement.state_card != GameManagement.StateCard.NORMAL:
+		return true
 	return int(_player_cooldowns.get(data.id, 0)) > 0

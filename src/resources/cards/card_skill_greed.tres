@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://cleqkjpmxl7sq"]
+
+[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_greed.tscn" id="2_k1mii"]
+
+[resource]
+script = ExtResource("1_skill_card_data")
+enhance_state = 4
+desc_unpurified = "Enhance kartu berikutnya dengan aura Greed."
+id = "greed"
+display_name = "Greed"
+visual_scene = ExtResource("2_k1mii")
+cooldown_turns = 2
+trigger_enemy_card = true
+desc_card = "Greed purified"
+desc_evo_sloth = "Greed evo sloth"
+desc_evo_greed = "Greed evo greed"
+desc_evo_wrath = "Greed evo wrath"
+desc_evo_pride = "Greed evo pride"

@@ -30,6 +30,7 @@ var _hover_tween: Tween
 var _is_pointer_inside: bool = false
 var _visual_instance: Node
 var _effect_instance: Node
+var _active_visual_scene: PackedScene
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -39,13 +40,13 @@ func _ready() -> void:
 	EventBus.on_card_enhance.connect(_update_card)
 	if card_data != null:
 		_apply_visual()
+		_update_card()
 
 func setup(data: CardData) -> void:
 	card_data = data
-	card_popup.setup(card_data.display_name, card_data.desc_card)
+	card_popup.setup(card_data.display_name, card_data.get_active_description())
 	if is_node_ready():
 		_apply_visual()
-	# For testing
 	_update_card()
 
 func _apply_visual() -> void:
@@ -55,11 +56,17 @@ func _apply_visual() -> void:
 	if _visual_instance != null and is_instance_valid(_visual_instance):
 		_visual_instance.queue_free()
 		_visual_instance = null
+	_active_visual_scene = null
 
-	if card_data == null or card_data.visual_scene == null:
+	if card_data == null:
 		return
 
-	_visual_instance = card_data.visual_scene.instantiate()
+	var target_visual := card_data.get_active_visual_scene()
+	if target_visual == null:
+		return
+
+	_active_visual_scene = target_visual
+	_visual_instance = target_visual.instantiate()
 	if _visual_instance is Control:
 		_visual_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_visual_instance.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -89,22 +96,25 @@ func _update_card() -> void:
 	if card_data == null:
 		return
 
-	match GameManagement.state_card:
-		GameManagement.StateCard.NORMAL:
-			_apply_effect(null)
-			card_popup.set_description(card_data.desc_card)
-		GameManagement.StateCard.WRATH:
-			_apply_effect(wrath_effect)
-			card_popup.set_description(card_data.desc_evo_wrath)
-		GameManagement.StateCard.SLOTH:
-			_apply_effect(sloth_effect)
-			card_popup.set_description(card_data.desc_evo_sloth)
-		GameManagement.StateCard.PRIDE:
-			_apply_effect(pride_effect)
-			card_popup.set_description(card_data.desc_evo_pride)
-		GameManagement.StateCard.GREED:
-			_apply_effect(greed_effect)
-			card_popup.set_description(card_data.desc_evo_greed)
+	if is_node_ready() and card_data.get_active_visual_scene() != _active_visual_scene:
+		_apply_visual()
+
+	if card_data.is_in_enhance_mode():
+		_apply_effect(null)
+	else:
+		match GameManagement.state_card:
+			GameManagement.StateCard.NORMAL:
+				_apply_effect(null)
+			GameManagement.StateCard.WRATH:
+				_apply_effect(wrath_effect)
+			GameManagement.StateCard.SLOTH:
+				_apply_effect(sloth_effect)
+			GameManagement.StateCard.PRIDE:
+				_apply_effect(pride_effect)
+			GameManagement.StateCard.GREED:
+				_apply_effect(greed_effect)
+
+	card_popup.set_description(card_data.get_active_description())
 
 func _gui_input(event: InputEvent) -> void:
 	if disabled:

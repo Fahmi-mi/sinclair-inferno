@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bkuqa4v7t8dqj"]
+
+[ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
+[ext_resource type="PackedScene" path="res://src/ui/cards/basic/card_basic_shield.tscn" id="2_e5gjr"]
+
+[resource]
+script = ExtResource("1_card_data")
+id = "shield"
+display_name = "Shield"
+visual_scene = ExtResource("2_e5gjr")
+desc_card = "Kamu defend aja"
+desc_evo_sloth = "Kamu def slot"
+desc_evo_greed = "kamu greed def"
+desc_evo_wrath = "kamu wrath evo"
+desc_evo_pride = "kamu pride evo"
+metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

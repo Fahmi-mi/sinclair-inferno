@@ -5,6 +5,7 @@ const path_to_save = "user://SaveFile.json"
 var content_to_save: Dictionary = {
 	"current_enemy": null,
 	"defeated_enemies": [],
+	"purified_cards": [],
 	"last_hp": null,
 	"tutorial_wrath_done": false
 }
@@ -38,6 +39,7 @@ func _load() -> void:
 		if data is Dictionary:
 			content_to_save["current_enemy"] = data.get("current_enemy", null)
 			content_to_save["defeated_enemies"] = data.get("defeated_enemies", [])
+			content_to_save["purified_cards"] = data.get("purified_cards", [])
 			content_to_save["last_hp"] = data.get("last_hp", null)
 			content_to_save["tutorial_wrath_done"] = data.get("tutorial_wrath_done", false)
 			
@@ -94,8 +96,33 @@ func reset_run_data() -> void:
 	_ensure_loaded()
 	content_to_save["current_enemy"] = null
 	content_to_save["defeated_enemies"] = []
+	content_to_save["purified_cards"] = []
 	content_to_save["last_hp"] = null
 	_save()
+
+func get_purified() -> Array[String]:
+	_ensure_loaded()
+	var result: Array[String] = []
+	var raw = content_to_save.get("purified_cards", [])
+	if raw is Array:
+		for id in raw:
+			result.append(str(id))
+	return result
+
+func is_purified(id: String) -> bool:
+	if id.is_empty():
+		return false
+	return get_purified().has(id)
+
+func add_purified(id: String) -> void:
+	_ensure_loaded()
+	if id.is_empty():
+		return
+	var purified := get_purified()
+	if not purified.has(id):
+		purified.append(id)
+		content_to_save["purified_cards"] = purified
+		_save()
 
 func get_current_phase() -> int:
 	var x: int = get_defeated_enemies().size()
