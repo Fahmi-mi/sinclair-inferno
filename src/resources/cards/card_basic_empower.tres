@@ -1,16 +1,50 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cah2bf3qa61dx"]
 
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/basic/card_basic_empower.tscn" id="2_484h6"]
+[ext_resource type="PackedScene" uid="uid://mrde4wvvjox4" path="res://src/ui/cards/basic/card_basic_empower.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+
+[sub_resource type="Resource" id="Effect_empower_greed"]
+script = ExtResource("3_effect_data")
+
+[sub_resource type="Resource" id="Effect_empower_normal"]
+script = ExtResource("3_effect_data")
+heal = 10
+
+[sub_resource type="Resource" id="Status_fear"]
+script = ExtResource("4_status_entry")
+status_id = "fear"
+
+[sub_resource type="Resource" id="Effect_empower_pride"]
+script = ExtResource("3_effect_data")
+heal = 10
+enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_fear")])
+
+[sub_resource type="Resource" id="Status_damage_reduction"]
+script = ExtResource("4_status_entry")
+status_id = "damage_reduction"
+
+[sub_resource type="Resource" id="Effect_empower_sloth"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_damage_reduction")])
+
+[sub_resource type="Resource" id="Effect_empower_wrath"]
+script = ExtResource("3_effect_data")
 
 [resource]
 script = ExtResource("1_card_data")
 id = "empower"
 display_name = "Empower"
-visual_scene = ExtResource("2_484h6")
-desc_card = "Empower normal"
-desc_evo_sloth = "Empower sloth"
-desc_evo_greed = "Empower greed"
-desc_evo_wrath = "Empower wrath"
-desc_evo_pride = "Empower pride"
+visual_scene = ExtResource("2_visual")
+desc_card = "Pulihkan 10 HP."
+desc_evo_sloth = "Dapatkan Shield 10% dari HP saat ini dan Damage Reduction 50% (2 turn)."
+desc_evo_greed = "Heal 2x sebesar 12 HP (peluang 40% trigger lagi, berkurang 20% tiap berhasil)."
+desc_evo_wrath = "Serangan berikutnya naik flat +15 damage dan reset cooldown Basic Attack."
+desc_evo_pride = "Pulihkan 10 HP, hapus Poison di diri sendiri, dan beri Fear ke musuh."
+normal_action = SubResource("Effect_empower_normal")
+sloth_enhance = SubResource("Effect_empower_sloth")
+wrath_enhance = SubResource("Effect_empower_wrath")
+pride_enhance = SubResource("Effect_empower_pride")
+greed_enhance = SubResource("Effect_empower_greed")
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

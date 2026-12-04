@@ -1,16 +1,40 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bkuqa4v7t8dqj"]
 
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/basic/card_basic_shield.tscn" id="2_e5gjr"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="1_ldyl5"]
+[ext_resource type="PackedScene" uid="uid://u1qnchwgeu64" path="res://src/ui/cards/basic/card_basic_defense.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+
+[sub_resource type="Resource" id="Effect_shield_greed"]
+script = ExtResource("3_effect_data")
+
+[sub_resource type="Resource" id="Effect_shield_normal"]
+script = ExtResource("3_effect_data")
+shield = 10
+
+[sub_resource type="Resource" id="Effect_shield_pride"]
+script = ExtResource("3_effect_data")
+
+[sub_resource type="Resource" id="Effect_shield_sloth"]
+script = ExtResource("3_effect_data")
+shield = 20
+
+[sub_resource type="Resource" id="Effect_shield_wrath"]
+script = ExtResource("3_effect_data")
 
 [resource]
 script = ExtResource("1_card_data")
 id = "shield"
 display_name = "Shield"
-visual_scene = ExtResource("2_e5gjr")
-desc_card = "Kamu defend aja"
-desc_evo_sloth = "Kamu def slot"
-desc_evo_greed = "kamu greed def"
-desc_evo_wrath = "kamu wrath evo"
-desc_evo_pride = "kamu pride evo"
+visual_scene = ExtResource("2_visual")
+desc_card = "Tambahkan 10 Shield."
+desc_evo_sloth = "Tambahkan 20 Shield."
+desc_evo_greed = "Heal sebesar nilai Shield musuh saat ini."
+desc_evo_wrath = "Berikan damage sebesar nilai Shield saat ini."
+desc_evo_pride = "Berikan 1 stack Poison ke musuh dengan damage sebesar Shield saat ini."
+normal_action = SubResource("Effect_shield_normal")
+sloth_enhance = SubResource("Effect_shield_sloth")
+wrath_enhance = SubResource("Effect_shield_wrath")
+pride_enhance = SubResource("Effect_shield_pride")
+greed_enhance = SubResource("Effect_shield_greed")
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

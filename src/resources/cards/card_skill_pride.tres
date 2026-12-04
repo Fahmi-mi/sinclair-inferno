@@ -1,19 +1,55 @@
 [gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://tx5yisyxv0pp"]
 
-[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_pride.tscn" id="2_gduvw"]
+[ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" uid="uid://bp271epl8frvk" path="res://src/ui/cards/card_skills_rage.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+
+[sub_resource type="Resource" id="Status_regen"]
+script = ExtResource("4_status_entry")
+status_id = "regen"
+stacks = 3
+
+[sub_resource type="Resource" id="Effect_pride_greed"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_regen")])
+
+[sub_resource type="Resource" id="Effect_pride_normal"]
+script = ExtResource("3_effect_data")
+damage = 5
+heal = 5
+
+[sub_resource type="Resource" id="Status_suckling_deflect"]
+script = ExtResource("4_status_entry")
+status_id = "suckling_deflect"
+
+[sub_resource type="Resource" id="Effect_pride_sloth"]
+script = ExtResource("3_effect_data")
+shield = 10
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_suckling_deflect")])
+
+[sub_resource type="Resource" id="Effect_pride_wrath"]
+script = ExtResource("3_effect_data")
+damage = 20
+heal = 20
 
 [resource]
 script = ExtResource("1_skill_card_data")
 enhance_state = 3
-desc_unpurified = "Enhance kartu berikutnya dengan aura Pride."
+purrified_scene = ExtResource("2_visual")
+desc_unpurified = "Enhance kartu berikutnya dengan aura Pride dan aktifkan efek musuh."
 id = "pride"
 display_name = "Pride"
-visual_scene = ExtResource("2_gduvw")
+visual_scene = ExtResource("2_visual")
 cooldown_turns = 2
 trigger_enemy_card = true
-desc_card = "Pride purified"
-desc_evo_sloth = "Pride evo sloth"
-desc_evo_greed = "Pride evo greed"
-desc_evo_wrath = "Pride evo wrath"
-desc_evo_pride = "Pride evo pride"
+desc_card = "Serang musuh sebesar 5 damage dan pulihkan 5 HP."
+desc_evo_sloth = "Tambahkan 10 Shield dan aktifkan 1 stack Suckling Deflect."
+desc_evo_greed = "Berikan 3 stack Regen (+4 HP/stack selama 2 turn)."
+desc_evo_wrath = "Serang musuh sebesar 20 damage dan pulihkan 20 HP."
+desc_evo_pride = "Serang musuh sebesar 5 damage dan pulihkan 5 HP."
+normal_action = SubResource("Effect_pride_normal")
+sloth_enhance = SubResource("Effect_pride_sloth")
+wrath_enhance = SubResource("Effect_pride_wrath")
+greed_enhance = SubResource("Effect_pride_greed")
+metadata/_custom_type_script = "uid://rd8qj6sdfvk1"

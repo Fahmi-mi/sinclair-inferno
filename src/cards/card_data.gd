@@ -57,11 +57,4 @@ func has_configured_effects() -> bool:
 	var effect := get_active_effect()
 	if effect == null:
 		return trigger_enemy_card
-	return (
-		effect.damage > 0
-		or effect.shield > 0
-		or effect.heal > 0
-		or trigger_enemy_card
-		or not effect.self_statuses.is_empty()
-		or not effect.enemy_statuses.is_empty()
-	)
+	return trigger_enemy_card or effect.has_effects()

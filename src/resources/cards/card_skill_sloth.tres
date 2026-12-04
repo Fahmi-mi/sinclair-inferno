@@ -1,19 +1,51 @@
 [gd_resource type="Resource" script_class="SkillCardData" format=3 uid="uid://dgoc13tqmwva7"]
 
-[ext_resource type="Script" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/skills/card_skills_sloth.tscn" id="2_86kh8"]
+[ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
+[ext_resource type="PackedScene" uid="uid://bp271epl8frvk" path="res://src/ui/cards/card_skills_rage.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+
+[sub_resource type="Resource" id="Status_poison"]
+script = ExtResource("4_status_entry")
+status_id = "poison"
+stacks = 1
+
+[sub_resource type="Resource" id="Status_pridefull"]
+script = ExtResource("4_status_entry")
+status_id = "pridefull"
+stacks = 1
+
+[sub_resource type="Resource" id="Effect_sloth_normal"]
+script = ExtResource("3_effect_data")
+enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
+
+[sub_resource type="Resource" id="Effect_sloth_wrath"]
+script = ExtResource("3_effect_data")
+
+[sub_resource type="Resource" id="Effect_sloth_greed"]
+script = ExtResource("3_effect_data")
+
+[sub_resource type="Resource" id="Effect_sloth_pride"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_pridefull")])
 
 [resource]
 script = ExtResource("1_skill_card_data")
 enhance_state = 2
-desc_unpurified = "Enhance kartu berikutnya dengan aura Sloth."
+purrified_scene = ExtResource("2_visual")
+desc_unpurified = "Enhance kartu berikutnya dengan aura Sloth dan aktifkan efek musuh."
 id = "sloth"
 display_name = "Sloth"
-visual_scene = ExtResource("2_86kh8")
+visual_scene = ExtResource("2_visual")
 cooldown_turns = 2
 trigger_enemy_card = true
-desc_card = "Sloth purified"
-desc_evo_sloth = "Sloth evo sloth"
-desc_evo_greed = "Sloth evo greed"
-desc_evo_wrath = "Sloth evo wrath"
-desc_evo_pride = "Sloth evo pride"
+desc_card = "Berikan 1 stack Poison ke musuh (15 dmg/turn selama 2 turn)."
+desc_evo_sloth = "Berikan 1 stack Poison ke musuh (15 dmg/turn selama 2 turn)."
+desc_evo_greed = "Heal sebesar 5 HP dikali jumlah stack Poison di musuh."
+desc_evo_wrath = "Ledakkan Poison musuh (beri damage Poison 1 turn tanpa mengurangi durasinya)."
+desc_evo_pride = "Aktifkan status Pridefull selama 4 turn (tiap menyerang memberi 1 stack Poison)."
+normal_action = SubResource("Effect_sloth_normal")
+wrath_enhance = SubResource("Effect_sloth_wrath")
+pride_enhance = SubResource("Effect_sloth_pride")
+greed_enhance = SubResource("Effect_sloth_greed")
+metadata/_custom_type_script = "uid://rd8qj6sdfvk1"

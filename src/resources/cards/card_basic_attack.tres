@@ -1,23 +1,49 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dd24rqnen7muk"]
 
-[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="1_2f3ac"]
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/card_basic_attack.tscn" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://i3es0su2q4q7" path="res://src/ui/cards/basic/card_basic_attack.tscn" id="2_visual"]
 [ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+
+[sub_resource type="Resource" id="Effect_attack_greed"]
+script = ExtResource("3_effect_data")
+damage = 10
+lifesteal_percent = 100
 
 [sub_resource type="Resource" id="Effect_attack_normal"]
 script = ExtResource("3_effect_data")
 damage = 10
 
+[sub_resource type="Resource" id="Status_poison"]
+script = ExtResource("4_status_entry")
+
+[sub_resource type="Resource" id="Effect_attack_pride"]
+script = ExtResource("3_effect_data")
+damage = 15
+enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
+
+[sub_resource type="Resource" id="Effect_attack_sloth"]
+script = ExtResource("3_effect_data")
+damage = 10
+shield = 10
+
+[sub_resource type="Resource" id="Effect_attack_wrath"]
+script = ExtResource("3_effect_data")
+damage = 20
+
 [resource]
 script = ExtResource("1_card_data")
 id = "attack"
 display_name = "Attack"
-visual_scene = ExtResource("3_2f3ac")
-desc_card = "Kamu biasa"
-desc_evo_sloth = "Kamu jadi slot"
-desc_evo_greed = "Kamu jadi greed"
-desc_evo_wrath = "kamu jadi wrath"
-desc_evo_pride = "kamu jadi pride"
+visual_scene = ExtResource("2_visual")
+desc_card = "Serang musuh sebesar 10 damage."
+desc_evo_sloth = "Serang 10 damage dan dapatkan 10 Shield."
+desc_evo_greed = "Serang 10 damage dan heal sebesar 100% damage yang dihasilkan."
+desc_evo_wrath = "Serang musuh sebesar 20 damage."
+desc_evo_pride = "Serang 15 damage dan berikan 1 stack Poison ke musuh."
 normal_action = SubResource("Effect_attack_normal")
+sloth_enhance = SubResource("Effect_attack_sloth")
+wrath_enhance = SubResource("Effect_attack_wrath")
+pride_enhance = SubResource("Effect_attack_pride")
+greed_enhance = SubResource("Effect_attack_greed")
 metadata/_custom_type_script = "uid://bmv3ur2dcs8k7"

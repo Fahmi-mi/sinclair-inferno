@@ -40,7 +40,7 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 			EventBus.on_card_enhance.emit()
 		if card_data.trigger_enemy_card and player.is_alive() and enemy_target != null and enemy_target.is_alive():
 			await enemy_target.card_trigger(card_data.id, player)
-	elif card_data != null and card_data.has_configured_effects():
+	elif card_data != null:
 		var was_enhanced := GameManagement.state_card != GameManagement.StateCard.NORMAL
 		await _execute_card_data(player, enemy_target, card_data)
 		if was_enhanced:
@@ -58,19 +58,25 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 		player.set_cooldown(card_data.id, card_data.cooldown_turns)
 
 func _execute_card_data(player: PlayerEntity, enemy_target: EnemyEntity, card_data: CardData) -> void:
+	var enhance_state := GameManagement.state_card
 	var apply_effect: EffectData = card_data.get_active_effect()
 	if apply_effect != null:
 		_apply_card_statuses(player, apply_effect.self_statuses)
 		
-		var raw_damage := apply_effect.damage
-		if raw_damage > 0 and enemy_target != null and enemy_target.is_alive():
+		var dealt := 0
+		if apply_effect.damage > 0 and enemy_target != null and enemy_target.is_alive():
 			player.play_action_state(EntityStateMachine.State.ATTACK)
 			await player.action_animation_finished
-			await player.perform_attack_hit(enemy_target, raw_damage)
+			dealt = await player.perform_attack_hit(enemy_target, apply_effect.damage)
 			
+		if apply_effect.lifesteal_percent > 0 and dealt > 0 and player.is_alive():
+			var lifesteal_heal := int(round(float(dealt) * float(apply_effect.lifesteal_percent) / 100.0))
+			if lifesteal_heal > 0:
+				player.modify_health(lifesteal_heal)
+				
 		if apply_effect.shield > 0 and player.is_alive():
-			player.add_shield(apply_effect.shield, 1)
-			if raw_damage <= 0:
+			player.add_shield(apply_effect.shield, apply_effect.shield_duration)
+			if apply_effect.damage <= 0:
 				player.play_action_state(EntityStateMachine.State.DEFEND)
 				await player.action_animation_finished
 				
@@ -79,9 +85,62 @@ func _execute_card_data(player: PlayerEntity, enemy_target: EnemyEntity, card_da
 			
 		if player.is_alive() and enemy_target != null and enemy_target.is_alive():
 			_apply_card_statuses(enemy_target, apply_effect.enemy_statuses)
-		
-	if card_data.trigger_enemy_card and player.is_alive() and enemy_target != null and enemy_target.is_alive():
-		await enemy_target.card_trigger(card_data.id, player)
+			
+	if player.is_alive():
+		await _execute_special_card_effect(player, enemy_target, card_data.id, enhance_state)
+
+func _execute_special_card_effect(
+	player: PlayerEntity,
+	enemy_target: EnemyEntity,
+	card_id: String,
+	enhance_state: GameManagement.StateCard
+) -> void:
+	match [card_id, enhance_state]:
+		["shield", GameManagement.StateCard.WRATH]:
+			if player.shield > 0 and enemy_target != null and enemy_target.is_alive():
+				var shield_dmg := player.shield
+				player.play_action_state(EntityStateMachine.State.ATTACK)
+				await player.action_animation_finished
+				await player.perform_attack_hit(enemy_target, shield_dmg)
+		["shield", GameManagement.StateCard.GREED]:
+			if enemy_target != null and enemy_target.shield > 0:
+				player.modify_health(enemy_target.shield)
+		["shield", GameManagement.StateCard.PRIDE]:
+			if player.shield > 0 and enemy_target != null and enemy_target.is_alive():
+				enemy_target.apply_status(StatusDB.ID_POISON, "", 1, player.shield)
+		["empower", GameManagement.StateCard.WRATH]:
+			player.next_attack_bonus_damage += 15
+			player.set_cooldown("attack", 0)
+		["empower", GameManagement.StateCard.SLOTH]:
+			var hp_shield := int(round(float(player.current_hp) * 0.1))
+			if hp_shield > 0:
+				player.add_shield(hp_shield, 1)
+				player.play_action_state(EntityStateMachine.State.DEFEND)
+				await player.action_animation_finished
+		["empower", GameManagement.StateCard.GREED]:
+			for _i in range(2):
+				if player.is_alive():
+					player.modify_health(12)
+			var chance := 0.4
+			while chance > 0.0001 and randf() < chance and player.is_alive():
+				player.modify_health(12)
+				chance -= 0.2
+		["empower", GameManagement.StateCard.PRIDE]:
+			player.remove_status(StatusDB.ID_POISON)
+		["wrath", GameManagement.StateCard.SLOTH]:
+			if player.shield > 0:
+				player.add_shield(player.shield, 3)
+			player.play_action_state(EntityStateMachine.State.DEFEND)
+			await player.action_animation_finished
+		["sloth", GameManagement.StateCard.WRATH]:
+			if enemy_target != null and enemy_target.is_alive() and enemy_target.get_status_total_value(StatusDB.ID_POISON) > 0:
+				enemy_target.trigger_status(StatusDB.ID_POISON)
+				await enemy_target.action_animation_finished
+		["sloth", GameManagement.StateCard.GREED]:
+			if enemy_target != null:
+				var poison_heal := enemy_target.get_status_stacks(StatusDB.ID_POISON) * 5
+				if poison_heal > 0:
+					player.modify_health(poison_heal)
 
 func _apply_card_statuses(recipient: BaseEntity, entries: Array[CardStatusEntry]) -> void:
 	if recipient == null or not recipient.is_alive():
