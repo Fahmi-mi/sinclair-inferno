@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://clt1hubfmu6ml"]
 
 [ext_resource type="Script" uid="uid://bmv3ur2dcs8k7" path="res://src/cards/card_data.gd" id="1_card_data"]
-[ext_resource type="PackedScene" path="res://src/ui/cards/card_basic_defense.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="1_hsfu7"]
+[ext_resource type="PackedScene" uid="uid://u1qnchwgeu64" path="res://src/ui/cards/basic/card_basic_defense.tscn" id="2_visual"]
 
 [resource]
 script = ExtResource("1_card_data")

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://u1qnchwgeu64"]
+
+[ext_resource type="Texture2D" uid="uid://k6doktli54ie" path="res://assets/textures/cards/base/Base_Basic.png" id="1_ke6x8"]
+[ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="2_8nxbl"]
+[ext_resource type="Texture2D" uid="uid://cbr4vocn66fcc" path="res://assets/textures/cards/basic/Shield.png" id="3_ke6x8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xcltu"]
+
+[node name="CardBasicAttackNew" type="PanelContainer" unique_id=26944258]
+custom_maximum_size = Vector2(124, 124)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xcltu")
+
+[node name="Base" type="TextureRect" parent="." unique_id=594314646]
+layout_mode = 2
+texture = ExtResource("1_ke6x8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="Base" unique_id=301720403]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_8nxbl")
+theme_type_variation = &"MarginCard"
+
+[node name="Icon" type="TextureRect" parent="Base/MarginContainer" unique_id=1884003147]
+layout_mode = 2
+texture = ExtResource("3_ke6x8")
+expand_mode = 1
+stretch_mode = 5
