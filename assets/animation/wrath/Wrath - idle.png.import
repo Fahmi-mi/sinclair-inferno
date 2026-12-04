@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4ilomo6qnv8x"
-path="res://.godot/imported/idle.png-d445c9a8e760fef898d1977fc5e6bb90.ctex"
+uid="uid://cml3wj28233o4"
+path="res://.godot/imported/Wrath - idle.png-43c018285474968ed6b04d2c179e3815.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animation/pride/idle.png"
-dest_files=["res://.godot/imported/idle.png-d445c9a8e760fef898d1977fc5e6bb90.ctex"]
+source_file="res://assets/animation/wrath/Wrath - idle.png"
+dest_files=["res://.godot/imported/Wrath - idle.png-43c018285474968ed6b04d2c179e3815.ctex"]
 
 [params]
 

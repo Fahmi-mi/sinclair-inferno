@@ -2,127 +2,127 @@
 
 [ext_resource type="PackedScene" uid="uid://bc1ro2dv4wjjh" path="res://src/entities/base_entity.tscn" id="1_0hggn"]
 [ext_resource type="Script" uid="uid://ju0p4004ahyi" path="res://src/entities/enemy/wrath/wrath.gd" id="1_w8bov"]
-[ext_resource type="Texture2D" uid="uid://d1o6ujp8145bf" path="res://assets/animation/wrath/idle.png" id="3_6pynf"]
+[ext_resource type="Texture2D" uid="uid://cml3wj28233o4" path="res://assets/animation/wrath/Wrath - idle.png" id="3_6pynf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jo0m0"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(0, 0, 497, 495)
+region = Rect2(2, 2, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mfkkg"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(497, 0, 497, 495)
+region = Rect2(517, 2, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0r64y"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(994, 0, 497, 495)
+region = Rect2(1032, 2, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mdjhy"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1491, 0, 497, 495)
+region = Rect2(1547, 2, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1xk8k"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1988, 0, 497, 495)
+region = Rect2(2062, 2, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d14eq"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(0, 495, 497, 495)
+region = Rect2(2577, 2, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4gvq0"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(497, 495, 497, 495)
+region = Rect2(2, 558, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mf7bs"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(994, 495, 497, 495)
+region = Rect2(517, 558, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bac2v"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1491, 495, 497, 495)
+region = Rect2(1032, 558, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_05afm"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1988, 495, 497, 495)
+region = Rect2(1547, 558, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y1g6d"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(0, 990, 497, 495)
+region = Rect2(2062, 558, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8tyan"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(497, 990, 497, 495)
+region = Rect2(2577, 558, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bxc8s"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(994, 990, 497, 495)
+region = Rect2(2, 1114, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0wjun"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1491, 990, 497, 495)
+region = Rect2(517, 1114, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x8s5q"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1988, 990, 497, 495)
+region = Rect2(1032, 1114, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_akxan"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(0, 1485, 497, 495)
+region = Rect2(1547, 1114, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiqdj"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(497, 1485, 497, 495)
+region = Rect2(2062, 1114, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h304l"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(994, 1485, 497, 495)
+region = Rect2(2577, 1114, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4hxy0"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1491, 1485, 497, 495)
+region = Rect2(2, 1670, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dvfnf"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1988, 1485, 497, 495)
+region = Rect2(517, 1670, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_krxnn"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(0, 1980, 497, 495)
+region = Rect2(1032, 1670, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1mfb"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(497, 1980, 497, 495)
+region = Rect2(1547, 1670, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pk0gs"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(994, 1980, 497, 495)
+region = Rect2(2062, 1670, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a1syu"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1491, 1980, 497, 495)
+region = Rect2(2577, 1670, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ymmj6"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1988, 1980, 497, 495)
+region = Rect2(2, 2226, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6g2ei"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(0, 2475, 497, 495)
+region = Rect2(517, 2226, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjtqf"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(497, 2475, 497, 495)
+region = Rect2(1032, 2226, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w7o23"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(994, 2475, 497, 495)
+region = Rect2(1547, 2226, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tgf8a"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1491, 2475, 497, 495)
+region = Rect2(2062, 2226, 513, 554)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bvb66"]
 atlas = ExtResource("3_6pynf")
-region = Rect2(1988, 2475, 497, 495)
+region = Rect2(2577, 2226, 513, 554)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j47dn"]
 animations = [{
@@ -258,4 +258,4 @@ horizontal_alignment = 1
 scale = Vector2(0.4785354, 0.4785354)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
-frame_progress = 0.38492423
+frame_progress = 0.2496349

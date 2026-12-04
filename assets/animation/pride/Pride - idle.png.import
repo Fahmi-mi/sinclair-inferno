@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blpowv3i2sckg"
-path="res://.godot/imported/idle.png-be2c55aa2daef5024f3a6c8f486f2b8b.ctex"
+uid="uid://d0k3syyk581y3"
+path="res://.godot/imported/Pride - idle.png-5df54594c71ee5133bc4eb7936557545.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animation/sloth/idle.png"
-dest_files=["res://.godot/imported/idle.png-be2c55aa2daef5024f3a6c8f486f2b8b.ctex"]
+source_file="res://assets/animation/pride/Pride - idle.png"
+dest_files=["res://.godot/imported/Pride - idle.png-5df54594c71ee5133bc4eb7936557545.ctex"]
 
 [params]
 

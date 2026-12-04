@@ -2,131 +2,130 @@
 
 [ext_resource type="PackedScene" uid="uid://bc1ro2dv4wjjh" path="res://src/entities/base_entity.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://bnclse4hqfnry" path="res://src/entities/enemy/pride/pride.gd" id="2_pride"]
-[ext_resource type="Texture2D" uid="uid://4ilomo6qnv8x" path="res://assets/animation/pride/idle.png" id="3_o8rwv"]
+[ext_resource type="Texture2D" uid="uid://d0k3syyk581y3" path="res://assets/animation/pride/Pride - idle.png" id="3_o8rwv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8rwv"]
+atlas = ExtResource("3_o8rwv")
+region = Rect2(29, 21, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k80jc"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(0, 0, 373, 459)
+region = Rect2(414, 21, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_am24c"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(373, 0, 373, 459)
+region = Rect2(799, 21, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ojxdp"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(746, 0, 373, 459)
+region = Rect2(1184, 21, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eil7v"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1119, 0, 373, 459)
+region = Rect2(1569, 21, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5qypk"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1492, 0, 373, 459)
+region = Rect2(1954, 21, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ob0kn"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1865, 0, 373, 459)
+region = Rect2(2339, 21, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jekib"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(0, 459, 373, 459)
+region = Rect2(29, 504, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_akde0"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(373, 459, 373, 459)
+region = Rect2(414, 504, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wxba4"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(746, 459, 373, 459)
+region = Rect2(799, 504, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jpuo2"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1119, 459, 373, 459)
+region = Rect2(1184, 504, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_13iqn"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1492, 459, 373, 459)
+region = Rect2(1569, 504, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_swfvp"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1865, 459, 373, 459)
+region = Rect2(1954, 504, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yp2ml"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(0, 918, 373, 459)
+region = Rect2(2339, 504, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vhg3y"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(373, 918, 373, 459)
+region = Rect2(29, 987, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xbwq3"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(746, 918, 373, 459)
+region = Rect2(414, 987, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t347g"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1119, 918, 373, 459)
+region = Rect2(799, 987, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6re65"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1492, 918, 373, 459)
+region = Rect2(1184, 987, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d3gey"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1865, 918, 373, 459)
+region = Rect2(1569, 987, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1w3sr"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(0, 1377, 373, 459)
+region = Rect2(1954, 987, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dowsi"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(373, 1377, 373, 459)
+region = Rect2(2339, 987, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73dr7"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(746, 1377, 373, 459)
+region = Rect2(29, 1470, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kvf7u"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1119, 1377, 373, 459)
+region = Rect2(414, 1470, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cyvig"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1492, 1377, 373, 459)
+region = Rect2(799, 1470, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d1ik7"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1865, 1377, 373, 459)
+region = Rect2(1184, 1470, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qdsvb"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(0, 1836, 373, 459)
+region = Rect2(1569, 1470, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4jkor"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(373, 1836, 373, 459)
+region = Rect2(1954, 1470, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ldtb"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(746, 1836, 373, 459)
+region = Rect2(2339, 1470, 351, 460)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dl53u"]
 atlas = ExtResource("3_o8rwv")
-region = Rect2(1119, 1836, 373, 459)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7p8w0"]
-atlas = ExtResource("3_o8rwv")
-region = Rect2(1492, 1836, 373, 459)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_myw6b"]
-atlas = ExtResource("3_o8rwv")
-region = Rect2(1865, 1836, 373, 459)
+region = Rect2(29, 1953, 351, 460)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j47dn"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8rwv")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_k80jc")
 }, {
@@ -210,16 +209,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dl53u")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7p8w0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_myw6b")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 30.0
 }]
 
 [node name="Pride" unique_id=1850664048 instance=ExtResource("1_base")]
@@ -263,5 +256,4 @@ horizontal_alignment = 1
 scale = Vector2(0.40616623, 0.40616623)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
-frame = 20
-frame_progress = 0.0052943956
+frame_progress = 0.47951096

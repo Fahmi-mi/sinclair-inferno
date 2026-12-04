@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k7t7htbxvsqm"
-path="res://.godot/imported/idle.png-9b0f6ae78962bf4eebc75cf81399a8eb.ctex"
+uid="uid://jq36f00fvxop"
+path="res://.godot/imported/Greed - Idle animation.png-0fff19747628f440965245cd8afb9912.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animation/greed/idle.png"
-dest_files=["res://.godot/imported/idle.png-9b0f6ae78962bf4eebc75cf81399a8eb.ctex"]
+source_file="res://assets/animation/greed/Greed - Idle animation.png"
+dest_files=["res://.godot/imported/Greed - Idle animation.png-0fff19747628f440965245cd8afb9912.ctex"]
 
 [params]
 
