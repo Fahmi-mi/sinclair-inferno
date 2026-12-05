@@ -5,15 +5,15 @@
 
 [resource]
 script = ExtResource("2_data")
-entity_name = "Sloth"
+entity_name = "Burden"
 entity_id = "sloth"
 max_hp = 85
 packed_scene = ExtResource("1_scene")
-description = "Sloth adalah kumbang"
-attack_name = "SRANGAN Naga"
-attack_description = "Eaaaaa"
-skill_name = "SRANGAN Naga Kumbang"
-skill_description = "Ea."
-passive_name = "Aku Bisa"
-passive_description = "Tapi boong"
+description = "His presence weighs you down. You feel too powerless to do anything but lie down as your body rots away"
+attack_name = "Laying low"
+attack_description = "Applies 20 shield for 3 turns"
+skill_name = "Hunker down"
+skill_description = "Enhance thorn damage by 20% for 1 turn"
+passive_name = "Thorn"
+passive_description = "When attacked, reflects damage back to the attacker based on current shield"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

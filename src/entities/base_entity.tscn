@@ -16,10 +16,11 @@ script = ExtResource("2_c3gtr")
 shape = SubResource("RectangleShape2D_7jwis")
 
 [node name="EnemyStatPopUp" parent="." unique_id=1833955305 instance=ExtResource("3_c3gtr")]
-offset_left = -200.0
-offset_top = -100.0
-offset_right = -199.0
-offset_bottom = -100.0
+unique_name_in_owner = true
+offset_left = -368.235
+offset_top = -189.02
+offset_right = -367.235
+offset_bottom = -189.02
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

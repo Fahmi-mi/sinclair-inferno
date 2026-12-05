@@ -1,21 +1,21 @@
 [gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://cbx3h11j35h1c"]
 
-[ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/placeholders/2ozwjmoow19a1.jpg" id="1_it8v5"]
+[ext_resource type="Texture2D" uid="uid://dh3lr06gnwx7m" path="res://assets/textures/backgrounds/Dark bg.png" id="1_it8v5"]
 [ext_resource type="PackedScene" uid="uid://f20fohlim8cy" path="res://src/entities/enemy/greed/greed.tscn" id="2_qwkgi"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="3_2e44t"]
 
 [resource]
 script = ExtResource("3_2e44t")
-entity_name = "Greedy Boys"
+entity_name = "King In Hunger"
 entity_id = "greed"
 max_hp = 225
 packed_scene = ExtResource("2_qwkgi")
 background_texture = ExtResource("1_it8v5")
-description = "Gue Serakah"
-attack_name = "SRANGAN Tamak"
-attack_description = "TAMAKKK"
-skill_name = "SRANGAN Kamat"
-skill_description = "Ini ga nyekil"
-passive_name = "Kalo ini pasip"
-passive_description = "Pasip"
+description = "Even with all he has, he still hungers for more"
+attack_name = "Gold Digger"
+attack_description = "Deals 5 damage, with a 20% chance to trigger a chain attack. Each chain attack reduces the chance of another by 4%"
+skill_name = "Consume"
+skill_description = "Heals self for 30 HP"
+passive_name = "Midas Touch"
+passive_description = "Heals for 80% of attack damage dealt"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

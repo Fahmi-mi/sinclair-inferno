@@ -5,8 +5,15 @@
 
 [resource]
 script = ExtResource("2_7uyay")
-entity_name = "CARNAL WRATH"
+entity_name = "Tempered Blade"
 entity_id = "wrath"
 max_hp = 40
 packed_scene = ExtResource("1_plcqg")
+description = "His blade was forged under intense pressure for far too long. Now it's ready to unleash everything it bottled up onto you."
+attack_name = "Bash"
+attack_description = "Deals 5 base damage"
+skill_name = "Self harm"
+skill_description = "Consumes 10% of current HP, then deals 5 base damage (boosted by Bottle It In)"
+passive_name = "Bottle it in"
+passive_description = "All attacks deal bonus damage based on missing HP"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

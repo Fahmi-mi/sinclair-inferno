@@ -8,8 +8,10 @@
 [ext_resource type="Script" uid="uid://dojiwovns8sou" path="res://src/ui/active_state_manager.gd" id="6_if745"]
 
 [node name="EnemyStatPopUp" type="Control" unique_id=1833955305]
+z_index = 5
 layout_mode = 3
 anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1_73nuj")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1752268704]
@@ -17,13 +19,13 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 0
 offset_right = 357.0
 offset_bottom = 278.0
-mouse_filter = 0
+mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="CounterCardVbox" type="VBoxContainer" parent="HBoxContainer" unique_id=876115236]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 0
+mouse_filter = 2
 
 [node name="CounterCard" type="TextureRect" parent="HBoxContainer/CounterCardVbox" unique_id=607316547]
 layout_mode = 2
@@ -48,6 +50,7 @@ theme = ExtResource("2_7qpei")
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/CounterCardVbox/CounterCard/CounterPanel" unique_id=1314812046]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
@@ -55,6 +58,7 @@ theme_override_constants/margin_bottom = 4
 
 [node name="CounterDescription" type="RichTextLabel" parent="HBoxContainer/CounterCardVbox/CounterCard/CounterPanel/MarginContainer" unique_id=210793734]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("2_7qpei")
 theme_override_colors/default_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
 theme_override_font_sizes/normal_font_size = 12
@@ -75,6 +79,7 @@ theme = ExtResource("2_7qpei")
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/SkillAndStatPanel" unique_id=1668925167]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
@@ -82,11 +87,13 @@ theme_override_constants/margin_bottom = 5
 
 [node name="SkillsAndStatVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer" unique_id=244078883]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 17
 
 [node name="StatsVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=335980558]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="EnemyName" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=236667169]
 unique_name_in_owner = true
@@ -101,15 +108,18 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme = ExtResource("2_7qpei")
-theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/normal_font_size = 14
 text = "Enemy description"
+fit_content = true
 scroll_active = false
 
 [node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=147858797]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox/StatContainer" unique_id=1607618543]
 visible = false
@@ -120,18 +130,21 @@ text = "Max Hp: 100"
 [node name="Border" type="ColorRect" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=551447620]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.02
+size_flags_stretch_ratio = 0.03
+mouse_filter = 2
 color = Color(0.8980392, 0.8666667, 0.7490196, 1)
 
 [node name="SkillsVbox" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=2063989701]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.75
+mouse_filter = 2
 
 [node name="PassiveComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=311710131]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/PassiveComponent" unique_id=1635416861]
 layout_mode = 2
@@ -141,14 +154,18 @@ text = "Passive Name"
 [node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/PassiveComponent" unique_id=115740508]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme = ExtResource("2_7qpei")
-theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/normal_font_size = 14
 text = "Passive Description"
+fit_content = true
+scroll_active = false
 
 [node name="AttackComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=294599518]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/AttackComponent" unique_id=2116920432]
 layout_mode = 2
@@ -158,14 +175,18 @@ text = "Attack Name"
 [node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/AttackComponent" unique_id=142991631]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme = ExtResource("2_7qpei")
-theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/normal_font_size = 14
 text = "Attack Description"
+fit_content = true
+scroll_active = false
 
 [node name="SkillComponent" type="VBoxContainer" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox" unique_id=55466499]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="Name" type="Label" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/SkillComponent" unique_id=1490267666]
 layout_mode = 2
@@ -175,9 +196,12 @@ text = "Skill Name"
 [node name="Description" type="RichTextLabel" parent="HBoxContainer/SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/SkillsVbox/SkillComponent" unique_id=162698349]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme = ExtResource("2_7qpei")
-theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/normal_font_size = 14
 text = "Passive Description"
+fit_content = true
+scroll_active = false
 
 [node name="BorderPanelOverlay" type="Panel" parent="HBoxContainer/SkillAndStatPanel" unique_id=2071303154]
 layout_mode = 2
@@ -185,23 +209,31 @@ mouse_filter = 2
 theme_override_styles/panel = ExtResource("4_ll234")
 
 [node name="StatusEffectContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=393330091]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.41
+mouse_filter = 2
 theme_override_constants/separation = 13
 
 [node name="EnemyStatusEffect" parent="HBoxContainer/StatusEffectContainer" unique_id=1892593989 instance=ExtResource("4_nm8u8")]
 layout_mode = 2
+mouse_filter = 2
 stack_count = 200
 
 [node name="EnemyStatusEffect2" parent="HBoxContainer/StatusEffectContainer" unique_id=1979852977 instance=ExtResource("4_nm8u8")]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ActiveStateManager" type="Node" parent="HBoxContainer/StatusEffectContainer" unique_id=1798861264]
 script = ExtResource("6_if745")
 
-[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
-[connection signal="mouse_exited" from="HBoxContainer" to="." method="_on_h_box_container_mouse_exited"]
+[node name="FadeOutTimer" type="Timer" parent="." unique_id=1124852913]
+wait_time = 0.15
+one_shot = true
+
 [connection signal="mouse_entered" from="HBoxContainer/CounterCardVbox/CounterCard" to="." method="_on_counter_card_mouse_entered"]
 [connection signal="mouse_exited" from="HBoxContainer/CounterCardVbox/CounterCard" to="." method="_on_counter_card_mouse_exited"]
+[connection signal="mouse_entered" from="HBoxContainer/SkillAndStatPanel" to="." method="_on_skill_and_stat_panel_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/SkillAndStatPanel" to="." method="_on_skill_and_stat_panel_mouse_exited"]
+[connection signal="timeout" from="FadeOutTimer" to="." method="_on_fade_out_timer_timeout"]
