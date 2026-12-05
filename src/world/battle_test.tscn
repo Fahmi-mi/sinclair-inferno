@@ -56,7 +56,7 @@ shader_parameter/feather = 0.0
 resource_local_to_scene = true
 shader = ExtResource("21_spotlight_shader")
 shader_parameter/rect_size = Vector2(1152, 648)
-shader_parameter/hole_center = Vector2(1048, 368)
+shader_parameter/hole_center = Vector2(574, 609)
 shader_parameter/shape = 0
 shader_parameter/hole_radius = 80.0
 shader_parameter/hole_size = Vector2(260, 180)
@@ -226,6 +226,7 @@ mouse_filter = 2
 metadata/_edit_lock_ = true
 
 [node name="Overlay1" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=489027460]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -273,9 +274,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -171.0
-offset_top = -45.0
+offset_top = -266.155
 offset_right = 171.0
-offset_bottom = -14.0
+offset_bottom = -235.15466
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("22_vlen1")
@@ -285,6 +286,7 @@ text = "Click anywhere to continue"
 horizontal_alignment = 1
 
 [node name="Overlay2" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=832538602]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -310,14 +312,14 @@ feather = 0.0
 metadata/_edit_lock_ = true
 
 [node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay2/Spotlight" unique_id=534290717]
-position = Vector2(1048, 368)
+position = Vector2(574, 609)
 
 [node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay2" unique_id=1775369837]
 layout_mode = 0
-offset_left = 764.0
-offset_top = 248.0
-offset_right = 1106.0
-offset_bottom = 279.0
+offset_left = 460.0
+offset_top = 490.0
+offset_right = 802.0
+offset_bottom = 521.0
 theme = ExtResource("22_vlen1")
 theme_override_colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
 theme_override_font_sizes/font_size = 23
@@ -331,9 +333,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -171.0
-offset_top = -45.0
+offset_top = -266.155
 offset_right = 171.0
-offset_bottom = -14.0
+offset_bottom = -235.15466
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("22_vlen1")
@@ -343,6 +345,7 @@ text = "Click anywhere to continue"
 horizontal_alignment = 1
 
 [node name="Overlay3" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=1162924603]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -389,9 +392,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -171.0
-offset_top = -45.0
+offset_top = -266.155
 offset_right = 171.0
-offset_bottom = -14.0
+offset_bottom = -235.15466
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("22_vlen1")
@@ -447,9 +450,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -171.0
-offset_top = -45.0
+offset_top = -291.0
 offset_right = 171.0
-offset_bottom = -14.0
+offset_bottom = -259.99966
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("22_vlen1")
