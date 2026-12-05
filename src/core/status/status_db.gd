@@ -22,8 +22,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 15,
 		"default_duration": 2,
-		"icon_path": "",
-		"description": "Menerima {total} damage tiap awal turn ({duration} turn)."
+		"icon_path": "res://assets/textures/status/poison_bottle.png",
+		"description": "Takes {total} damage at the start of each turn ({duration} turn(s))."
 	},
 	ID_REGEN: {
 		"name": "Regen",
@@ -33,8 +33,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 4,
 		"default_duration": 2,
-		"icon_path": "",
-		"description": "Memulihkan {total} HP tiap awal turn ({duration} turn)."
+		"icon_path": "res://assets/textures/status/regeneration.png",
+		"description": "Restores {total} HP at the start of each turn ({duration} turn(s))."
 	},
 	ID_PIERCE_DAMAGE: {
 		"name": "Pierce Damage",
@@ -44,8 +44,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 1,
 		"default_duration": 2,
-		"icon_path": "",
-		"description": "Damage serangan menembus Shield ({duration} turn)."
+		"icon_path": "res://assets/textures/status/pierce_damage.png",
+		"description": "Attack damage ignores Shield ({duration} turn(s))."
 	},
 	ID_DAMAGE_REDUCTION: {
 		"name": "Damage Reduction",
@@ -55,8 +55,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 50,
 		"default_duration": 2,
-		"icon_path": "",
-		"description": "Mengurangi damage diterima sebesar {value}% ({duration} turn)."
+		"icon_path": "res://assets/textures/status/reduce_damage.png",
+		"description": "Reduces incoming damage by {value}% ({duration} turn(s))."
 	},
 	ID_BUFF_DAMAGE: {
 		"name": "Buff Damage",
@@ -66,8 +66,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 100,
 		"default_duration": 2,
-		"icon_path": "",
-		"description": "Meningkatkan damage serangan sebesar {value}% ({duration} turn)."
+		"icon_path": "res://assets/textures/status/damage_buff.png",
+		"description": "Increases attack damage by {value}% ({duration} turn(s))."
 	},
 	ID_PRIDEFULL: {
 		"name": "Pridefull",
@@ -77,8 +77,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 1,
 		"default_duration": 4,
-		"icon_path": "",
-		"description": "Setiap menyerang musuh, apply {value} stack Poison ({duration} turn)."
+		"icon_path": "res://assets/textures/status/pridefull.png",
+		"description": "Applies {value} stack(s) of Poison on every attack ({duration} turn(s))."
 	},
 	ID_DEFLECT: {
 		"name": "Deflect",
@@ -88,8 +88,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "none",
 		"default_value": 5,
 		"default_duration": -1,
-		"icon_path": "",
-		"description": "Memantulkan {total} damage ke penyerang ({stacks} stack tersisa)."
+		"icon_path": "res://assets/textures/status/deflect.png",
+		"description": "Reflects {total} damage to the attacker and consumes 1 stack when hit ({stacks} stack(s) left)."
 	},
 	ID_ABSORBED_SHIELD: {
 		"name": "Absorbed Shield",
@@ -99,8 +99,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 80,
 		"default_duration": 2,
-		"icon_path": "",
-		"description": "Mendapat Shield sebesar {value}% damage serangan yang masuk ({duration} turn)."
+		"icon_path": "res://assets/textures/status/abosrbed_shield.png",
+		"description": "Gains Shield equal to {value}% of attack damage dealt ({duration} turn(s))."
 	},
 	ID_SUCKLING_DEFLECT: {
 		"name": "Suckling Deflect",
@@ -110,8 +110,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "start",
 		"default_value": 50,
 		"default_duration": -1,
-		"icon_path": "",
-		"description": "Lifesteal {lifesteal}% dari damage yang dihasilkan Deflect."
+		"icon_path": "res://assets/textures/status/suckling_thorn.png",
+		"description": "Lifesteals {lifesteal}% of damage dealt by Deflect."
 	},
 	ID_FEAR: {
 		"name": "Fear",
@@ -121,8 +121,8 @@ const DEFINITIONS: Dictionary = {
 		"tick_phase": "end",
 		"default_value": 30,
 		"default_duration": 1,
-		"icon_path": "",
-		"description": "Mengurangi healing dan Shield yang diterima sebesar {value}% ({duration} turn)."
+		"icon_path": "res://assets/textures/status/fear.png",
+		"description": "Reduces healing and Shield received by {value}% ({duration} turn(s))."
 	},
 	ID_THORN_ENHANCE: {
 		"name": "Thorn Enhance",
@@ -133,7 +133,7 @@ const DEFINITIONS: Dictionary = {
 		"default_value": 20,
 		"default_duration": 1,
 		"icon_path": "",
-		"description": "Meningkatkan damage Thorn sebesar {value}% ({duration} turn)."
+		"description": "Increases Thorn damage by {value}% ({duration} turn(s))."
 	}
 }
 
@@ -191,5 +191,5 @@ static func format_description(status_id: String, entry: Dictionary) -> String:
 		"value": str(value),
 		"total": str(total),
 		"lifesteal": str(lifesteal),
-		"duration": "Permanen" if duration < 0 else str(duration)
+		"duration": "Permanent" if duration < 0 else str(duration)
 	})
