@@ -51,7 +51,7 @@ func transition_scene(won: bool) -> void:
 	
 	await animation_player.animation_finished
 	switch_scene(won)
-	
+
 
 func switch_scene(won: bool):
 	if won:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://db3ufmj35oy1i"]
 
-[ext_resource type="Texture2D" uid="uid://fhxmktbvlak8" path="res://assets/textures/placeholders/GreedPLaceholder.png" id="1_y4hjp"]
+[ext_resource type="Texture2D" uid="uid://nqqpbyvgt2s6" path="res://assets/textures/placeholders/ace.png" id="1_y4hjp"]
 [ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="2_js230"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7sd5a"]
