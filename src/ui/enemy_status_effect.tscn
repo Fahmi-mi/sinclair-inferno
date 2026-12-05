@@ -31,10 +31,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 18.93
-offset_top = -29.947
-offset_right = 168.93
-offset_bottom = 25.053
+offset_left = -73.825
+offset_top = 20.973
+offset_right = 76.175
+offset_bottom = 79.97304
 mouse_filter = 2
 theme = ExtResource("2_t6it2")
 
