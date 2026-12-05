@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dh3lr06gnwx7m" path="res://assets/textures/backgrounds/Dark bg.png" id="1_it8v5"]
 [ext_resource type="PackedScene" uid="uid://f20fohlim8cy" path="res://src/entities/enemy/greed/greed.tscn" id="2_qwkgi"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="3_2e44t"]
+[ext_resource type="Texture2D" uid="uid://b3p1nc8ok2cot" path="res://assets/textures/cards/sin/Greed.png" id="4_counter"]
 
 [resource]
 script = ExtResource("3_2e44t")
@@ -18,4 +19,6 @@ skill_name = "Consume"
 skill_description = "Heals self for 30 HP"
 passive_name = "Midas Touch"
 passive_description = "Heals for 80% of attack damage dealt"
+counter_texture = ExtResource("4_counter")
+counter_description = "If you use his card, The King in Hunger sets Gold Digger's chain attack chance to 40%"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

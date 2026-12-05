@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjexm70e30j2i"]
 
-[ext_resource type="Texture2D" uid="uid://nqqpbyvgt2s6" path="res://assets/textures/placeholders/ace.png" id="1_4xv74"]
+[ext_resource type="Texture2D" uid="uid://cwa38j8tpwtsx" path="res://assets/textures/cards/base/Base_Sin.png" id="1_4xv74"]
 [ext_resource type="Script" uid="uid://covc6efnamkaj" path="res://src/ui/enemy_stat_pop_up.gd" id="1_73nuj"]
 [ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="2_7qpei"]
 [ext_resource type="StyleBox" uid="uid://iwdy88a5o71l" path="res://assets/styles/style_panel_border.tres" id="4_ll234"]
@@ -34,6 +34,26 @@ mouse_filter = 0
 texture = ExtResource("1_4xv74")
 expand_mode = 4
 stretch_mode = 4
+
+[node name="IconMargin" type="MarginContainer" parent="HBoxContainer/CounterCardVbox/CounterCard" unique_id=1428579134]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="CounterIcon" type="TextureRect" parent="HBoxContainer/CounterCardVbox/CounterCard/IconMargin" unique_id=1953847261]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="CounterPanel" type="PanelContainer" parent="HBoxContainer/CounterCardVbox/CounterCard" unique_id=1247728677]
 layout_mode = 1

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://xvg6fxryupou" path="res://src/entities/enemy/sloth/sloth.tscn" id="1_scene"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="2_data"]
+[ext_resource type="Texture2D" uid="uid://dst78k1mfaoka" path="res://assets/textures/cards/sin/Sloth.png" id="3_counter"]
 
 [resource]
 script = ExtResource("2_data")
@@ -16,4 +17,6 @@ skill_name = "Hunker down"
 skill_description = "Enhance thorn damage by 20% for 1 turn"
 passive_name = "Thorn"
 passive_description = "When attacked, reflects damage back to the attacker based on current shield"
+counter_texture = ExtResource("3_counter")
+counter_description = "If you use his card, Burden immediately deals enhanced Thorn damage (+20%, up to 25) based on current shield"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

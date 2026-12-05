@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://vugonkh06nvy" path="res://src/entities/enemy/pride/pride.tscn" id="1_scene"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="2_data"]
+[ext_resource type="Texture2D" uid="uid://bo2e24fl8xyho" path="res://assets/textures/cards/sin/Pride.png" id="3_counter"]
 
 [resource]
 script = ExtResource("2_data")
@@ -16,4 +17,6 @@ skill_name = "Gloat"
 skill_description = "Deals 10 damage, applies Condescension, then immediately triggers all stacks of the applied effect (Insecure on target or Superior on self)"
 passive_name = "Condescension"
 passive_description = "Attacks have a 50% chance to apply Poison (3 dmg/turn for 2 turns) to the target, or Regen (4 HP/turn for 2 turns) to self"
+counter_texture = ExtResource("3_counter")
+counter_description = "If you use his card, Riya applies Poison (3 dmg/turn for 2 turns) to you and gains Regen (4 HP/turn for 2 turns)"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"

@@ -362,7 +362,7 @@ func popup_setup() -> void:
 	enemy_stat_pop_up.skill_description.text = entity_data.skill_description
 	enemy_stat_pop_up.passive_name.text = entity_data.passive_name
 	enemy_stat_pop_up.passive_description.text = entity_data.passive_description
-	enemy_stat_pop_up.counter_card.texture = entity_data.counter_texture
+	enemy_stat_pop_up.counter_icon.texture = entity_data.counter_texture
 	enemy_stat_pop_up.counter_description.text = entity_data.counter_description
 
 func _on_mouse_exited() -> void:

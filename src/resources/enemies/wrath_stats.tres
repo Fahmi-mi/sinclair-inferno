@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://dswhrqnuenq4f"]
 
-[ext_resource type="Texture2D" uid="uid://nqqpbyvgt2s6" path="res://assets/textures/placeholders/ace.png" id="1_bdo3w"]
+[ext_resource type="Texture2D" uid="uid://bom6kvelp1jwp" path="res://assets/textures/cards/sin/Wrath.png" id="1_bdo3w"]
 [ext_resource type="PackedScene" uid="uid://b1sy17ulsi73o" path="res://src/entities/enemy/wrath/wrath.tscn" id="1_plcqg"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="2_7uyay"]
 
@@ -18,5 +18,5 @@ skill_description = "Consumes 10% of current HP, then deals 5 base damage (boost
 passive_name = "Bottle it in"
 passive_description = "All attacks deal bonus damage based on missing HP"
 counter_texture = ExtResource("1_bdo3w")
-counter_description = "Aku keren"
+counter_description = "If you use his card, Tempered Blade heals himself for 20 HP"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"
