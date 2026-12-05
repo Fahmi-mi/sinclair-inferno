@@ -1,12 +1,19 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://seis5kullr30"]
 
-[ext_resource type="PackedScene" path="res://src/entities/enemy/pride/pride.tscn" id="1_scene"]
+[ext_resource type="PackedScene" uid="uid://vugonkh06nvy" path="res://src/entities/enemy/pride/pride.tscn" id="1_scene"]
 [ext_resource type="Script" uid="uid://bxqimtjhy0hb7" path="res://src/resources/entity_data.gd" id="2_data"]
 
 [resource]
 script = ExtResource("2_data")
-entity_name = "Pride"
+entity_name = "Riya"
 entity_id = "pride"
 max_hp = 120
 packed_scene = ExtResource("1_scene")
+description = "Being in his vicinity fills you with an uneasy feeling. He's far above you. you know that, and he knows that"
+attack_name = "Flick"
+attack_description = "Deal 5 damage"
+skill_name = "Gloat"
+skill_description = "Deals 10 damage. Then will do either of the following: Trigger all stacks of INSECURE  in target, or trigger all SUPERIOR stacks in self"
+passive_name = "Condescension"
+passive_description = "All attacks will do either of the following: Apply an INSECURE effect to the target, or apply a SUPERIOR effect to self"
 metadata/_custom_type_script = "uid://bxqimtjhy0hb7"
