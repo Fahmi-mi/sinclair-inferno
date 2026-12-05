@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bxofyrqeux76a"]
 
 [ext_resource type="Script" uid="uid://cqx3mxaclb8ac" path="res://src/world/battle_test.gd" id="1_battle_test"]
+[ext_resource type="Texture2D" uid="uid://dh3lr06gnwx7m" path="res://assets/textures/backgrounds/Dark bg.png" id="2_iq20c"]
 [ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/placeholders/2ozwjmoow19a1.jpg" id="2_jimmv"]
 [ext_resource type="Script" uid="uid://rq4rajd4l4aa" path="res://src/core/turn/turn_manager.gd" id="2_turn_manager"]
+[ext_resource type="Texture2D" uid="uid://rwdo1q5wt7xf" path="res://assets/textures/backgrounds/platform new.png" id="3_h66ms"]
 [ext_resource type="Script" uid="uid://oh35d3xmj771" path="res://src/core/turn/turn_state_machine.gd" id="3_turn_sm"]
 [ext_resource type="Script" uid="uid://chamoyiiqdu48" path="res://src/core/turn/states/battle_start_state.gd" id="4_battle_start"]
 [ext_resource type="Script" uid="uid://1b6blfw78grv" path="res://src/core/turn/states/player_turn_state.gd" id="5_player_turn"]
@@ -16,12 +18,80 @@
 [ext_resource type="Resource" uid="uid://dswhrqnuenq4f" path="res://src/resources/enemies/wrath_stats.tres" id="14_carnal_wrath"]
 [ext_resource type="Resource" uid="uid://br02purq6nneg" path="res://src/resources/enemies/sloth_stats.tres" id="15_sloth"]
 [ext_resource type="Resource" uid="uid://cbx3h11j35h1c" path="res://src/resources/enemies/greed_stats.tres" id="16_iq20c"]
-[ext_resource type="Resource" path="res://src/resources/enemies/pride_stats.tres" id="16_pride"]
+[ext_resource type="Resource" uid="uid://seis5kullr30" path="res://src/resources/enemies/pride_stats.tres" id="16_pride"]
+
+[sub_resource type="Gradient" id="Gradient_h66ms"]
+offsets = PackedFloat32Array(0, 0.80075186)
+colors = PackedColorArray(1, 1, 1, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xcltu"]
+gradient = SubResource("Gradient_h66ms")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_k4ndu"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_35ooo"]
+gradient = SubResource("Gradient_k4ndu")
+
+[sub_resource type="Animation" id="Animation_h66ms"]
+resource_name = "A_EnterFight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.37892914, 0.37892914),
+"update": 0,
+"values": [Vector2(577, 1130), Vector2(577, 323.46)]
+}
+
+[sub_resource type="Animation" id="Animation_k4ndu"]
+resource_name = "RESET"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(577, 323.605)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ac17q"]
+_data = {
+&"A_EnterFight": SubResource("Animation_h66ms"),
+&"RESET": SubResource("Animation_k4ndu")
+}
 
 [node name="BattleTest" type="Node2D" unique_id=445052981]
 script = ExtResource("1_battle_test")
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=811902354]
+scroll_scale = Vector2(0.2, 0.2)
+
+[node name="Bg" type="Sprite2D" parent="Parallax2D" unique_id=1276567400]
+position = Vector2(576.2222, 323)
+scale = Vector2(0.59814817, 0.59814817)
+texture = ExtResource("2_iq20c")
+
+[node name="Fg" type="Sprite2D" parent="." unique_id=2013943522]
+position = Vector2(561.00006, 734.4375)
+scale = Vector2(0.72303236, 0.7230324)
+texture = ExtResource("3_h66ms")
+
 [node name="Background" type="TextureRect" parent="." unique_id=284278764]
+visible = false
 modulate = Color(0.44136548, 0.4413655, 0.4413655, 1)
 offset_left = -137.0
 offset_top = -22.0
@@ -33,11 +103,22 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="GroundLine" type="ColorRect" parent="." unique_id=1242984736]
+visible = false
 offset_top = 380.0
 offset_right = 1152.0
 offset_bottom = 646.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="DarknessFade" type="Sprite2D" parent="." unique_id=720149660]
+position = Vector2(556.50006, 637)
+scale = Vector2(22.671877, 10.0625)
+texture = SubResource("GradientTexture2D_xcltu")
+
+[node name="DarknessFade2" type="Sprite2D" parent="." unique_id=1470823292]
+position = Vector2(563.00006, 1236)
+scale = Vector2(22.6875, 10.0625)
+texture = SubResource("GradientTexture2D_35ooo")
 
 [node name="TurnManager" type="Node" parent="." unique_id=280783248]
 script = ExtResource("2_turn_manager")
@@ -73,3 +154,13 @@ enemies = Array[ExtResource("12_entity_data")]([ExtResource("14_carnal_wrath"), 
 
 [node name="BattleHUD" parent="CanvasLayer" unique_id=672576242 instance=ExtResource("11_hud")]
 mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1758923303]
+position = Vector2(577, 323.605)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1843700225]
+libraries/ = SubResource("AnimationLibrary_ac17q")
+autoplay = &"A_EnterFight"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

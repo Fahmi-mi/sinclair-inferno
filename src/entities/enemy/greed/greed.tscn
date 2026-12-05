@@ -254,7 +254,8 @@ text = "Greed"
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=545031002]
-scale = Vector2(0.49253738, 0.4925373)
+position = Vector2(2, -36)
+scale = Vector2(0.76325893, 0.7632588)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
 frame_progress = 0.56752723

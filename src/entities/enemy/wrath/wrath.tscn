@@ -255,7 +255,8 @@ text = "Wrath"
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=1191042962]
-scale = Vector2(0.4785354, 0.4785354)
+position = Vector2(1, -55.214077)
+scale = Vector2(0.6778642, 0.67786425)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
 frame_progress = 0.2496349

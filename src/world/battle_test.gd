@@ -4,12 +4,14 @@ extends Node2D
 @onready var enemy_manager: EnemyManager = $EnemyManager
 @onready var player_entity: PlayerEntity = $PlayerEntity
 @onready var battle_hud: Control = $CanvasLayer/BattleHUD
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @export_file("*.tscn") var purified_scene: String = "res://src/ui/transitions/purified_scene.tscn"
 @export_file("*.tscn") var dead_scene: String = "res://src/ui/menus/death_menu.tscn"
 @export_file("*.tscn") var ending_scene: String = "res://src/ui/menus/ending_menu.tscn"
 
 var _run_completed: bool = false
+var _game_entered: bool = true
 
 func _ready() -> void:
 	GameManagement.current_state = GameManagement.GameState.IN_BATTLE
@@ -45,6 +47,13 @@ func _on_continue_pressed() -> void:
 	get_tree().reload_current_scene()
 
 func transition_scene(won: bool) -> void:
+	animation_player.play_backwards("A_EnterFight")
+	
+	await animation_player.animation_finished
+	switch_scene(won)
+
+
+func switch_scene(won: bool):
 	if won:
 		SaveMangement.add_defeated_enemy(enemy_manager.current_enemy_data.entity_id)
 		enemy_manager.clear_saved_enemy()
@@ -54,3 +63,9 @@ func transition_scene(won: bool) -> void:
 			SceneTransition.change_scene(purified_scene)
 	else :
 		SceneTransition.change_scene(dead_scene)
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if _game_entered:
+		_game_entered = false
+		EventBus.on_game_entered.emit()
+		

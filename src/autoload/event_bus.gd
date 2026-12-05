@@ -19,3 +19,6 @@ signal on_enemy_card_triggered(enemy: Node, card_id: String)
 signal on_card_enhance()
 signal on_cursor_quit_popup(popup: Node)
 signal on_game_ended()
+
+# for animations
+signal on_game_entered
