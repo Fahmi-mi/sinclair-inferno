@@ -13,4 +13,5 @@ func _process(delta: float) -> void:
 
 
 func _on_start_button_pressed() -> void:
+	GameManagement.start_new_run()
 	SceneTransition.change_scene(path_to_main_game)

@@ -12,6 +12,7 @@ extends Node2D
 
 var _run_completed: bool = false
 var _game_entered: bool = true
+var _transitioning: bool = false
 
 func _ready() -> void:
 	GameManagement.current_state = GameManagement.GameState.IN_BATTLE
@@ -47,21 +48,27 @@ func _on_continue_pressed() -> void:
 	get_tree().reload_current_scene()
 
 func transition_scene(won: bool) -> void:
+	if _transitioning:
+		return
+	_transitioning = true
 	animation_player.play_backwards("A_EnterFight")
 	
 	await animation_player.animation_finished
 	switch_scene(won)
 
-
 func switch_scene(won: bool):
 	if won:
-		SaveMangement.add_defeated_enemy(enemy_manager.current_enemy_data.entity_id)
+		if enemy_manager.current_enemy_data != null:
+			SaveMangement.add_defeated_enemy(enemy_manager.current_enemy_data.entity_id)
 		enemy_manager.clear_saved_enemy()
 		if enemy_manager.choose_enemy() == null:
+			GameManagement.start_new_run()
 			SceneTransition.change_scene(ending_scene)
-		else :
+		else:
 			SceneTransition.change_scene(purified_scene)
-	else :
+	else:
+		GameManagement.start_new_run()
+		enemy_manager.clear_saved_enemy()
 		SceneTransition.change_scene(dead_scene)
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
