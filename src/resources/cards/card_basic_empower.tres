@@ -37,6 +37,7 @@ script = ExtResource("1_card_data")
 id = "empower"
 display_name = "Empower"
 visual_scene = ExtResource("2_visual")
+cooldown_turns = 2
 desc_card = "Pulihkan 10 HP."
 desc_evo_sloth = "Dapatkan Shield 10% dari HP saat ini dan Damage Reduction 50% (2 turn)."
 desc_evo_greed = "Heal 2x sebesar 12 HP (peluang 40% trigger lagi, berkurang 20% tiap berhasil)."

@@ -36,6 +36,7 @@ script = ExtResource("1_card_data")
 id = "attack"
 display_name = "Attack"
 visual_scene = ExtResource("2_visual")
+cooldown_turns = 1
 desc_card = "Serang musuh sebesar 10 damage."
 desc_evo_sloth = "Serang 10 damage dan dapatkan 10 Shield."
 desc_evo_greed = "Serang 10 damage dan heal sebesar 100% damage yang dihasilkan."
