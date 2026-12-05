@@ -34,7 +34,7 @@ func _ready() -> void:
 	EventBus.on_entity_hp_changed.connect(_on_entity_hp_changed)
 	EventBus.on_entity_state_changed.connect(_on_entity_state_changed)
 	EventBus.on_entity_statuses_changed.connect(_on_entity_statuses_changed)
-	EventBus.on_battle_ended.connect(_on_battle_ended)
+	#EventBus.on_battle_ended.connect(_on_battle_ended)
 	
 func set_enemy_name(enemy_name: String) -> void:
 	enemy_name_label.text = enemy_name
@@ -95,11 +95,11 @@ func _refresh_debug_label() -> void:
 		_player_hp_text, _player_state, _enemy_hp_text, _enemy_state
 	]
 	
-func _on_battle_ended(player_won: bool) -> void:
-	_set_actions_enabled(false)
-	result_panel.visible = true
-	result_label.text = "Stage Clear!" if player_won else "Defeated..."
-	continue_button.text = "Next Stage" if player_won else "Retry"
+#func _on_battle_ended(player_won: bool) -> void:
+	#_set_actions_enabled(false)
+	#result_panel.visible = true
+	#result_label.text = "Stage Clear!" if player_won else "Defeated..."
+	#continue_button.text = "Next Stage" if player_won else "Retry"
 	
 func _set_actions_enabled(enabled: bool) -> void:
 	card_manager.set_cards_enabled(enabled)

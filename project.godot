@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="sinclair-inferno"
-run/main_scene="uid://bxofyrqeux76a"
+run/main_scene="uid://iqt0wpeixbud"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

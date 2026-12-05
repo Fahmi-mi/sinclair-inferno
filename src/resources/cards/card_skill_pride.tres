@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
 [ext_resource type="PackedScene" uid="uid://c4s1gew0faghf" path="res://src/ui/cards/sin/card_sin_pride.tscn" id="2_visual"]
-[ext_resource type="PackedScene" uid="uid://dwoo5yfbtxwq" path="res://src/ui/cards/basic/card_basic_blood_steal.tscn" id="5_purified_visual"]
 [ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
 [ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+[ext_resource type="PackedScene" uid="uid://dwoo5yfbtxwq" path="res://src/ui/cards/basic/card_basic_blood_steal.tscn" id="5_purified_visual"]
 
 [sub_resource type="Resource" id="Status_regen"]
 script = ExtResource("4_status_entry")

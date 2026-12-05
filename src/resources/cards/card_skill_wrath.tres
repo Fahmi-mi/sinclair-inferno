@@ -2,44 +2,39 @@
 
 [ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
 [ext_resource type="PackedScene" uid="uid://bqqpdtqxd1ykq" path="res://src/ui/cards/sin/card_sin_wrath.tscn" id="2_visual"]
-[ext_resource type="PackedScene" uid="uid://cxscg1i7xl4cn" path="res://src/ui/cards/basic/card_basic_spiked_shield.tscn" id="5_purified_visual"]
 [ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
 [ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
-
-[sub_resource type="Resource" id="Status_deflect_2t"]
-script = ExtResource("4_status_entry")
-status_id = "deflect"
-stacks = 1
-duration_override = 2
-
-[sub_resource type="Resource" id="Status_deflect"]
-script = ExtResource("4_status_entry")
-status_id = "deflect"
-stacks = 1
-
-[sub_resource type="Resource" id="Status_poison"]
-script = ExtResource("4_status_entry")
-status_id = "poison"
-stacks = 1
+[ext_resource type="PackedScene" uid="uid://cxscg1i7xl4cn" path="res://src/ui/cards/basic/card_basic_spiked_shield.tscn" id="5_purified_visual"]
 
 [sub_resource type="Resource" id="Status_absorbed_shield"]
 script = ExtResource("4_status_entry")
 status_id = "absorbed_shield"
-stacks = 1
+
+[sub_resource type="Resource" id="Effect_wrath_greed"]
+script = ExtResource("3_effect_data")
+self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_absorbed_shield")])
+
+[sub_resource type="Resource" id="Status_deflect_2t"]
+script = ExtResource("4_status_entry")
+status_id = "deflect"
+duration_override = 2
 
 [sub_resource type="Resource" id="Effect_wrath_normal"]
 script = ExtResource("3_effect_data")
 shield = 5
 self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_deflect_2t")])
 
+[sub_resource type="Resource" id="Status_poison"]
+script = ExtResource("4_status_entry")
+
 [sub_resource type="Resource" id="Effect_wrath_pride"]
 script = ExtResource("3_effect_data")
 shield = 15
 enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
 
-[sub_resource type="Resource" id="Effect_wrath_greed"]
-script = ExtResource("3_effect_data")
-self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_absorbed_shield")])
+[sub_resource type="Resource" id="Status_deflect"]
+script = ExtResource("4_status_entry")
+status_id = "deflect"
 
 [sub_resource type="Resource" id="Effect_wrath_sloth"]
 script = ExtResource("3_effect_data")
