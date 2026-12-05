@@ -234,7 +234,6 @@ thorn_shield_scale = 1.0
 thorn_max_cap = 25
 
 [node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=1272023116]
-visible = false
 offset_left = -60.0
 offset_top = -60.0
 offset_right = 60.0

@@ -15,6 +15,7 @@ signal clicked(card_id: String)
 @onready var card_popup: CardPopup = $CardPopup
 
 var card_data: CardData
+var custom_hover_callback: Callable
 
 var disabled: bool = false:
 	set(value):
@@ -143,6 +144,8 @@ func _on_mouse_exited() -> void:
 	_animate_hover(false)
 
 func _animate_hover(hovered: bool) -> void:
+	if custom_hover_callback.is_valid():
+		custom_hover_callback.call(self, hovered)
 	if visual_slot == null:
 		return
 	if _hover_tween != null and _hover_tween.is_valid():
