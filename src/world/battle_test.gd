@@ -5,13 +5,17 @@ extends Node2D
 @onready var player_entity: PlayerEntity = $PlayerEntity
 @onready var battle_hud: Control = $CanvasLayer/BattleHUD
 
+@export_file("*.tscn") var purified_scene: String = "res://src/ui/transitions/purified_scene.tscn"
+@export_file("*.tscn") var dead_scene: String = "res://src/ui/menus/death_menu.tscn"
+@export_file("*.tscn") var ending_scene: String = "res://src/ui/menus/ending_menu.tscn"
+
 var _run_completed: bool = false
 
 func _ready() -> void:
 	GameManagement.current_state = GameManagement.GameState.IN_BATTLE
 	
 	battle_hud.continue_pressed.connect(_on_continue_pressed)
-	
+	EventBus.on_battle_ended.connect(transition_scene)
 	if enemy_manager.current_enemy == null:
 		_run_completed = true
 		battle_hud.set_enemy_name("ALL ENEMIES DEFEATED")
@@ -39,3 +43,14 @@ func _on_continue_pressed() -> void:
 		enemy_manager.clear_saved_enemy()
 		
 	get_tree().reload_current_scene()
+
+func transition_scene(won: bool) -> void:
+	if won:
+		SaveMangement.add_defeated_enemy(enemy_manager.current_enemy_data.entity_id)
+		enemy_manager.clear_saved_enemy()
+		if enemy_manager.choose_enemy() == null:
+			SceneTransition.change_scene(ending_scene)
+		else :
+			SceneTransition.change_scene(purified_scene)
+	else :
+		SceneTransition.change_scene(dead_scene)

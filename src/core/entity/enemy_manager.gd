@@ -24,6 +24,7 @@ func load_or_spawn_enemy() -> EnemyEntity:
 			SaveMangement.set_current_enemy(current_enemy_data.entity_id)
 			
 	if current_enemy_data == null:
+		EventBus.on_game_ended.emit()
 		return null
 		
 	return spawn_enemy(current_enemy_data)
