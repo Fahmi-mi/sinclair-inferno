@@ -7,7 +7,8 @@ var content_to_save: Dictionary = {
 	"defeated_enemies": [],
 	"purified_cards": [],
 	"last_hp": null,
-	"tutorial_wrath_done": false
+	"tutorial_wrath_done": false,
+	"tutorial_overlay_done": false
 }
 
 var _loaded: bool = false
@@ -42,6 +43,7 @@ func _load() -> void:
 			content_to_save["purified_cards"] = data.get("purified_cards", [])
 			content_to_save["last_hp"] = data.get("last_hp", null)
 			content_to_save["tutorial_wrath_done"] = data.get("tutorial_wrath_done", false)
+			content_to_save["tutorial_overlay_done"] = data.get("tutorial_overlay_done", false)
 			
 func get_current_enemy():
 	_ensure_loaded()
@@ -90,6 +92,15 @@ func is_tutorial_wrath_done() -> bool:
 func set_tutorial_wrath_done(done: bool) -> void:
 	_ensure_loaded()
 	content_to_save["tutorial_wrath_done"] = done
+	_save()
+
+func is_tutorial_overlay_done() -> bool:
+	_ensure_loaded()
+	return bool(content_to_save.get("tutorial_overlay_done", false))
+
+func set_tutorial_overlay_done(done: bool) -> void:
+	_ensure_loaded()
+	content_to_save["tutorial_overlay_done"] = done
 	_save()
 	
 func reset_run_data() -> void:
