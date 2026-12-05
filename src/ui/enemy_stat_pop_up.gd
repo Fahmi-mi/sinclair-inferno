@@ -11,6 +11,7 @@ extends Control
 @onready var enemy_name: Label = %EnemyName
 @onready var enemy_description: RichTextLabel = %EnemyDescription
 @onready var counter_card: TextureRect = $HBoxContainer/CounterCardVbox/CounterCard
+@onready var counter_description: RichTextLabel = $HBoxContainer/CounterCardVbox/CounterCard/CounterPanel/MarginContainer/CounterDescription
 
 
 @onready var skill_and_stat_panel: PanelContainer = $HBoxContainer/SkillAndStatPanel

@@ -39,7 +39,9 @@ func add_card(data: SkillCardData) -> BattleCard:
 	if card_instance == null:
 		push_warning("Purified Scene: Forget to attach preload scene")
 		return null
-
+	
+	card_instance.hover_offset_y = 0.0
+	card_instance.custom_hover_callback = _animate_card
 	add_child(card_instance)
 	card_instance.setup(data)
 	_spawned_cards.append(card_instance)
@@ -63,8 +65,46 @@ func _on_click_card(data: CardData) -> void:
 			purified_data = _spawned_data.get(i)
 	
 	SaveMangement.add_purified(data.id)
-	_animate_card()
 	SceneTransition.change_scene(path_to_main_game)
 	
-func _animate_card() -> void:
-	pass
+func _animate_card(card: BattleCard, hovered: bool) -> void:
+	var data := card.card_data as SkillCardData
+	if data == null:
+		return
+
+	var slot := card.visual_slot
+	slot.pivot_offset = Vector2(0.0, slot.size.y * 0.5) 
+
+	var old_tween: Tween = card.get_meta("flip_tween", null)
+	if old_tween != null and old_tween.is_valid():
+		old_tween.kill()
+
+	var tween := card.create_tween()
+	card.set_meta("flip_tween", tween)
+
+	tween.tween_property(slot, "scale:x", 0.0, 0.1) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+	tween.tween_callback(func():
+		if not is_instance_valid(card):
+			return
+
+		var scene: PackedScene = data.purrified_scene if hovered else data.get_active_visual_scene()
+		if scene != null:
+			if card._visual_instance != null and is_instance_valid(card._visual_instance):
+				card._visual_instance.queue_free()
+
+			var inst := scene.instantiate()
+			if inst is Control:
+				inst.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				inst.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			slot.add_child(inst)
+			card._visual_instance = inst
+			card._active_visual_scene = scene
+
+		var desc: String = data.desc_card if hovered else data.desc_card
+		card.card_popup.set_description(desc)
+	)
+
+	tween.tween_property(slot, "scale:x", 1.0, 0.1) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

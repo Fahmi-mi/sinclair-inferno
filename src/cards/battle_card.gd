@@ -16,6 +16,7 @@ signal hover_changed(card: BattleCard, hovered: bool)
 @onready var card_popup: CardPopup = $CardPopup
 
 var card_data: CardData
+var custom_hover_callback: Callable
 
 var disabled: bool = false:
 	set(value):
@@ -171,6 +172,8 @@ func _update_hover_visual() -> void:
 	_animate_hover(should_show)
 
 func _animate_hover(hovered: bool) -> void:
+	if custom_hover_callback.is_valid():
+		custom_hover_callback.call(self, hovered)
 	if visual_slot == null:
 		return
 	if _hover_tween != null and _hover_tween.is_valid():

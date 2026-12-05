@@ -15,3 +15,5 @@ extends Resource
 @export var skill_description: String
 @export var passive_name: String
 @export var passive_description: String
+@export var counter_texture: Texture
+@export var counter_description: String
