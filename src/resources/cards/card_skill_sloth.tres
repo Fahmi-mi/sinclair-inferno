@@ -2,33 +2,30 @@
 
 [ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="1_skill_card_data"]
 [ext_resource type="PackedScene" uid="uid://20rubx42t4l" path="res://src/ui/cards/sin/card_sin_sloth.tscn" id="2_visual"]
-[ext_resource type="PackedScene" uid="uid://cir1808yyyk8e" path="res://src/ui/cards/basic/card_basic_poison_bottle.tscn" id="5_purified_visual"]
 [ext_resource type="Script" uid="uid://v11nl2qg7dkj" path="res://src/cards/effects/effect_data.gd" id="3_effect_data"]
 [ext_resource type="Script" uid="uid://bbchbrj5yalfe" path="res://src/cards/card_status_entry.gd" id="4_status_entry"]
+[ext_resource type="PackedScene" uid="uid://cir1808yyyk8e" path="res://src/ui/cards/basic/card_basic_poison_bottle.tscn" id="5_purified_visual"]
+
+[sub_resource type="Resource" id="Effect_sloth_greed"]
+script = ExtResource("3_effect_data")
 
 [sub_resource type="Resource" id="Status_poison"]
 script = ExtResource("4_status_entry")
-status_id = "poison"
-stacks = 1
-
-[sub_resource type="Resource" id="Status_pridefull"]
-script = ExtResource("4_status_entry")
-status_id = "pridefull"
-stacks = 1
 
 [sub_resource type="Resource" id="Effect_sloth_normal"]
 script = ExtResource("3_effect_data")
 enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
 
-[sub_resource type="Resource" id="Effect_sloth_wrath"]
-script = ExtResource("3_effect_data")
-
-[sub_resource type="Resource" id="Effect_sloth_greed"]
-script = ExtResource("3_effect_data")
+[sub_resource type="Resource" id="Status_pridefull"]
+script = ExtResource("4_status_entry")
+status_id = "pridefull"
 
 [sub_resource type="Resource" id="Effect_sloth_pride"]
 script = ExtResource("3_effect_data")
 self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_pridefull")])
+
+[sub_resource type="Resource" id="Effect_sloth_wrath"]
+script = ExtResource("3_effect_data")
 
 [resource]
 script = ExtResource("1_skill_card_data")

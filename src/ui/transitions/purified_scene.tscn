@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ceasha5gntgna"]
+
+[ext_resource type="Script" uid="uid://5ff1nn23m41x" path="res://src/cards/purified_scene.gd" id="1_sb04u"]
+[ext_resource type="Texture2D" uid="uid://dh3lr06gnwx7m" path="res://assets/textures/backgrounds/Dark bg.png" id="2_hneir"]
+[ext_resource type="Script" uid="uid://rd8qj6sdfvk1" path="res://src/cards/skill_card_data.gd" id="2_tjydg"]
+[ext_resource type="Resource" uid="uid://cleqkjpmxl7sq" path="res://src/resources/cards/card_skill_greed.tres" id="3_mssau"]
+[ext_resource type="Resource" uid="uid://tx5yisyxv0pp" path="res://src/resources/cards/card_skill_pride.tres" id="4_pjc4n"]
+[ext_resource type="Resource" uid="uid://dgoc13tqmwva7" path="res://src/resources/cards/card_skill_sloth.tres" id="5_wrbjj"]
+[ext_resource type="Resource" uid="uid://dp35bgxhkjhux" path="res://src/resources/cards/card_skill_wrath.tres" id="6_44ani"]
+
+[node name="PurifiedScene" type="Control" unique_id=364854591]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=2070396702]
+modulate = Color(0.413683, 0.4136831, 0.41368288, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hneir")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1561494282]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2074477833]
+layout_mode = 2
+text = "Choose Your Card"
+
+[node name="SpawnedCard" type="HBoxContainer" parent="VBoxContainer" unique_id=228465644]
+layout_mode = 2
+script = ExtResource("1_sb04u")
+skill_card = Array[ExtResource("2_tjydg")]([ExtResource("6_44ani"), ExtResource("5_wrbjj"), ExtResource("4_pjc4n"), ExtResource("3_mssau")])
