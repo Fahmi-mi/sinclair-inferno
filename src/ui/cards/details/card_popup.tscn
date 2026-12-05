@@ -10,6 +10,7 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 grow_vertical = 0
+mouse_filter = 2
 script = ExtResource("1_xy11q")
 
 [node name="SkillAndStatPanel" type="PanelContainer" parent="." unique_id=696950186]
@@ -22,10 +23,12 @@ offset_right = 124.0
 grow_vertical = 0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 4.5
+mouse_filter = 2
 theme = ExtResource("2_va3lb")
 
 [node name="MarginContainer" type="MarginContainer" parent="SkillAndStatPanel" unique_id=344107968]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
@@ -33,11 +36,13 @@ theme_override_constants/margin_bottom = 5
 
 [node name="SkillsAndStatVbox" type="VBoxContainer" parent="SkillAndStatPanel/MarginContainer" unique_id=14241535]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 17
 
 [node name="StatsVbox" type="VBoxContainer" parent="SkillAndStatPanel/MarginContainer/SkillsAndStatVbox" unique_id=976733884]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="CardName" type="Label" parent="SkillAndStatPanel/MarginContainer/SkillsAndStatVbox/StatsVbox" unique_id=1255472318]
 unique_name_in_owner = true
@@ -53,6 +58,7 @@ text = "Card Name"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme = ExtResource("2_va3lb")
 theme_override_colors/default_color = Color(0.96188456, 0.9574085, 0.9484418, 1)
 theme_override_font_sizes/normal_font_size = 13

@@ -258,7 +258,8 @@ text = "Sloth"
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=2029964021]
-scale = Vector2(0.44011092, 0.44011092)
+position = Vector2(-1.0000038, 21.070978)
+scale = Vector2(0.6215706, 0.6215706)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
 frame_progress = 0.37995416

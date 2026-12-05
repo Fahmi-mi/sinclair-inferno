@@ -17,12 +17,21 @@ signal continue_pressed
 @onready var result_label: Label = $ResultPanel/VBoxContainer/ResultLabel
 @onready var continue_button: Button = $ResultPanel/VBoxContainer/ContinueButton
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+
 var _player_state: String = "idle"
 var _enemy_state: String = "idle"
 var _player_hp_text: String = "0/0"
 var _enemy_hp_text: String = "0/0"
 
 func _ready() -> void:
+	animation_player.play("A_GameEntered")
+	animation_player.seek(0.01, true)
+	animation_player.pause()
+	
+	EventBus.on_game_entered.connect(_on_game_entered)
+	
 	result_panel.visible = false
 	_clear_container(enemy_status_container)
 	_clear_container(player_status_container)
@@ -34,7 +43,7 @@ func _ready() -> void:
 	EventBus.on_entity_hp_changed.connect(_on_entity_hp_changed)
 	EventBus.on_entity_state_changed.connect(_on_entity_state_changed)
 	EventBus.on_entity_statuses_changed.connect(_on_entity_statuses_changed)
-	#EventBus.on_battle_ended.connect(_on_battle_ended)
+	EventBus.on_battle_ended.connect(_on_battle_ended)
 	
 func set_enemy_name(enemy_name: String) -> void:
 	enemy_name_label.text = enemy_name
@@ -95,11 +104,15 @@ func _refresh_debug_label() -> void:
 		_player_hp_text, _player_state, _enemy_hp_text, _enemy_state
 	]
 	
-#func _on_battle_ended(player_won: bool) -> void:
+func _on_battle_ended(player_won: bool) -> void:
+	animation_player.play_backwards("A_GameEntered")
 	#_set_actions_enabled(false)
 	#result_panel.visible = true
 	#result_label.text = "Stage Clear!" if player_won else "Defeated..."
 	#continue_button.text = "Next Stage" if player_won else "Retry"
+
+func _on_game_entered():
+	animation_player.play()
 	
 func _set_actions_enabled(enabled: bool) -> void:
 	card_manager.set_cards_enabled(enabled)

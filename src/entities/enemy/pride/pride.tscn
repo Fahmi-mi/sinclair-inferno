@@ -253,7 +253,8 @@ text = "Pride"
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=1116436275]
-scale = Vector2(0.40616623, 0.40616623)
+position = Vector2(0, -23.76538)
+scale = Vector2(0.6442767, 0.6442766)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
 frame_progress = 0.47951096
