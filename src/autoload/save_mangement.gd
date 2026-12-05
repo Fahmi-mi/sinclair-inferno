@@ -27,7 +27,8 @@ func _save() -> void:
 	if file == null:
 		return
 	file.store_string(JSON.stringify({
-		"tutorial_wrath_done": bool(content_to_save.get("tutorial_wrath_done", false))
+		"tutorial_wrath_done": bool(content_to_save.get("tutorial_wrath_done", false)),
+		"tutorial_overlay_done": bool(content_to_save.get("tutorial_overlay_done", false))
 	}))
 	file.close()
 	
@@ -44,7 +45,7 @@ func _load() -> void:
 	var json := JSON.new()
 	if json.parse(text) == OK and json.data is Dictionary:
 		content_to_save["tutorial_wrath_done"] = bool(json.data.get("tutorial_wrath_done", false))
-			content_to_save["tutorial_overlay_done"] = data.get("tutorial_overlay_done", false)
+		content_to_save["tutorial_overlay_done"] = bool(json.data.get("tutorial_overlay_done", false))
 			
 func get_current_enemy():
 	_ensure_loaded()
