@@ -7,7 +7,8 @@ var content_to_save: Dictionary = {
 	"defeated_enemies": [],
 	"purified_cards": [],
 	"last_hp": null,
-	"tutorial_wrath_done": false
+	"tutorial_wrath_done": false,
+	"tutorial_overlay_done": false
 }
 
 var _loaded: bool = false
@@ -26,7 +27,8 @@ func _save() -> void:
 	if file == null:
 		return
 	file.store_string(JSON.stringify({
-		"tutorial_wrath_done": bool(content_to_save.get("tutorial_wrath_done", false))
+		"tutorial_wrath_done": bool(content_to_save.get("tutorial_wrath_done", false)),
+		"tutorial_overlay_done": bool(content_to_save.get("tutorial_overlay_done", false))
 	}))
 	file.close()
 	
@@ -43,6 +45,7 @@ func _load() -> void:
 	var json := JSON.new()
 	if json.parse(text) == OK and json.data is Dictionary:
 		content_to_save["tutorial_wrath_done"] = bool(json.data.get("tutorial_wrath_done", false))
+		content_to_save["tutorial_overlay_done"] = bool(json.data.get("tutorial_overlay_done", false))
 			
 func get_current_enemy():
 	_ensure_loaded()
@@ -90,6 +93,15 @@ func set_tutorial_wrath_done(done: bool) -> void:
 	if bool(content_to_save.get("tutorial_wrath_done", false)) == done and FileAccess.file_exists(path_to_save):
 		return
 	content_to_save["tutorial_wrath_done"] = done
+	_save()
+
+func is_tutorial_overlay_done() -> bool:
+	_ensure_loaded()
+	return bool(content_to_save.get("tutorial_overlay_done", false))
+
+func set_tutorial_overlay_done(done: bool) -> void:
+	_ensure_loaded()
+	content_to_save["tutorial_overlay_done"] = done
 	_save()
 	
 func reset_run_data() -> void:

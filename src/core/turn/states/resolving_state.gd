@@ -58,6 +58,8 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 		var active_cooldown := card_data.get_active_cooldown()
 		if active_cooldown > 0:
 			player.set_cooldown(card_data.id, active_cooldown)
+		
+	EventBus.on_player_action_finished.emit(action_type, card_data)
 
 func _execute_card_data(player: PlayerEntity, enemy_target: EnemyEntity, card_data: CardData) -> void:
 	var enhance_state := GameManagement.state_card

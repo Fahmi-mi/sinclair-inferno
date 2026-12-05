@@ -19,6 +19,10 @@
 [ext_resource type="Resource" uid="uid://br02purq6nneg" path="res://src/resources/enemies/sloth_stats.tres" id="15_sloth"]
 [ext_resource type="Resource" uid="uid://cbx3h11j35h1c" path="res://src/resources/enemies/greed_stats.tres" id="16_iq20c"]
 [ext_resource type="Resource" uid="uid://seis5kullr30" path="res://src/resources/enemies/pride_stats.tres" id="16_pride"]
+[ext_resource type="Script" uid="uid://blkocrw1unpj8" path="res://src/world/tutorial_overlay.gd" id="20_35ooo"]
+[ext_resource type="Script" uid="uid://b20643gnn0egi" path="res://src/ui/tutorial_spotlight.gd" id="20_spotlight_script"]
+[ext_resource type="Shader" uid="uid://c1c3iyto7ovcd" path="res://assets/shaders/tutorial_spotlight.gdshader" id="21_spotlight_shader"]
+[ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="22_vlen1"]
 
 [sub_resource type="Gradient" id="Gradient_h66ms"]
 offsets = PackedFloat32Array(0, 0.80075186)
@@ -36,6 +40,50 @@ colors = PackedColorArray(0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_35ooo"]
 gradient = SubResource("Gradient_k4ndu")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spotlight"]
+resource_local_to_scene = true
+shader = ExtResource("21_spotlight_shader")
+shader_parameter/rect_size = Vector2(1152, 648)
+shader_parameter/hole_center = Vector2(131, 511)
+shader_parameter/shape = 0
+shader_parameter/hole_radius = 80.0
+shader_parameter/hole_size = Vector2(260, 180)
+shader_parameter/corner_radius = 24.0
+shader_parameter/feather = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlen1"]
+resource_local_to_scene = true
+shader = ExtResource("21_spotlight_shader")
+shader_parameter/rect_size = Vector2(1152, 648)
+shader_parameter/hole_center = Vector2(574, 609)
+shader_parameter/shape = 0
+shader_parameter/hole_radius = 80.0
+shader_parameter/hole_size = Vector2(260, 180)
+shader_parameter/corner_radius = 24.0
+shader_parameter/feather = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_35ooo"]
+resource_local_to_scene = true
+shader = ExtResource("21_spotlight_shader")
+shader_parameter/rect_size = Vector2(1152, 648)
+shader_parameter/hole_center = Vector2(808, 274)
+shader_parameter/shape = 0
+shader_parameter/hole_radius = 135.0
+shader_parameter/hole_size = Vector2(260, 180)
+shader_parameter/corner_radius = 24.0
+shader_parameter/feather = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jmhp1"]
+resource_local_to_scene = true
+shader = ExtResource("21_spotlight_shader")
+shader_parameter/rect_size = Vector2(1152, 648)
+shader_parameter/hole_center = Vector2(578, 517)
+shader_parameter/shape = 0
+shader_parameter/hole_radius = 80.0
+shader_parameter/hole_size = Vector2(260, 180)
+shader_parameter/corner_radius = 24.0
+shader_parameter/feather = 0.0
 
 [sub_resource type="Animation" id="Animation_h66ms"]
 resource_name = "A_EnterFight"
@@ -155,6 +203,263 @@ enemies = Array[ExtResource("12_entity_data")]([ExtResource("14_carnal_wrath"), 
 [node name="BattleHUD" parent="CanvasLayer" unique_id=672576242 instance=ExtResource("11_hud")]
 mouse_filter = 2
 metadata/_edit_lock_ = true
+
+[node name="TutorialOverlay" type="Control" parent="CanvasLayer" unique_id=39978812]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("20_35ooo")
+metadata/_edit_lock_ = true
+
+[node name="OverlaysControl" type="Control" parent="CanvasLayer/TutorialOverlay" unique_id=146073854]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="Overlay1" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=489027460]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Spotlight" type="ColorRect" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay1" unique_id=619150048 node_paths=PackedStringArray("target_node")]
+material = SubResource("ShaderMaterial_spotlight")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.34117648)
+script = ExtResource("20_spotlight_script")
+target_node = NodePath("SpotlightPoint")
+hole_radius = 80.0
+feather = 0.0
+metadata/_edit_lock_ = true
+
+[node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay1/Spotlight" unique_id=1451010881]
+visible = false
+position = Vector2(131, 511)
+
+[node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay1" unique_id=1215342722]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 376.0
+offset_right = 375.0
+offset_bottom = 407.0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
+theme_override_font_sizes/font_size = 23
+text = "Use your basic action to attack enemies"
+
+[node name="Continue" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay1" unique_id=1973576987]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -266.155
+offset_right = 171.0
+offset_bottom = -235.15466
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.93, 0.90644, 0.8556, 0.5803922)
+theme_override_font_sizes/font_size = 23
+text = "Click anywhere to continue"
+horizontal_alignment = 1
+
+[node name="Overlay2" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=832538602]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Spotlight" type="ColorRect" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay2" unique_id=2060666383 node_paths=PackedStringArray("target_node")]
+material = SubResource("ShaderMaterial_vlen1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.34117648)
+script = ExtResource("20_spotlight_script")
+target_node = NodePath("SpotlightPoint")
+hole_radius = 80.0
+feather = 0.0
+metadata/_edit_lock_ = true
+
+[node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay2/Spotlight" unique_id=534290717]
+position = Vector2(574, 609)
+
+[node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay2" unique_id=1775369837]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 490.0
+offset_right = 802.0
+offset_bottom = 521.0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
+theme_override_font_sizes/font_size = 23
+text = "Proceed to the next turn"
+
+[node name="Continue" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay2" unique_id=217263750]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -266.155
+offset_right = 171.0
+offset_bottom = -235.15466
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.93, 0.90644, 0.8556, 0.5803922)
+theme_override_font_sizes/font_size = 23
+text = "Click anywhere to continue"
+horizontal_alignment = 1
+
+[node name="Overlay3" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=1162924603]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Spotlight" type="ColorRect" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay3" unique_id=1325809923 node_paths=PackedStringArray("target_node")]
+material = SubResource("ShaderMaterial_35ooo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.34117648)
+script = ExtResource("20_spotlight_script")
+target_node = NodePath("SpotlightPoint")
+hole_radius = 135.0
+feather = 0.0
+metadata/_edit_lock_ = true
+
+[node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay3/Spotlight" unique_id=1105185656]
+position = Vector2(808, 274)
+
+[node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay3" unique_id=988357467]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 160.0
+offset_right = 682.0
+offset_bottom = 191.0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
+theme_override_font_sizes/font_size = 23
+text = "Hover over enemies to see their ablities"
+
+[node name="Continue" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay3" unique_id=148747731]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -266.155
+offset_right = 171.0
+offset_bottom = -235.15466
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.93, 0.90644, 0.8556, 0.5803922)
+theme_override_font_sizes/font_size = 23
+text = "Click anywhere to continue"
+horizontal_alignment = 1
+
+[node name="Overlay4" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=650267567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Spotlight" type="ColorRect" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=433126431 node_paths=PackedStringArray("target_node")]
+material = SubResource("ShaderMaterial_jmhp1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.34117648)
+script = ExtResource("20_spotlight_script")
+target_node = NodePath("SpotlightPoint")
+hole_radius = 80.0
+feather = 0.0
+metadata/_edit_lock_ = true
+
+[node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4/Spotlight" unique_id=354344271]
+position = Vector2(578, 517)
+
+[node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=367355786]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 391.0
+offset_right = 781.0
+offset_bottom = 422.0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
+theme_override_font_sizes/font_size = 23
+text = "Imbue your actions with a sin"
+
+[node name="Continue" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=1155403348]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -291.0
+offset_right = 171.0
+offset_bottom = -259.99966
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.93, 0.90644, 0.8556, 0.5803922)
+theme_override_font_sizes/font_size = 23
+text = "Click anywhere to continue"
+horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1758923303]
 position = Vector2(577, 323.605)
