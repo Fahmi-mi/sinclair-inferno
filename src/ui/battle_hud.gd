@@ -6,8 +6,10 @@ signal continue_pressed
 
 @onready var enemy_name_label: Label = %EnemyNameLabel
 @onready var enemy_hp_bar: ProgressBar = $EnemyBarContainer/EnemyHpBar
+@onready var enemy_shield_bar: ProgressBar = $EnemyBarContainer/EnemyHpBar/EnemyShieldBar
 @onready var enemy_status_container: HBoxContainer = $EnemyBarContainer/HBoxContainer/MarginContainer/EnemyEffectIconContainer
 @onready var player_hp_bar: ProgressBar = $PlayerHpContainer/PlayerHpBar
+@onready var player_shield_bar: ProgressBar = $PlayerHpContainer/PlayerHpBar/PlayerShieldBar
 @onready var player_status_container: HBoxContainer = $PlayerHpContainer/PlayerStatusEffectContainer
 @onready var state_debug_label: Label = $PlayerHpContainer/StateDebugLabel
 @onready var turn_label: Label = $TurnLabel
@@ -33,6 +35,8 @@ func _ready() -> void:
 	EventBus.on_game_entered.connect(_on_game_entered)
 	
 	result_panel.visible = false
+	enemy_shield_bar.visible = false
+	player_shield_bar.visible = false
 	_clear_container(enemy_status_container)
 	_clear_container(player_status_container)
 	
@@ -41,6 +45,7 @@ func _ready() -> void:
 	
 	EventBus.on_turn_started.connect(_on_turn_started)
 	EventBus.on_entity_hp_changed.connect(_on_entity_hp_changed)
+	EventBus.on_entity_shield_changed.connect(_on_entity_shield_changed)
 	EventBus.on_entity_state_changed.connect(_on_entity_state_changed)
 	EventBus.on_entity_statuses_changed.connect(_on_entity_statuses_changed)
 	EventBus.on_battle_ended.connect(_on_battle_ended)
@@ -53,16 +58,38 @@ func _on_turn_started(is_player_turn: bool) -> void:
 	_set_actions_enabled(is_player_turn)
 	
 func _on_entity_hp_changed(entity: Node, current_hp: int, max_hp: int) -> void:
+	if entity == null:
+		return
 	print("Ganti Darah")
 	if entity.is_in_group("player"):
 		player_hp_bar.max_value = max_hp
 		player_hp_bar.value = current_hp
+		player_shield_bar.max_value = max_hp
 		_player_hp_text = "%d/%d" % [current_hp, max_hp]
 	elif entity.is_in_group("enemy"):
 		enemy_hp_bar.max_value = max_hp
 		enemy_hp_bar.value = current_hp
+		enemy_shield_bar.max_value = max_hp
 		_enemy_hp_text = "%d/%d" % [current_hp, max_hp]
 	_refresh_debug_label()
+
+func _on_entity_shield_changed(entity: Node, current_shield: int) -> void:
+	var shield_bar := _get_shield_bar(entity)
+	if shield_bar == null:
+		return
+	if "max_hp" in entity and int(entity.max_hp) > 0:
+		shield_bar.max_value = int(entity.max_hp)
+	shield_bar.value = maxi(0, current_shield)
+	shield_bar.visible = current_shield > 0
+
+func _get_shield_bar(entity: Node) -> ProgressBar:
+	if entity == null:
+		return null
+	if entity.is_in_group("player"):
+		return player_shield_bar
+	if entity.is_in_group("enemy"):
+		return enemy_shield_bar
+	return null
 		
 func _on_entity_state_changed(entity: Node, state_name: String) -> void:
 	if entity.is_in_group("player"):
