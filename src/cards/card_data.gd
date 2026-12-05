@@ -40,6 +40,9 @@ func get_active_effect() -> EffectData:
 func get_active_visual_scene() -> PackedScene:
 	return visual_scene
 
+func get_active_cooldown() -> int:
+	return cooldown_turns
+
 func get_active_description() -> String:
 	match GameManagement.state_card:
 		GameManagement.StateCard.WRATH:

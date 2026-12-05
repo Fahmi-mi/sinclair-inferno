@@ -32,6 +32,7 @@ script = ExtResource("1_skill_card_data")
 enhance_state = 2
 purrified_scene = ExtResource("5_purified_visual")
 desc_unpurified = "Enhance kartu berikutnya dengan aura Sloth dan aktifkan efek musuh."
+unpurified_cooldown_turns = 2
 id = "sloth"
 display_name = "Sloth"
 visual_scene = ExtResource("2_visual")
