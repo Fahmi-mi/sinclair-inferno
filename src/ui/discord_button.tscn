@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dqge6f8ggbwji"]
+
+[ext_resource type="Texture2D" uid="uid://drpbtbottl5h" path="res://assets/UI/Discord-Symbol-White.png" id="1_te254"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcltu"]
+bg_color = Color(0.34509805, 0.39607844, 0.9490196, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="DiscordButton" type="PanelContainer" unique_id=891500406]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.5
+offset_top = -35.5
+offset_right = 75.5
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcltu")
+
+[node name="LinkButton" type="LinkButton" parent="." unique_id=1459772114]
+layout_mode = 2
+uri = "https://discord.com/invite/DXyU3sC8HG"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1899196191]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=88948213]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=2070433133]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_te254")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1836223858]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=591928447]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Share your strategy with others"
+
+[node name="Lable2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=965866726]
+layout_mode = 2
+text = "Join us!"
