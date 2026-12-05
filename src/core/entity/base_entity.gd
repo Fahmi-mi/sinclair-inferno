@@ -8,7 +8,7 @@ var entity_data: EntityData
 @onready var state_machine: EntityStateMachine = get_node_or_null("EntityStateMachine")
 @onready var animated_sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
-@onready var enemy_stat_pop_up: EnemyStatsPopup = $EnemyStatPopUp
+@onready var enemy_stat_pop_up: EnemyStatsPopup = %EnemyStatPopUp
 
 var _signals_bound: bool = false
 var current_hp: int
@@ -24,7 +24,6 @@ func _ready() -> void:
 		max_hp = entity_data.max_hp
 		popup_setup()
 	current_hp = max_hp
-	EventBus.on_cursor_quit_popup.connect(_on_mouse_exited)
 	_bind_internal_signals()
 	_update_collision_size()
 
@@ -342,6 +341,8 @@ func _bind_internal_signals() -> void:
 	state_machine.state_changed.connect(
 		func(state_name: String) -> void:
 			EventBus.on_entity_state_changed.emit(self, state_name)
+			if state_name != "idle":
+				enemy_stat_pop_up.force_hide()
 	)
 	state_machine.action_animation_finished.connect(
 		func() -> void:
@@ -349,8 +350,8 @@ func _bind_internal_signals() -> void:
 	)
 
 func _on_mouse_entered() -> void:
-	if state_machine.current_state == state_machine.State.IDLE and not is_active_popup and self.is_in_group("enemy"):
-		enemy_stat_pop_up.activate_panel(true)
+	if state_machine.current_state == state_machine.State.IDLE and self.is_in_group("enemy"):
+		enemy_stat_pop_up.set_enemy_hovered(true)
 
 func popup_setup() -> void:
 	enemy_stat_pop_up.enemy_name.text = entity_data.entity_name
@@ -363,5 +364,4 @@ func popup_setup() -> void:
 	enemy_stat_pop_up.passive_description.text = entity_data.passive_description
 
 func _on_mouse_exited() -> void:
-	if not enemy_stat_pop_up.is_on_panel:
-		enemy_stat_pop_up.activate_panel(false)
+	enemy_stat_pop_up.set_enemy_hovered(false)
