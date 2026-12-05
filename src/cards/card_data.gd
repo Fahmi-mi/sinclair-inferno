@@ -44,7 +44,10 @@ func get_active_cooldown() -> int:
 	return cooldown_turns
 
 func get_active_description() -> String:
-	match GameManagement.state_card:
+	return get_description_for_state(GameManagement.state_card)
+
+func get_description_for_state(state: GameManagement.StateCard) -> String:
+	match state:
 		GameManagement.StateCard.WRATH:
 			return desc_evo_wrath if not desc_evo_wrath.is_empty() else desc_card
 		GameManagement.StateCard.SLOTH:
