@@ -30,6 +30,7 @@ func _ready() -> void:
 	
 func start_new_run() -> void:
 	SaveMangement.reset_run_data()
+	state_card = StateCard.NORMAL
 	current_stage = 1
 	player_current_hp = -1
 	current_state = GameState.IN_BATTLE

@@ -7,6 +7,7 @@ extends HBoxContainer
 var _spawned_cards: Array[BattleCard]
 var _spawned_data: Array [SkillCardData]
 var unpurified_card: Array[SkillCardData]
+var _card_selected: bool = false
 
 func _ready() -> void:
 	for i in skill_card:
@@ -28,6 +29,7 @@ func clear_cards() -> void:
 		if is_instance_valid(card):
 			card.queue_free()
 	_spawned_cards.clear()
+	_spawned_data.clear()
 
 func add_card(data: SkillCardData) -> BattleCard:
 	if card_ui_scene == null or data == null:
@@ -45,12 +47,13 @@ func add_card(data: SkillCardData) -> BattleCard:
 	return card_instance
 
 func _on_click_card(data: CardData) -> void:
+	if _card_selected or data == null or SaveMangement.is_purified(data.id):
+		return
+	_card_selected = true
+
 	# For animating the choosen card
 	var purified_card: BattleCard
 	var purified_data: SkillCardData
-	
-	if SaveMangement.is_purified(data.id):
-		return
 
 	for i in _spawned_cards.size():
 		if _spawned_data.get(i).id != data.id:
