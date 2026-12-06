@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Effect_attack_greed"]
 script = ExtResource("3_effect_data")
-damage = 10
+damage = 30
 lifesteal_percent = 100
 
 [sub_resource type="Resource" id="Effect_attack_normal"]
@@ -16,20 +16,21 @@ damage = 10
 
 [sub_resource type="Resource" id="Status_poison"]
 script = ExtResource("4_status_entry")
+stacks = 2
 
 [sub_resource type="Resource" id="Effect_attack_pride"]
 script = ExtResource("3_effect_data")
-damage = 15
+damage = 20
 enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
 
 [sub_resource type="Resource" id="Effect_attack_sloth"]
 script = ExtResource("3_effect_data")
-damage = 10
-shield = 10
+damage = 30
+shield = 30
 
 [sub_resource type="Resource" id="Effect_attack_wrath"]
 script = ExtResource("3_effect_data")
-damage = 20
+damage = 60
 
 [resource]
 script = ExtResource("1_card_data")
