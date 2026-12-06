@@ -225,8 +225,8 @@ animations = [{
 [node name="Wrath" unique_id=1142622282 instance=ExtResource("1_0hggn")]
 script = ExtResource("1_w8bov")
 percentage_hp = 0.9
-max_damage = 35
-base_dmg = 5
+max_damage = 50
+base_dmg = 25
 skill_cooldown_turns = 2
 max_hp = 180
 

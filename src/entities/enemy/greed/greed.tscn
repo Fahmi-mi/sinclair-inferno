@@ -225,7 +225,7 @@ animations = [{
 [node name="Greed" unique_id=1142622282 instance=ExtResource("1_30jwh")]
 script = ExtResource("2_01nu7")
 chance_chain = 0.2
-damage = 5
+damage = 10
 decrease_chance = 0.04
 skill_cooldown_turns = 2
 

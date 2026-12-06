@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dh3lr06gnwx7m" path="res://assets/textures/backgrounds/Dark bg.png" id="1_7lrnf"]
 [ext_resource type="Script" uid="uid://c1gfw2wn60q3m" path="res://src/ui/menus/main_menu.gd" id="1_ltlti"]
 [ext_resource type="Texture2D" uid="uid://c8dpxc84e4tq1" path="res://assets/textures/artworks/Artwork-sinclair.png" id="3_ltlti"]
-[ext_resource type="Texture2D" uid="uid://crios34lnd65u" path="res://assets/textures/placeholders/2ozwjmoow19a1.jpg" id="3_vs67m"]
 [ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="5_l3u6v"]
 [ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="5_ltlti"]
+[ext_resource type="Texture2D" uid="uid://dnl80tsogtc3a" path="res://assets/UI/Logo_white_new.png" id="6_y3puo"]
 
 [sub_resource type="Animation" id="Animation_ltlti"]
 resource_name = "A_Breathing"
@@ -86,15 +86,14 @@ texture = ExtResource("3_ltlti")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 401.0
+offset_left = 67.39
+offset_right = 468.39
 grow_vertical = 2
+alignment = 1
 
-[node name="GameLogo" type="TextureRect" parent="UIContainer" unique_id=1626362039]
+[node name="CenterContainer" type="CenterContainer" parent="UIContainer" unique_id=936639103]
 layout_mode = 2
 size_flags_vertical = 3
-texture = ExtResource("3_vs67m")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="ButtonContainerMargin" type="MarginContainer" parent="UIContainer" unique_id=102471694]
 layout_mode = 2
@@ -124,6 +123,17 @@ theme_override_colors/font_color = Color(0.8893675, 0.8872829, 0.85126203, 1)
 theme_override_fonts/font = ExtResource("5_ltlti")
 theme_override_font_sizes/font_size = 24
 text = "Quit"
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1663380352]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 13.0
+offset_right = 735.0
+offset_bottom = 384.0
+mouse_filter = 2
+texture = ExtResource("6_y3puo")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1164109742]
 libraries/ = SubResource("AnimationLibrary_hcfgv")
