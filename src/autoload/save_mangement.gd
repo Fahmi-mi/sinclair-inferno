@@ -125,9 +125,9 @@ func add_purified(id: String) -> void:
 
 func get_current_phase() -> int:
 	var x: int = get_defeated_enemies().size()
-	if x >= 2:
+	if x >= 3:
 		return 3
-	if x >= 1:
+	if x >= 2:
 		return 2
 	return 1
 	

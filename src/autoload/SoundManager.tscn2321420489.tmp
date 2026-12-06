@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bso63pmnbdvvr"]
+
+[ext_resource type="Script" uid="uid://cfc7mxm70soo1" path="res://src/autoload/sound_manager.gd" id="1_vlm70"]
+[ext_resource type="AudioStream" uid="uid://bis4fnjwf8n28" path="res://assets/audio/sinclair/phase1/tdamage.wav" id="2_4i022"]
+[ext_resource type="AudioStream" uid="uid://c7hy1h26311lh" path="res://assets/audio/sinclair/phase2/tdamage.wav" id="3_7vex7"]
+[ext_resource type="AudioStream" uid="uid://kpm82tt7765n" path="res://assets/audio/sinclair/phase3/tdamage.wav" id="4_j150n"]
+
+[node name="SoundManager" type="Control" unique_id=1840837843]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_vlm70")
+turn_change_sfx = null
+turn_change_volume_db = null
+card_sfx = null
+enemy_sfx = null
+player_take_damage_by_phase = Array[AudioStream]([ExtResource("2_4i022"), ExtResource("3_7vex7"), ExtResource("4_j150n")])
+status_sfx = null
+bgm_volume_db = null
+choose_card_bgm_volume_db = null
