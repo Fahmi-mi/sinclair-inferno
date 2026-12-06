@@ -18,7 +18,7 @@ status_id = "fear"
 
 [sub_resource type="Resource" id="Effect_empower_pride"]
 script = ExtResource("3_effect_data")
-heal = 10
+heal = 30
 enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_fear")])
 
 [sub_resource type="Resource" id="Status_damage_reduction"]
