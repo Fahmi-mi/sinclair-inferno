@@ -20,7 +20,7 @@ const DEFINITIONS: Dictionary = {
 		"stackable": true,
 		"periodic": true,
 		"tick_phase": "start",
-		"default_value": 15,
+		"default_value": 10,
 		"default_duration": 2,
 		"icon_path": "res://assets/textures/status/poison_bottle.png",
 		"description": "Takes {total} damage at the start of each turn ({duration} turn(s))."
@@ -43,7 +43,7 @@ const DEFINITIONS: Dictionary = {
 		"periodic": false,
 		"tick_phase": "start",
 		"default_value": 1,
-		"default_duration": 2,
+		"default_duration": 4,
 		"icon_path": "res://assets/textures/status/pierce_damage.png",
 		"description": "Attack damage ignores Shield ({duration} turn(s))."
 	},
