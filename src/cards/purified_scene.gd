@@ -68,9 +68,16 @@ func _on_click_card(data: CardData) -> void:
 	SaveMangement.add_purified(data.id)
 	SceneTransition.change_scene(path_to_main_game)
 	
+const FLIP_HALF_DURATION: float = 0.1
+const FLIP_MIN_SCALE_X: float = 0.001
+
 func _animate_card(card: BattleCard, hovered: bool) -> void:
 	var data := card.card_data as SkillCardData
 	if data == null:
+		return
+
+	var target_scene: PackedScene = data.purrified_scene if hovered else data.get_active_visual_scene()
+	if target_scene == null:
 		return
 
 	var slot := card.visual_slot
@@ -80,32 +87,44 @@ func _animate_card(card: BattleCard, hovered: bool) -> void:
 	if old_tween != null and old_tween.is_valid():
 		old_tween.kill()
 
+	# If we're already showing the target face (e.g. hover flipped back before midpoint),
+	# just smoothly finish opening back to full width instead of collapsing and re-swapping.
+	if card._active_visual_scene == target_scene:
+		card.card_popup.set_description(data.desc_card)
+		var open_duration := FLIP_HALF_DURATION * clampf(1.0 - slot.scale.x, 0.0, 1.0)
+		if open_duration > 0.0:
+			var open_tween := card.create_tween()
+			card.set_meta("flip_tween", open_tween)
+			open_tween.tween_property(slot, "scale:x", 1.0, open_duration) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		else:
+			slot.scale.x = 1.0
+		return
+
 	var tween := card.create_tween()
 	card.set_meta("flip_tween", tween)
 
-	tween.tween_property(slot, "scale:x", 0.0, 0.1) \
+	var close_duration := maxf(0.01, FLIP_HALF_DURATION * clampf(slot.scale.x, 0.0, 1.0))
+	tween.tween_property(slot, "scale:x", FLIP_MIN_SCALE_X, close_duration) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 
 	tween.tween_callback(func():
 		if not is_instance_valid(card):
 			return
 
-		var scene: PackedScene = data.purrified_scene if hovered else data.get_active_visual_scene()
-		if scene != null:
-			if card._visual_instance != null and is_instance_valid(card._visual_instance):
-				card._visual_instance.queue_free()
+		if card._visual_instance != null and is_instance_valid(card._visual_instance):
+			card._visual_instance.queue_free()
 
-			var inst := scene.instantiate()
-			if inst is Control:
-				inst.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				inst.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			slot.add_child(inst)
-			card._visual_instance = inst
-			card._active_visual_scene = scene
+		var inst := target_scene.instantiate()
+		if inst is Control:
+			inst.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		BattleCard.set_mouse_filter_ignore_recursive(inst)
+		slot.add_child(inst)
+		card._visual_instance = inst
+		card._active_visual_scene = target_scene
 
-		var desc: String = data.desc_card if hovered else data.desc_card
-		card.card_popup.set_description(desc)
+		card.card_popup.set_description(data.desc_card)
 	)
 
-	tween.tween_property(slot, "scale:x", 1.0, 0.1) \
+	tween.tween_property(slot, "scale:x", 1.0, FLIP_HALF_DURATION) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

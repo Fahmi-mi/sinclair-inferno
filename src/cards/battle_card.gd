@@ -79,8 +79,8 @@ func _apply_visual() -> void:
 	_active_visual_scene = target_visual
 	_visual_instance = target_visual.instantiate()
 	if _visual_instance is Control:
-		_visual_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_visual_instance.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	set_mouse_filter_ignore_recursive(_visual_instance)
 	visual_slot.add_child(_visual_instance)
 	if _effect_instance != null and is_instance_valid(_effect_instance):
 		visual_slot.move_child(_effect_instance, 0)
@@ -98,10 +98,16 @@ func _apply_effect(effect_scene: PackedScene) -> void:
 		
 	_effect_instance = effect_scene.instantiate()
 	if _effect_instance is Control:
-		_effect_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_effect_instance.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	set_mouse_filter_ignore_recursive(_effect_instance)
 	visual_slot.add_child(_effect_instance)
 	visual_slot.move_child(_effect_instance, 0)
+
+static func set_mouse_filter_ignore_recursive(node: Node) -> void:
+	if node is Control:
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in node.get_children():
+		set_mouse_filter_ignore_recursive(child)
 
 func _update_card() -> void:
 	if card_data == null:
