@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://djp3xl30ks8r2"]
 
 [ext_resource type="Script" uid="uid://oltafepliodx" path="res://src/ui/menus/death_menu.gd" id="1_0eykk"]
-[ext_resource type="Texture2D" uid="uid://fhxmktbvlak8" path="res://assets/textures/placeholders/GreedPLaceholder.png" id="1_xdvat"]
+[ext_resource type="Shader" uid="uid://cxvcu27wl43g4" path="res://src/ui/menus/death_menu.gdshader" id="2_rpxvw"]
 [ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="2_xkj71"]
+[ext_resource type="Texture2D" uid="uid://vkvsp7ini77l" path="res://assets/UI/fallingSinclair.png" id="3_xdvat"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t0iuq"]
+shader = ExtResource("2_rpxvw")
+shader_parameter/active = true
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xdvat"]
 
@@ -21,6 +26,43 @@ metadata/_snap_enabled = true
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4aykb"]
 texture = SubResource("GradientTexture2D_w34up")
+
+[sub_resource type="Animation" id="Animation_xdvat"]
+resource_name = "A_Enter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Figure:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.37892917, 1, 1),
+"update": 0,
+"values": [Vector2(351, -382), Vector2(133, 155), Vector2(123, 177)]
+}
+
+[sub_resource type="Animation" id="Animation_rpxvw"]
+resource_name = "RESET"
+length = 0.009999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Figure:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(133, 155)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xdvat"]
+_data = {
+&"A_Enter": SubResource("Animation_xdvat"),
+&"RESET": SubResource("Animation_rpxvw")
+}
 
 [node name="DeathScreen" type="Control" unique_id=2068001025]
 layout_mode = 3
@@ -41,12 +83,20 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Figure" type="TextureRect" parent="." unique_id=1340180705]
+material = SubResource("ShaderMaterial_t0iuq")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 782.0
+offset_left = 133.0
+offset_top = 155.0
+offset_right = 814.9994
+offset_bottom = -104.00549
 grow_vertical = 2
-texture = ExtResource("1_xdvat")
+rotation = 0.23212878
+pivot_offset = Vector2(341, 194.5)
+texture = ExtResource("3_xdvat")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="UIContainer" type="VBoxContainer" parent="." unique_id=797402147]
 layout_mode = 1
@@ -92,6 +142,10 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_xdvat")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4aykb")
 theme_override_styles/focus = SubResource("StyleBoxTexture_4aykb")
 text = "Give Up"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2138576694]
+libraries/ = SubResource("AnimationLibrary_xdvat")
+autoplay = &"A_Enter"
 
 [connection signal="pressed" from="UIContainer/ButtonContainerMargin/ButtonContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UIContainer/ButtonContainerMargin/ButtonContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
