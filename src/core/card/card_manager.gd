@@ -34,6 +34,7 @@ func add_card(data: CardData) -> BattleCard:
 	add_child(card_instance)
 	card_instance.setup(data)
 	card_instance.disabled = _is_card_disabled(data)
+	card_instance.set_cooldown_remaining(_get_card_cooldown(data))
 	card_instance.hover_changed.connect(_on_card_hover_changed)
 	_spawned_cards.append(card_instance)
 	return card_instance
@@ -78,6 +79,12 @@ func _refresh_cards_state() -> void:
 	for card in _spawned_cards:
 		if is_instance_valid(card):
 			card.disabled = _is_card_disabled(card.card_data)
+			card.set_cooldown_remaining(_get_card_cooldown(card.card_data))
+
+func _get_card_cooldown(data: CardData) -> int:
+	if data == null or data.id.is_empty():
+		return 0
+	return maxi(0, int(_player_cooldowns.get(data.id, 0)))
 
 func _is_card_disabled(data: CardData) -> bool:
 	if not _cards_enabled:
@@ -86,4 +93,4 @@ func _is_card_disabled(data: CardData) -> bool:
 		return false
 	if data.is_in_enhance_mode() and GameManagement.state_card != GameManagement.StateCard.NORMAL:
 		return true
-	return int(_player_cooldowns.get(data.id, 0)) > 0
+	return _get_card_cooldown(data) > 0

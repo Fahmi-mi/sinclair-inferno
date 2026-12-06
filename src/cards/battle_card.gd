@@ -13,6 +13,7 @@ signal hover_changed(card: BattleCard, hovered: bool)
 @export var greed_effect: PackedScene
 
 @onready var visual_slot: Control = $VisualSlot
+@onready var cooldown_label: Label = $CooldownLabel
 @onready var card_popup: CardPopup = $CardPopup
 
 var card_data: CardData
@@ -22,7 +23,7 @@ var disabled: bool = false:
 	set(value):
 		disabled = value
 		mouse_default_cursor_shape = CURSOR_ARROW if disabled else CURSOR_POINTING_HAND
-		modulate = Color(0.6, 0.6, 0.6, 0.85) if disabled else Color.WHITE
+		_apply_disabled_visual()
 		if disabled:
 			hover_changed.emit(self, false)
 		elif _is_pointer_inside:
@@ -34,6 +35,7 @@ var _is_pointer_inside: bool = false
 var _is_preview_active: bool = false
 var _preview_state: GameManagement.StateCard = GameManagement.StateCard.NORMAL
 var _is_visually_hovered: bool = false
+var _cooldown_remaining: int = 0
 var _visual_instance: Node
 var _effect_instance: Node
 var _active_visual_scene: PackedScene
@@ -47,6 +49,8 @@ func _ready() -> void:
 	if card_data != null:
 		_apply_visual()
 		_update_card()
+	_apply_disabled_visual()
+	_update_cooldown_visual()
 	_update_hover_visual()
 
 func setup(data: CardData) -> void:
@@ -122,6 +126,21 @@ func _update_card() -> void:
 				_apply_effect(greed_effect)
 	refresh_popup_description()
 
+func set_cooldown_remaining(turns: int) -> void:
+	_cooldown_remaining = maxi(0, turns)
+	_update_cooldown_visual()
+
+func _apply_disabled_visual() -> void:
+	if visual_slot != null:
+		visual_slot.modulate = Color(0.6, 0.6, 0.6, 0.85) if disabled else Color.WHITE
+
+func _update_cooldown_visual() -> void:
+	if cooldown_label == null:
+		return
+	cooldown_label.visible = _cooldown_remaining > 0
+	if _cooldown_remaining > 0:
+		cooldown_label.text = str(_cooldown_remaining)
+
 func set_enhance_preview(active: bool, preview_state: GameManagement.StateCard = GameManagement.StateCard.NORMAL) -> void:
 	_is_preview_active = active
 	_preview_state = preview_state
@@ -183,7 +202,11 @@ func _animate_hover(hovered: bool) -> void:
 	var target_y := hover_offset_y if hovered else 0.0
 	_hover_tween = create_tween()
 	_hover_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_hover_tween.set_parallel(true)
 	_hover_tween.tween_property(visual_slot, "position:y", target_y, hover_duration)
+	if cooldown_label != null:
+		_hover_tween.tween_property(cooldown_label, "position:y", target_y, hover_duration)
+	_hover_tween.chain()
 	if hovered:
 		_hover_tween.tween_property(card_popup, "modulate:a", 1.0, 0.2)
 	else:
