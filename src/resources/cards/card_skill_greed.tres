@@ -16,6 +16,7 @@ self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_buff_d
 
 [sub_resource type="Resource" id="Status_poison"]
 script = ExtResource("4_status_entry")
+stacks = 3
 
 [sub_resource type="Resource" id="Effect_greed_pride"]
 script = ExtResource("3_effect_data")
