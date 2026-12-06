@@ -12,6 +12,7 @@ status_id = "absorbed_shield"
 
 [sub_resource type="Resource" id="Effect_wrath_greed"]
 script = ExtResource("3_effect_data")
+heal = 30
 self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_absorbed_shield")])
 
 [sub_resource type="Resource" id="Status_deflect_2t"]
@@ -21,7 +22,7 @@ duration_override = 2
 
 [sub_resource type="Resource" id="Effect_wrath_normal"]
 script = ExtResource("3_effect_data")
-shield = 5
+shield = 10
 self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_deflect_2t")])
 
 [sub_resource type="Resource" id="Status_poison"]
@@ -29,7 +30,7 @@ script = ExtResource("4_status_entry")
 
 [sub_resource type="Resource" id="Effect_wrath_pride"]
 script = ExtResource("3_effect_data")
-shield = 15
+shield = 30
 enemy_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_poison")])
 
 [sub_resource type="Resource" id="Status_deflect"]
@@ -38,6 +39,7 @@ status_id = "deflect"
 
 [sub_resource type="Resource" id="Effect_wrath_sloth"]
 script = ExtResource("3_effect_data")
+shield = 30
 self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_deflect")])
 
 [resource]
