@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dqge6f8ggbwji"]
 
 [ext_resource type="Texture2D" uid="uid://drpbtbottl5h" path="res://assets/UI/Discord-Symbol-White.png" id="1_te254"]
+[ext_resource type="Script" uid="uid://drha5c0hvdsk4" path="res://src/ui/discord_button.gd" id="1_v0tfg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcltu"]
 bg_color = Color(0.34509805, 0.39607844, 0.9490196, 1)
@@ -22,6 +23,7 @@ offset_bottom = 35.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xcltu")
+script = ExtResource("1_v0tfg")
 
 [node name="LinkButton" type="LinkButton" parent="." unique_id=1459772114]
 layout_mode = 2

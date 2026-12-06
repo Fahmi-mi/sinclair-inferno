@@ -4,6 +4,8 @@
 [ext_resource type="Shader" uid="uid://cxvcu27wl43g4" path="res://src/ui/menus/death_menu.gdshader" id="2_rpxvw"]
 [ext_resource type="FontFile" uid="uid://bh7u0fsokt83b" path="res://assets/fonts/EBGaramond-VariableFont_wght.ttf" id="2_xkj71"]
 [ext_resource type="Texture2D" uid="uid://vkvsp7ini77l" path="res://assets/UI/fallingSinclair.png" id="3_xdvat"]
+[ext_resource type="Script" uid="uid://drha5c0hvdsk4" path="res://src/ui/discord_button.gd" id="5_1pvya"]
+[ext_resource type="Texture2D" uid="uid://drpbtbottl5h" path="res://assets/UI/Discord-Symbol-White.png" id="5_xdvat"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t0iuq"]
 shader = ExtResource("2_rpxvw")
@@ -41,6 +43,30 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(351, -382), Vector2(133, 155), Vector2(123, 177)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DiscordButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 0.2500002, 0.2500002),
+"update": 0,
+"values": [Vector2(34, 683), Vector2(34, 683), Vector2(34, 543)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UIContainer:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_rpxvw"]
 resource_name = "RESET"
@@ -57,12 +83,43 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(133, 155)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DiscordButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.01),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(34, 543)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UIContainer:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xdvat"]
 _data = {
 &"A_Enter": SubResource("Animation_xdvat"),
 &"RESET": SubResource("Animation_rpxvw")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcltu"]
+bg_color = Color(0.34509805, 0.39607844, 0.9490196, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="DeathScreen" type="Control" unique_id=2068001025]
 layout_mode = 3
@@ -90,7 +147,7 @@ anchor_bottom = 1.0
 offset_left = 133.0
 offset_top = 155.0
 offset_right = 814.9994
-offset_bottom = -104.00549
+offset_bottom = -104.00769
 grow_vertical = 2
 rotation = 0.23212878
 pivot_offset = Vector2(341, 194.5)
@@ -146,6 +203,61 @@ text = "Give Up"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2138576694]
 libraries/ = SubResource("AnimationLibrary_xdvat")
 autoplay = &"A_Enter"
+
+[node name="DiscordButton" type="PanelContainer" parent="." unique_id=891500406]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -542.0
+offset_top = 219.0
+offset_right = -300.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcltu")
+script = ExtResource("5_1pvya")
+
+[node name="LinkButton" type="LinkButton" parent="DiscordButton" unique_id=1459772114]
+layout_mode = 2
+uri = "https://discord.com/invite/DXyU3sC8HG"
+
+[node name="MarginContainer" type="MarginContainer" parent="DiscordButton" unique_id=1899196191]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DiscordButton/MarginContainer" unique_id=88948213]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="TextureRect" type="TextureRect" parent="DiscordButton/MarginContainer/HBoxContainer" unique_id=2070433133]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_xdvat")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DiscordButton/MarginContainer/HBoxContainer" unique_id=1836223858]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="DiscordButton/MarginContainer/HBoxContainer/VBoxContainer" unique_id=591928447]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Check out the latest strategy"
+
+[node name="Lable2" type="Label" parent="DiscordButton/MarginContainer/HBoxContainer/VBoxContainer" unique_id=965866726]
+layout_mode = 2
+text = "Join us!"
 
 [connection signal="pressed" from="UIContainer/ButtonContainerMargin/ButtonContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UIContainer/ButtonContainerMargin/ButtonContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
