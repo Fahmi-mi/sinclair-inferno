@@ -30,6 +30,7 @@ func _ready() -> void:
 		if enemy_manager.current_enemy_data.background_texture != null:
 			$Background.texture = enemy_manager.current_enemy_data.background_texture
 			
+	SoundManager.play_gameplay_bgm(false)
 	var enemies: Array[EnemyEntity] = [enemy_manager.current_enemy]
 	turn_manager.start_battle(player_entity, enemies)
 	
@@ -64,11 +65,14 @@ func switch_scene(won: bool):
 			SaveMangement.add_defeated_enemy(enemy_manager.current_enemy_data.entity_id)
 		enemy_manager.clear_saved_enemy()
 		if enemy_manager.choose_enemy() == null:
+			SoundManager.stop_bgm()
 			GameManagement.start_new_run()
 			SceneTransition.change_scene(outro_scene)
 		else:
+			SoundManager.play_stage_change()
 			SceneTransition.change_scene(purified_scene)
 	else:
+		SoundManager.stop_bgm()
 		GameManagement.start_new_run()
 		enemy_manager.clear_saved_enemy()
 		SceneTransition.change_scene(dead_scene)

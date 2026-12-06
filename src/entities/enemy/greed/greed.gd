@@ -10,6 +10,7 @@ extends EnemyEntity
 @export var skill_cooldown_turns: int = 2
 
 var is_chain_attack: bool = false
+var _next_basic_is_repeat: bool = false
 var active_target: BaseEntity
 
 func _ready() -> void:
@@ -17,10 +18,14 @@ func _ready() -> void:
 	
 func basic_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
+		_next_basic_is_repeat = false
 		return
+	var is_repeat := _next_basic_is_repeat
+	_next_basic_is_repeat = false
 	is_chain_attack = false
 	active_target = target
 	
+	SoundManager.play_enemy_skill("greed", "basic", is_repeat)
 	play_action_state(EntityStateMachine.State.ATTACK)
 	print("Greed basic", damage)
 	await action_animation_finished
@@ -39,6 +44,7 @@ func skills_action(target: BaseEntity) -> void:
 	print("Greed Skills")
 	set_cooldown("skills", skill_cooldown_turns)
 	EventBus.on_enemy_skill_used.emit(self, "skills")
+	SoundManager.play_enemy_skill("greed", "skills")
 	play_action_state(EntityStateMachine.State.ATTACK)
 	await action_animation_finished
 
@@ -53,6 +59,7 @@ func apply_passive() -> void:
 		return
 	var attempt_chance = randf()
 	if attempt_chance <= chance_chain:
+		_next_basic_is_repeat = true
 		self.basic_action(active_target)
 		chance_chain -= decrease_chance
 		is_chain_attack = true

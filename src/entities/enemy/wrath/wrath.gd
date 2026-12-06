@@ -17,6 +17,7 @@ func _ready() -> void:
 func basic_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
+	SoundManager.play_enemy_skill("wrath", "basic")
 	play_action_state(EntityStateMachine.State.ATTACK)
 	print("Wrath basic", dmg)
 	await action_animation_finished
@@ -30,6 +31,7 @@ func skills_action(target: BaseEntity) -> void:
 	current_hp -= consuming_health
 	apply_passive()
 	print("Wrath Skills ", dmg)
+	SoundManager.play_enemy_skill("wrath", "skills")
 	play_action_state(EntityStateMachine.State.ATTACK)
 	await action_animation_finished
 	await perform_attack_hit(target, dmg)

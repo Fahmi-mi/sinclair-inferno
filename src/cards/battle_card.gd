@@ -178,6 +178,7 @@ func _on_mouse_entered() -> void:
 	_is_pointer_inside = true
 	if disabled:
 		return
+	SoundManager.hover_card()
 	refresh_popup_description()
 	hover_changed.emit(self, true)
 	_update_hover_visual()
@@ -217,7 +218,3 @@ func _animate_hover(hovered: bool) -> void:
 		_hover_tween.tween_property(card_popup, "modulate:a", 1.0, 0.2)
 	else:
 		_hover_tween.tween_property(card_popup, "modulate:a", 0.0, 0.2)
-
-
-func _on_visual_slot_mouse_entered() -> void:
-	SoundManager.hover_card()

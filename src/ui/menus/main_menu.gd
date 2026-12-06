@@ -4,7 +4,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	SoundManager.play_main_menu_bgm()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -13,5 +13,6 @@ func _process(delta: float) -> void:
 
 
 func _on_start_button_pressed() -> void:
+	SoundManager.stop_main_menu_bgm()
 	GameManagement.start_new_run()
 	SceneTransition.change_scene(path_to_main_game)

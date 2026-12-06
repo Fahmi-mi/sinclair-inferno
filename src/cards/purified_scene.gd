@@ -10,6 +10,7 @@ var unpurified_card: Array[SkillCardData]
 var _card_selected: bool = false
 
 func _ready() -> void:
+	SoundManager.play_gameplay_bgm(true)
 	for i in skill_card:
 		if not SaveMangement.is_purified(i.id):
 			unpurified_card.append(i)
