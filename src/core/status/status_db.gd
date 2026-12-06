@@ -31,7 +31,7 @@ const DEFINITIONS: Dictionary = {
 		"stackable": true,
 		"periodic": true,
 		"tick_phase": "start",
-		"default_value": 4,
+		"default_value": 8,
 		"default_duration": 2,
 		"icon_path": "res://assets/textures/status/regeneration.png",
 		"description": "Restores {total} HP at the start of each turn ({duration} turn(s))."
@@ -54,7 +54,7 @@ const DEFINITIONS: Dictionary = {
 		"periodic": false,
 		"tick_phase": "start",
 		"default_value": 50,
-		"default_duration": 2,
+		"default_duration": 3,
 		"icon_path": "res://assets/textures/status/reduce_damage.png",
 		"description": "Reduces incoming damage by {value}% ({duration} turn(s))."
 	},
@@ -86,7 +86,7 @@ const DEFINITIONS: Dictionary = {
 		"stackable": true,
 		"periodic": false,
 		"tick_phase": "none",
-		"default_value": 5,
+		"default_value": 20,
 		"default_duration": -1,
 		"icon_path": "res://assets/textures/status/deflect.png",
 		"description": "Reflects {total} damage to the attacker and consumes 1 stack when hit ({stacks} stack(s) left)."
