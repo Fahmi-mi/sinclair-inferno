@@ -10,3 +10,15 @@ func play_turn_changes():
 func player_take_damage():
 	$TurnChanges.pitch_scale = random_pitch()
 	$TakeDamage.play()
+
+func hover_card():
+	pass
+
+func pressed_card(type: String):
+	pass
+
+func hover_button():
+	pass
+
+func pressed_button():
+	pass

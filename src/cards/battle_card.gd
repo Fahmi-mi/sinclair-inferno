@@ -217,3 +217,7 @@ func _animate_hover(hovered: bool) -> void:
 		_hover_tween.tween_property(card_popup, "modulate:a", 1.0, 0.2)
 	else:
 		_hover_tween.tween_property(card_popup, "modulate:a", 0.0, 0.2)
+
+
+func _on_visual_slot_mouse_entered() -> void:
+	SoundManager.hover_card()
