@@ -57,6 +57,8 @@ func transition_scene(won: bool) -> void:
 	switch_scene(won)
 
 func switch_scene(won: bool):
+	if enemy_manager.current_enemy_data != null:
+		SaveMangement.set_tutorial_done(true)
 	if won:
 		if enemy_manager.current_enemy_data != null:
 			SaveMangement.add_defeated_enemy(enemy_manager.current_enemy_data.entity_id)
