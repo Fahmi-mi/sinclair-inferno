@@ -3,34 +3,18 @@ extends Control
 const SFX_POOL_SIZE: int = 10
 
 @export_group("UI & General SFX")
-@export var turn_change_sfx: AudioStream = preload("res://assets/audio/turn-changes.wav")
+@export var turn_change_sfx: AudioStream
 @export var turn_change_volume_db: float = -10.0
 @export var card_hover_sfx: AudioStream
 @export var stage_change_sfx: AudioStream
 
 @export_group("Card Skill SFX")
 @export var card_sfx: Dictionary[String, AudioStream] = {
+	# Normal cards
 	"attack": null,
-	"attack_wrath": null,
-	"attack_sloth": null,
-	"attack_pride": null,
-	"attack_greed": null,
 	"shield": null,
-	"shield_wrath": null,
-	"shield_sloth": null,
-	"shield_pride": null,
-	"shield_greed": null,
 	"empower": null,
-	"empower_wrath": null,
-	"empower_sloth": null,
-	"empower_pride": null,
-	"empower_greed": null,
-	"empower_greed_repeat": null,
-	"enhanced": null,
-	"enhanced_wrath": null,
-	"enhanced_sloth": null,
-	"enhanced_pride": null,
-	"enhanced_greed": null,
+	# Skill cards
 	"wrath_unpurified": null,
 	"wrath_purified": null,
 	"sloth_unpurified": null,
@@ -41,6 +25,8 @@ const SFX_POOL_SIZE: int = 10
 	"greed_purified": null,
 }
 @export var default_card_sfx: AudioStream
+## One shared sound, layered on top of any enhanced card.
+@export var enhanced_sfx: AudioStream
 
 @export_group("Enemy SFX")
 @export var enemy_sfx: Dictionary[String, AudioStream] = {
@@ -63,11 +49,7 @@ const SFX_POOL_SIZE: int = 10
 @export var default_enemy_sfx: AudioStream
 
 @export_group("Player Take Damage SFX")
-@export var player_take_damage_by_phase: Array[AudioStream] = [
-	preload("res://assets/audio/inclair/tdamage-p1-1.wav"),
-	preload("res://assets/audio/inclair/tdamage-p2-1.wav"),
-	preload("res://assets/audio/inclair/tdamage-p3-1.wav"),
-]
+@export var player_take_damage_by_phase: Array[AudioStream] = []
 @export var player_shield_block_sfx: AudioStream
 
 @export_group("Status Trigger SFX")
@@ -83,8 +65,8 @@ const SFX_POOL_SIZE: int = 10
 @export_group("BGM")
 @export var bgm_main_menu: AudioStream
 @export var bgm_gameplay: AudioStream
-@export var bgm_win: AudioStream
-@export var bgm_lose: AudioStream
+#@export var bgm_win: AudioStream
+#@export var bgm_lose: AudioStream
 @export var bgm_volume_db: float = -6.0
 @export var choose_card_bgm_volume_db: float = -10.0
 
@@ -144,23 +126,21 @@ func play_card_sfx(
 	use_default_fallback: bool = true
 ) -> void:
 	var fallback := default_card_sfx if use_default_fallback else null
+
+	# Unpurified skill card: base sound only, no enhanced layer.
 	if is_skill_card and not is_purified:
 		play_sfx(_pick_stream(card_sfx, ["%s_unpurified" % card_id, card_id], fallback))
 		return
 
+	# Base sound.
 	var base_keys: Array[String] = [card_id]
 	if is_skill_card:
 		base_keys.push_front("%s_purified" % card_id)
 	play_sfx(_pick_stream(card_sfx, base_keys, fallback))
 
-	var state_name := _state_card_name(enhance_state)
-	if use_default_fallback and not state_name.is_empty():
-		var enhance_keys: Array[String] = [
-			"%s_%s" % [card_id, state_name],
-			"enhanced_%s" % state_name,
-			"enhanced",
-		]
-		play_sfx(_pick_stream(card_sfx, enhance_keys))
+	# Enhanced layer: one shared sound on top of the base sound.
+	if use_default_fallback and enhance_state != GameManagement.StateCard.NORMAL:
+		play_sfx(enhanced_sfx)
 
 func play_enemy_skill(enemy_id: String, action: String, is_repeat: bool = false) -> void:
 	var keys: Array[String] = []
@@ -204,10 +184,10 @@ func play_gameplay_bgm(choose_card: bool = false) -> void:
 	_play_bgm(bgm_gameplay, true, target_vol)
 
 func play_win_bgm() -> void:
-	_play_bgm(bgm_win, true, bgm_volume_db)
+	_play_bgm(bgm_main_menu, true, bgm_volume_db)
 
 func play_lose_bgm() -> void:
-	_play_bgm(bgm_lose, true, bgm_volume_db)
+	_play_bgm(bgm_main_menu, true, bgm_volume_db)
 
 func stop_bgm() -> void:
 	_bgm_should_loop = false
@@ -231,16 +211,3 @@ func _play_bgm(stream: AudioStream, loop: bool, volume_db: float) -> void:
 func _on_bgm_finished() -> void:
 	if _bgm_should_loop and _bgm_player != null and _bgm_player.stream != null:
 		_bgm_player.play()
-
-func _state_card_name(state: GameManagement.StateCard) -> String:
-	match state:
-		GameManagement.StateCard.WRATH:
-			return "wrath"
-		GameManagement.StateCard.SLOTH:
-			return "sloth"
-		GameManagement.StateCard.PRIDE:
-			return "pride"
-		GameManagement.StateCard.GREED:
-			return "greed"
-		_:
-			return ""
