@@ -191,7 +191,7 @@ script = ExtResource("7_enemy_turn")
 script = ExtResource("8_battle_end")
 
 [node name="PlayerEntity" parent="." unique_id=829193235 instance=ExtResource("9_player")]
-position = Vector2(230, 340)
+position = Vector2(230, 346)
 
 [node name="EnemyManager" type="Node2D" parent="." unique_id=761547973]
 position = Vector2(840, 280)

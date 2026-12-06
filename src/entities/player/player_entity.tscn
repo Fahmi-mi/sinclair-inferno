@@ -6,6 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://dtog64kqmwhfp" path="res://assets/animation/inclair/phase2_idle.png" id="4_gkwey"]
 [ext_resource type="Texture2D" uid="uid://cy0d11m0h8rua" path="res://assets/animation/inclair/phase3_idle.png" id="5_fhuwg"]
 
+[sub_resource type="Gradient" id="Gradient_gkwey"]
+offsets = PackedFloat32Array(0.38721806, 1)
+colors = PackedColorArray(0, 0, 0, 0.23921569, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xcltu"]
+gradient = SubResource("Gradient_gkwey")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkwey"]
 atlas = ExtResource("3_67g3w")
 region = Rect2(10, 10, 374, 421)
@@ -683,12 +693,17 @@ grow_vertical = 2
 text = "Sinclair"
 horizontal_alignment = 1
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=1163135033]
+[node name="Shadow" type="Sprite2D" parent="." index="2" unique_id=1544660431]
+position = Vector2(-2.0000005, 54)
+scale = Vector2(1.890625, 0.47265625)
+texture = SubResource("GradientTexture2D_xcltu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=1163135033]
 scale = Vector2(0.25472823, 0.2547282)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 animation = &"p3-idle"
 autoplay = "p1-idle"
 frame_progress = 0.36345336
 
-[node name="EnemyStatPopUp" parent="." index="4" unique_id=1833955305]
+[node name="EnemyStatPopUp" parent="." index="5" unique_id=1833955305]
 visible = false

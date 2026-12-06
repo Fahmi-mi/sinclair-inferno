@@ -4,6 +4,16 @@
 [ext_resource type="Script" uid="uid://cynhgc6lqf766" path="res://src/entities/enemy/sloth/sloth.gd" id="2_sloth"]
 [ext_resource type="Texture2D" uid="uid://dshgvydsu4hm5" path="res://assets/animation/sloth/Sloth - idle.png" id="3_3o8c1"]
 
+[sub_resource type="Gradient" id="Gradient_gkwey"]
+offsets = PackedFloat32Array(0.38721806, 1)
+colors = PackedColorArray(0, 0, 0, 0.23921569, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3o8c1"]
+gradient = SubResource("Gradient_gkwey")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_sch22"]
 atlas = ExtResource("3_3o8c1")
 region = Rect2(2, 2, 463, 396)
@@ -130,91 +140,91 @@ animations = [{
 "duration": 3.0,
 "texture": SubResource("AtlasTexture_sch22")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_j7jb4")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_t2nac")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_ya2xj")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_knkf2")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_musmh")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_yygsf")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_i76i0")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_0gt5j")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_hv57e")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_fq3xa")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_m0ooo")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_47flq")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_bj2s1")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_ub84m")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_axly0")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_0g5h0")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_u4d6i")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_xm1p6")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_ae1yv")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_tc51v")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_k8l8c")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_cgs6p")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_twyme")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_51l4m")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_mg5jx")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_7n53i")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_kn7we")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_y1obf")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_vt4um")
 }],
 "loop": 1,
@@ -233,7 +243,12 @@ thorn_base_damage = 5
 thorn_shield_scale = 1.0
 thorn_max_cap = 25
 
-[node name="PlaceholderVisual" type="ColorRect" parent="." index="1" unique_id=1272023116]
+[node name="Shadow" type="Sprite2D" parent="." index="1" unique_id=2039180035]
+position = Vector2(1, 122.00001)
+scale = Vector2(6.9042964, 1.7260741)
+texture = SubResource("GradientTexture2D_3o8c1")
+
+[node name="PlaceholderVisual" type="ColorRect" parent="." index="2" unique_id=1272023116]
 visible = false
 offset_left = -60.0
 offset_top = -60.0
@@ -257,9 +272,9 @@ grow_vertical = 2
 text = "Sloth"
 horizontal_alignment = 1
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=2029964021]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=2029964021]
 position = Vector2(-1.0000038, 21.070978)
 scale = Vector2(0.6215706, 0.6215706)
 sprite_frames = SubResource("SpriteFrames_j47dn")
 autoplay = "default"
-frame_progress = 0.37995416
+frame_progress = 0.9652529
