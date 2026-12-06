@@ -39,8 +39,7 @@ func choose_enemy() -> EntityData:
 	if valid_enemies.is_empty():
 		return null
 		
-	if not SaveMangement.is_tutorial_wrath_done():
-		SaveMangement.set_tutorial_wrath_done(true)
+	if not SaveMangement.is_tutorial_done():
 		for data in valid_enemies:
 			if data.entity_id == "wrath":
 				return data
