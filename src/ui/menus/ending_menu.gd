@@ -12,6 +12,7 @@ var _hover_tweens: Dictionary = {}
 
 
 func _ready() -> void:
+	SoundManager.play_win_bgm()
 	_setup_discord_hover()
 	_setup_game_panel_hover()
 

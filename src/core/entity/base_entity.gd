@@ -98,6 +98,8 @@ func modify_health(amount: int, ignore_shield: bool = false, apply_reduction: bo
 		EventBus.on_entity_shield_changed.emit(self, shield)
 		var remaining_damage := incoming_damage - absorbed
 		if remaining_damage == 0:
+			if is_in_group("player"):
+				SoundManager.player_take_damage(_get_entity_phase(), true)
 			play_action_state(EntityStateMachine.State.DEFEND)
 			return 0
 		amount = -remaining_damage
@@ -111,12 +113,26 @@ func modify_health(amount: int, ignore_shield: bool = false, apply_reduction: bo
 	EventBus.on_entity_hp_changed.emit(self, current_hp, max_hp)
 	
 	if amount < 0 and not is_alive():
+		if is_in_group("player"):
+			SoundManager.player_take_damage(_get_entity_phase(), false)
+		elif is_in_group("enemy"):
+			SoundManager.enemy_take_damage(_get_enemy_id())
 		play_action_state(EntityStateMachine.State.DEAD)
 		on_death()
 	elif amount < 0:
+		if is_in_group("player"):
+			SoundManager.player_take_damage(_get_entity_phase(), false)
+		elif is_in_group("enemy"):
+			SoundManager.enemy_take_damage(_get_enemy_id())
 		play_action_state(EntityStateMachine.State.HIT)
 		
 	return maxi(0, prev_hp - current_hp)
+
+func _get_entity_phase() -> int:
+	return state_machine.phase if state_machine != null else 1
+
+func _get_enemy_id() -> String:
+	return entity_data.entity_id if entity_data != null else ""
 	
 func on_death() -> void:
 	EventBus.on_entity_died.emit(self)
@@ -218,8 +234,10 @@ func trigger_status(status_id: String) -> void:
 	var total_value := get_status_total_value(status_id)
 	match status_id:
 		StatusDB.ID_POISON:
+			SoundManager.play_status_sfx(status_id)
 			modify_health(-total_value, false, false)
 		StatusDB.ID_REGEN:
+			SoundManager.play_status_sfx(status_id)
 			modify_health(total_value)
 			
 func trigger_all_periodic_statuses() -> void:
@@ -283,11 +301,13 @@ func on_attack_hit(target: BaseEntity, dealt: int) -> void:
 		return
 	if has_status(StatusDB.ID_PRIDEFULL) and target != null and target.is_alive():
 		var poison_stacks := maxi(1, get_status_value(StatusDB.ID_PRIDEFULL))
+		SoundManager.play_status_sfx(StatusDB.ID_PRIDEFULL)
 		target.apply_status(StatusDB.ID_POISON, "", poison_stacks)
 	if has_status(StatusDB.ID_ABSORBED_SHIELD) and dealt > 0:
 		var absorb_percent := maxi(0, get_status_value(StatusDB.ID_ABSORBED_SHIELD))
 		var shield_gain := int(round(float(dealt) * float(absorb_percent) / 100.0))
 		if shield_gain > 0:
+			SoundManager.play_status_sfx(StatusDB.ID_ABSORBED_SHIELD)
 			add_shield(shield_gain, 1)
 			
 func on_hit_received(attacker: BaseEntity, _raw_damage: int) -> void:
@@ -297,11 +317,13 @@ func on_hit_received(attacker: BaseEntity, _raw_damage: int) -> void:
 		var deflect_dmg := get_status_total_value(StatusDB.ID_DEFLECT)
 		_consume_status_stack(StatusDB.ID_DEFLECT, 1)
 		if deflect_dmg > 0:
+			SoundManager.play_status_sfx(StatusDB.ID_DEFLECT)
 			attacker.modify_health(-deflect_dmg)
 			if has_status(StatusDB.ID_SUCKLING_DEFLECT):
 				var lifesteal_percent := mini(100, maxi(0, get_status_total_value(StatusDB.ID_SUCKLING_DEFLECT)))
 				var heal_amount := int(round(float(deflect_dmg) * float(lifesteal_percent) / 100.0))
 				if heal_amount > 0:
+					SoundManager.play_status_sfx(StatusDB.ID_SUCKLING_DEFLECT)
 					modify_health(heal_amount)
 			await attacker.action_animation_finished
 			

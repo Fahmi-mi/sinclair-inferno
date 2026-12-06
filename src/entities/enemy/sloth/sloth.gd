@@ -17,6 +17,7 @@ extends EnemyEntity
 
 func basic_action(_target: BaseEntity) -> void:
 	add_shield(basic_shield_amount, basic_shield_duration)
+	SoundManager.play_enemy_skill("sloth", "basic")
 	EventBus.on_enemy_skill_used.emit(self, "basic")
 	play_action_state(EntityStateMachine.State.DEFEND)
 	await action_animation_finished
@@ -25,6 +26,7 @@ func skills_action(_target: BaseEntity) -> void:
 	var percent_value := int(round(thorn_enhance_percent * 100.0))
 	apply_status(StatusDB.ID_THORN_ENHANCE, "buff", 1, percent_value, thorn_enhance_duration)
 	set_cooldown("skills", skill_cooldown_turns)
+	SoundManager.play_enemy_skill("sloth", "skills")
 	EventBus.on_enemy_skill_used.emit(self, "skills")
 	play_action_state(EntityStateMachine.State.DEFEND)
 	await action_animation_finished
@@ -38,6 +40,7 @@ func on_hit_received(attacker: BaseEntity, raw_damage: int) -> void:
 	if dmg <= 0:
 		return
 	attacker.modify_health(-dmg)
+	SoundManager.play_enemy_skill("sloth", "passive")
 	EventBus.on_enemy_passive_triggered.emit(self, "thorn")
 	await attacker.action_animation_finished
 

@@ -34,6 +34,7 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 		enemy_target = turn_manager.get_first_alive_enemy()
 		
 	if card_data != null and card_data.is_in_enhance_mode():
+		SoundManager.play_card_sfx(card_data.id, true, false, GameManagement.state_card)
 		var skill_card := card_data as SkillCardData
 		if skill_card != null:
 			GameManagement.state_card = skill_card.enhance_state
@@ -41,6 +42,7 @@ func _execute_player_action(player: PlayerEntity, action_type: String, target: B
 		if card_data.trigger_enemy_card and player.is_alive() and enemy_target != null and enemy_target.is_alive():
 			await enemy_target.card_trigger(card_data.id, player)
 	elif card_data != null:
+		SoundManager.play_card_sfx(card_data.id, card_data is SkillCardData, true, GameManagement.state_card)
 		var was_enhanced := GameManagement.state_card != GameManagement.StateCard.NORMAL
 		await _execute_card_data(player, enemy_target, card_data)
 		if was_enhanced:
@@ -127,6 +129,7 @@ func _execute_special_card_effect(
 					player.modify_health(15)
 			var chance := 0.4
 			while chance > 0.0001 and randf() < chance and player.is_alive():
+				SoundManager.play_card_sfx("empower_greed_repeat", false, true, enhance_state, false)
 				player.modify_health(12)
 				chance -= 0.2
 		["empower", GameManagement.StateCard.PRIDE]:

@@ -3,8 +3,8 @@ extends EnemyEntity
 
 @export_group("Passive Implement")
 @export var percentage_hp = 0.9
-@export var max_damage = 35
-@export var base_dmg: int = 5
+@export var max_damage = 50
+@export var base_dmg: int = 25
 
 @export_group("Skills")
 @export var skill_cooldown_turns: int = 2
@@ -17,6 +17,7 @@ func _ready() -> void:
 func basic_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
+	SoundManager.play_enemy_skill("wrath", "basic")
 	play_action_state(EntityStateMachine.State.ATTACK)
 	print("Wrath basic", dmg)
 	await action_animation_finished
@@ -30,9 +31,10 @@ func skills_action(target: BaseEntity) -> void:
 	current_hp -= consuming_health
 	apply_passive()
 	print("Wrath Skills ", dmg)
+	SoundManager.play_enemy_skill("wrath", "skills")
 	play_action_state(EntityStateMachine.State.ATTACK)
 	await action_animation_finished
-	await perform_attack_hit(target, dmg)
+	await perform_attack_hit(target, maxi(30, dmg))
 	set_cooldown("skills", skill_cooldown_turns)
 	EventBus.on_enemy_skill_used.emit(self, "skills")
 
@@ -52,6 +54,6 @@ func decide_action(_player: PlayerEntity = null) -> String:
 func card_trigger(_card_id: String, _target: BaseEntity) -> bool:
 	if _card_id != "wrath":
 		return false
-	current_hp += 20
+	current_hp += 50
 	EventBus.on_enemy_card_triggered.emit(self, _card_id)
 	return true

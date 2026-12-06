@@ -53,3 +53,5 @@ anchor_bottom = 0.0
 offset_top = -38.51
 offset_bottom = -38.51
 grow_vertical = 1
+
+[connection signal="mouse_entered" from="VisualSlot" to="." method="_on_visual_slot_mouse_entered"]
