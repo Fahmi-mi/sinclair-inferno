@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ddo0v546ddbfp"]
 
 [ext_resource type="Script" uid="uid://b1gelc5rhqvpx" path="res://src/ui/intro_scene.gd" id="1_t0iuq"]
-[ext_resource type="VideoStream" uid="uid://bk8h1b1fwvd6y" path="res://assets/videos/Intro.ogv" id="2_t0iuq"]
+[ext_resource type="VideoStream" uid="uid://gx3gjp74ongj" path="res://assets/videos/Intro2.ogv" id="2_t0iuq"]
 
 [node name="IntroScene" type="Control" unique_id=220440396]
 layout_mode = 3
