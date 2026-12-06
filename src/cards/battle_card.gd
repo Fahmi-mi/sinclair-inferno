@@ -178,6 +178,7 @@ func _on_mouse_entered() -> void:
 	_is_pointer_inside = true
 	if disabled:
 		return
+	SoundManager.hover_card()
 	refresh_popup_description()
 	hover_changed.emit(self, true)
 	_update_hover_visual()

@@ -37,7 +37,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme = ExtResource("6_theme")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
 theme_override_constants/outline_size = 8
@@ -54,3 +53,5 @@ anchor_bottom = 0.0
 offset_top = -38.51
 offset_bottom = -38.51
 grow_vertical = 1
+
+[connection signal="mouse_entered" from="VisualSlot" to="." method="_on_visual_slot_mouse_entered"]

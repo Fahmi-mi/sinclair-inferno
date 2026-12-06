@@ -19,6 +19,7 @@ func basic_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
 		
+	SoundManager.play_enemy_skill("pride", "basic")
 	play_action_state(EntityStateMachine.State.ATTACK)
 	await action_animation_finished
 	await perform_attack_hit(target, basic_damage)
@@ -31,6 +32,7 @@ func skills_action(target: BaseEntity) -> void:
 	if target == null or not target.is_alive():
 		return
 		
+	SoundManager.play_enemy_skill("pride", "skills")
 	play_action_state(EntityStateMachine.State.ATTACK)
 	await action_animation_finished
 	await perform_attack_hit(target, skill_damage)
@@ -70,10 +72,12 @@ func _apply_random_passive(target: BaseEntity) -> String:
 	if randf() < passive_dot_chance:
 		if target != null and target.is_alive():
 			target.apply_status(StatusDB.ID_POISON, "debuff", dot_stacks, dot_damage_per_stack, dot_duration)
+			SoundManager.play_enemy_skill("pride", "passive")
 			EventBus.on_enemy_passive_triggered.emit(self, StatusDB.ID_POISON)
 			return StatusDB.ID_POISON
 		return ""
 	else:
 		apply_status(StatusDB.ID_REGEN, "buff", regen_stacks, regen_heal_per_stack, regen_duration)
+		SoundManager.play_enemy_skill("pride", "passive")
 		EventBus.on_enemy_passive_triggered.emit(self, StatusDB.ID_REGEN)
 		return StatusDB.ID_REGEN
