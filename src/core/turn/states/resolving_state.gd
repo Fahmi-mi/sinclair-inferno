@@ -116,7 +116,7 @@ func _execute_special_card_effect(
 			player.next_attack_bonus_damage += 15
 			player.set_cooldown("attack", 0)
 		["empower", GameManagement.StateCard.SLOTH]:
-			var hp_shield := int(round(float(player.current_hp) * 0.1))
+			var hp_shield := int(round(float(player.current_hp) * 0.5))
 			if hp_shield > 0:
 				player.add_shield(hp_shield, 1)
 				player.play_action_state(EntityStateMachine.State.DEFEND)
@@ -124,7 +124,7 @@ func _execute_special_card_effect(
 		["empower", GameManagement.StateCard.GREED]:
 			for _i in range(2):
 				if player.is_alive():
-					player.modify_health(12)
+					player.modify_health(15)
 			var chance := 0.4
 			while chance > 0.0001 and randf() < chance and player.is_alive():
 				player.modify_health(12)
