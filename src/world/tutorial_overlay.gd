@@ -4,8 +4,9 @@ enum Step {
 	BASIC_ATTACK = 0,
 	END_TURN = 1,
 	ENEMY_HOVER = 2,
-	SKILL_TIPS = 3,
-	DONE = 4,
+	COUNTER_CARD_HOVER = 3,
+	SKILL_TIPS = 4,
+	DONE = 5,
 }
 
 @onready var overlays_control: Control = $OverlaysControl
@@ -49,6 +50,14 @@ func show_overlay(step: int) -> void:
 		return
 
 	var overlay: Control = overlays_control.get_child(step)
+	if step == Step.COUNTER_CARD_HOVER:
+		var enemy := _get_active_enemy()
+		if enemy != null and enemy.enemy_stat_pop_up != null:
+			enemy.enemy_stat_pop_up.set_enemy_hovered(true)
+			var spotlight := overlay.get_node_or_null("Spotlight") as TutorialSpotlight
+			if spotlight != null and enemy.enemy_stat_pop_up.counter_card != null:
+				spotlight.target_node = enemy.enemy_stat_pop_up.counter_card
+
 	overlay.visible = true
 	overlay_active = true
 	toggle_mouse_filter_stop(true)
@@ -69,14 +78,28 @@ func close_overlay() -> void:
 	var closed_step := current_step
 	current_step += 1
 
+	if closed_step == Step.COUNTER_CARD_HOVER:
+		var enemy := _get_active_enemy()
+		if enemy != null and enemy.enemy_stat_pop_up != null:
+			enemy.enemy_stat_pop_up.force_hide()
+
 	await tween.finished
 	toggle_mouse_filter_stop(false)
 	_is_transitioning = false
 
 	if closed_step == Step.ENEMY_HOVER:
+		show_overlay(Step.COUNTER_CARD_HOVER)
+	elif closed_step == Step.COUNTER_CARD_HOVER:
 		show_overlay(Step.SKILL_TIPS)
 	elif current_step >= Step.DONE:
 		_finish_tutorial()
+
+
+func _get_active_enemy() -> EnemyEntity:
+	var enemy := get_tree().get_first_node_in_group("enemy")
+	if enemy is EnemyEntity and is_instance_valid(enemy):
+		return enemy as EnemyEntity
+	return null
 
 
 func _finish_tutorial() -> void:

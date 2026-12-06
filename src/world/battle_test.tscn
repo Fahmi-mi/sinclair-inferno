@@ -74,6 +74,17 @@ shader_parameter/hole_size = Vector2(260, 180)
 shader_parameter/corner_radius = 24.0
 shader_parameter/feather = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_counter_card"]
+resource_local_to_scene = true
+shader = ExtResource("21_spotlight_shader")
+shader_parameter/rect_size = Vector2(1152, 648)
+shader_parameter/hole_center = Vector2(506, 127)
+shader_parameter/shape = 0
+shader_parameter/hole_radius = 65.0
+shader_parameter/hole_size = Vector2(260, 180)
+shader_parameter/corner_radius = 24.0
+shader_parameter/feather = 0.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jmhp1"]
 resource_local_to_scene = true
 shader = ExtResource("21_spotlight_shader")
@@ -403,7 +414,8 @@ theme_override_font_sizes/font_size = 23
 text = "Click anywhere to continue"
 horizontal_alignment = 1
 
-[node name="Overlay4" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=650267567]
+[node name="Overlay4" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=1814209351]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -412,7 +424,66 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="Spotlight" type="ColorRect" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=433126431 node_paths=PackedStringArray("target_node")]
+[node name="Spotlight" type="ColorRect" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=1925310462 node_paths=PackedStringArray("target_node")]
+material = SubResource("ShaderMaterial_counter_card")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.34117648)
+script = ExtResource("20_spotlight_script")
+target_node = NodePath("SpotlightPoint")
+hole_radius = 65.0
+feather = 0.0
+metadata/_edit_lock_ = true
+
+[node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4/Spotlight" unique_id=1036421573]
+position = Vector2(506, 127)
+
+[node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=1147532684]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 112.0
+offset_right = 425.0
+offset_bottom = 143.0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
+theme_override_font_sizes/font_size = 23
+text = "Some cards may have unwanted consequences..."
+horizontal_alignment = 2
+
+[node name="Continue" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=1258643795]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -266.155
+offset_right = 171.0
+offset_bottom = -235.15466
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("22_vlen1")
+theme_override_colors/font_color = Color(0.93, 0.90644, 0.8556, 0.5803922)
+theme_override_font_sizes/font_size = 23
+text = "Click anywhere to continue"
+horizontal_alignment = 1
+
+[node name="Overlay5" type="Control" parent="CanvasLayer/TutorialOverlay/OverlaysControl" unique_id=650267567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Spotlight" type="ColorRect" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay5" unique_id=433126431 node_paths=PackedStringArray("target_node")]
 material = SubResource("ShaderMaterial_jmhp1")
 layout_mode = 1
 anchors_preset = 15
@@ -428,10 +499,10 @@ hole_radius = 80.0
 feather = 0.0
 metadata/_edit_lock_ = true
 
-[node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4/Spotlight" unique_id=354344271]
+[node name="SpotlightPoint" type="Marker2D" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay5/Spotlight" unique_id=354344271]
 position = Vector2(578, 517)
 
-[node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=367355786]
+[node name="Label" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay5" unique_id=367355786]
 layout_mode = 0
 offset_left = 439.0
 offset_top = 391.0
@@ -442,7 +513,7 @@ theme_override_colors/font_color = Color(0.92941177, 0.90588236, 0.85490197, 1)
 theme_override_font_sizes/font_size = 23
 text = "Imbue your actions with a sin"
 
-[node name="Continue" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay4" unique_id=1155403348]
+[node name="Continue" type="Label" parent="CanvasLayer/TutorialOverlay/OverlaysControl/Overlay5" unique_id=1155403348]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
