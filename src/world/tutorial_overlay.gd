@@ -20,7 +20,7 @@ func _ready() -> void:
 		overlay.modulate.a = 0.0
 	toggle_mouse_filter_stop(false)
 
-	if SaveMangement.is_tutorial_overlay_done():
+	if SaveMangement.is_tutorial_done():
 		visible = false
 		queue_free()
 		return
@@ -80,7 +80,6 @@ func close_overlay() -> void:
 
 
 func _finish_tutorial() -> void:
-	SaveMangement.set_tutorial_overlay_done(true)
 	visible = false
 	queue_free()
 
