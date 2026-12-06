@@ -3,7 +3,7 @@ extends EnemyEntity
 
 @export_group("Passive Implement")
 @export var chance_chain = 0.2
-@export var damage: int = 5
+@export var damage: int = 10
 @export var decrease_chance = 0.04 
 
 @export_group("Skills")

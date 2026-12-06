@@ -8,7 +8,7 @@
 script = ExtResource("2_data")
 entity_name = "Burden"
 entity_id = "sloth"
-max_hp = 85
+max_hp = 100
 packed_scene = ExtResource("1_scene")
 description = "His presence weighs you down. You feel too powerless to do anything but lie down as your body rots away"
 attack_name = "Laying low"
