@@ -17,22 +17,23 @@ self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_regen"
 
 [sub_resource type="Resource" id="Effect_pride_normal"]
 script = ExtResource("3_effect_data")
-damage = 5
-heal = 5
+damage = 10
+heal = 10
 
 [sub_resource type="Resource" id="Status_suckling_deflect"]
 script = ExtResource("4_status_entry")
 status_id = "suckling_deflect"
+stacks = 4
 
 [sub_resource type="Resource" id="Effect_pride_sloth"]
 script = ExtResource("3_effect_data")
-shield = 10
+shield = 30
 self_statuses = Array[ExtResource("4_status_entry")]([SubResource("Status_suckling_deflect")])
 
 [sub_resource type="Resource" id="Effect_pride_wrath"]
 script = ExtResource("3_effect_data")
-damage = 20
-heal = 20
+damage = 40
+heal = 40
 
 [resource]
 script = ExtResource("1_skill_card_data")
