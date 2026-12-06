@@ -44,6 +44,7 @@ func add_card(data: SkillCardData) -> BattleCard:
 	card_instance.custom_hover_callback = _animate_card
 	add_child(card_instance)
 	card_instance.setup(data)
+	card_instance.card_popup.set_popup_below()
 	_spawned_cards.append(card_instance)
 	_spawned_data.append(data)
 	return card_instance
@@ -73,7 +74,7 @@ func _animate_card(card: BattleCard, hovered: bool) -> void:
 		return
 
 	var slot := card.visual_slot
-	slot.pivot_offset = Vector2(0.0, slot.size.y * 0.5) 
+	slot.pivot_offset = slot.size * 0.5
 
 	var old_tween: Tween = card.get_meta("flip_tween", null)
 	if old_tween != null and old_tween.is_valid():

@@ -7,6 +7,67 @@
 [ext_resource type="Resource" uid="uid://tx5yisyxv0pp" path="res://src/resources/cards/card_skill_pride.tres" id="4_pjc4n"]
 [ext_resource type="Resource" uid="uid://dgoc13tqmwva7" path="res://src/resources/cards/card_skill_sloth.tres" id="5_wrbjj"]
 [ext_resource type="Resource" uid="uid://dp35bgxhkjhux" path="res://src/resources/cards/card_skill_wrath.tres" id="6_44ani"]
+[ext_resource type="Theme" uid="uid://b5srpgjkdvjjc" path="res://assets/styles/theme_main_ui.tres" id="8_mssau"]
+
+[sub_resource type="Animation" id="Animation_pjc4n"]
+resource_name = "A_Enter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.3415103, 0.3415103, 1),
+"update": 0,
+"values": [Vector2(450.05, 800), Vector2(450.05, 255.51), Vector2(450.05, 255.51)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label container:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mssau"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(576, 324)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label container:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pjc4n"]
+_data = {
+&"A_Enter": SubResource("Animation_pjc4n"),
+&"RESET": SubResource("Animation_mssau")
+}
 
 [node name="PurifiedScene" type="Control" unique_id=364854591]
 layout_mode = 3
@@ -17,6 +78,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Background" type="TextureRect" parent="." unique_id=2070396702]
+visible = false
 modulate = Color(0.413683, 0.4136831, 0.41368288, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -28,6 +90,53 @@ texture = ExtResource("2_hneir")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="BG" type="ColorRect" parent="." unique_id=904456654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label container" type="Control" parent="." unique_id=829044515]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Label container" unique_id=136699344]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -191.5
+offset_top = 87.0
+offset_right = 191.5
+offset_bottom = 155.0
+grow_horizontal = 2
+theme = ExtResource("8_mssau")
+theme_override_font_sizes/font_size = 51
+text = "Path of Repentance"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Label container" unique_id=291558511]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -191.5
+offset_top = 157.0
+offset_right = 191.5
+offset_bottom = 225.0
+grow_horizontal = 2
+theme = ExtResource("8_mssau")
+theme_override_font_sizes/font_size = 32
+text = "Choose a Sin To Forgive"
+horizontal_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1561494282]
 layout_mode = 1
 anchors_preset = 8
@@ -35,11 +144,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_right = 252.0
+offset_bottom = 124.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=2074477833]
+visible = false
 layout_mode = 2
 text = "Choose Your Card"
 
@@ -47,3 +159,7 @@ text = "Choose Your Card"
 layout_mode = 2
 script = ExtResource("1_sb04u")
 skill_card = Array[ExtResource("2_tjydg")]([ExtResource("6_44ani"), ExtResource("5_wrbjj"), ExtResource("4_pjc4n"), ExtResource("3_mssau")])
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=590532369]
+libraries/ = SubResource("AnimationLibrary_pjc4n")
+autoplay = &"A_Enter"
