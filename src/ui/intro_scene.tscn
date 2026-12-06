@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ddo0v546ddbfp"]
+
+[ext_resource type="VideoStream" uid="uid://bp0e025dtlggb" path="res://assets/videos/placeholderIntro.ogv" id="1_0jgxm"]
+[ext_resource type="Script" uid="uid://b1gelc5rhqvpx" path="res://src/ui/intro_scene.gd" id="1_t0iuq"]
+
+[node name="IntroScene" type="Control" unique_id=220440396]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t0iuq")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1081735436]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_0jgxm")
+autoplay = true
+expand = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

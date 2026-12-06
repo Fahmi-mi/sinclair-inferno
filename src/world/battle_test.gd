@@ -8,7 +8,7 @@ extends Node2D
 
 @export_file("*.tscn") var purified_scene: String = "res://src/ui/transitions/purified_scene.tscn"
 @export_file("*.tscn") var dead_scene: String = "res://src/ui/menus/death_menu.tscn"
-@export_file("*.tscn") var ending_scene: String = "res://src/ui/menus/ending_menu.tscn"
+@export_file("*.tscn") var outro_scene: String = "res://src/ui/outro_scene.tscn"
 
 var _run_completed: bool = false
 var _game_entered: bool = true
@@ -65,7 +65,7 @@ func switch_scene(won: bool):
 		enemy_manager.clear_saved_enemy()
 		if enemy_manager.choose_enemy() == null:
 			GameManagement.start_new_run()
-			SceneTransition.change_scene(ending_scene)
+			SceneTransition.change_scene(outro_scene)
 		else:
 			SceneTransition.change_scene(purified_scene)
 	else:
